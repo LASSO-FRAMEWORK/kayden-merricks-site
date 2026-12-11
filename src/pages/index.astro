@@ -1,0 +1,267 @@
+---
+import { Image } from 'astro:assets';
+import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import site from '../content/site.json';
+import { has } from '../content/present.mjs';
+import Icon from '../components/Icon.astro';
+import Film from '../components/Film.astro';
+import Details from '../components/Details.astro';
+import '../styles/site.css';
+
+const { labels: t, contact, stats, academics, character } = site;
+const socials = Object.entries(t.socialNames).filter(([key]) => has(contact[key]));
+const film = site.film.filter(video => has(video.url) && has(video.title));
+const reel = site.highlights.reel;
+const hasReel = has(reel?.url) && has(reel?.title);
+const clips = site.highlights.clips.filter(video => has(video.url) && has(video.title)).slice(0, 3);
+const highlights = [...(hasReel ? [reel] : []), ...clips];
+const featured = hasReel ? reel : film[0];
+const filmAnchor = hasReel ? 'highlights' : has(film) ? 'film' : 'highlights';
+const gameLines = film.filter(video => has(video.source) && has(video.line));
+const averages = [['current', stats.current], ['prior', stats.prior]].filter(([, values]) => has(values));
+const metrics = Object.entries(t.metrics).filter(([key]) => averages.some(([, values]) => has(values[key])));
+const measures = site.measurables.filter(item => [item.name, item.value, item.where, item.when].every(has));
+const schedule = site.schedule.games.filter(game => Object.keys(t.scheduleFields).some(key => has(game[key])));
+const activities = character.items.filter(item => has(item.activity));
+const approvedQuote = [character.quote.text, character.quote.name, character.quote.title].every(has) ? character.quote : null;
+const photos = import.meta.glob('/src/assets/photos/**/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' });
+const gallery = site.photos.filter(photo => has(photo.alt) && photos[`/src/assets/photos/${photo.src}`]);
+const roles = Object.entries(t.roles).filter(([key]) => has(contact[key]));
+const hasContact = has(contact.email) || has(socials) || has(roles);
+const sections = {
+  film: has(film) || has(highlights),
+  stats: has([stats.honors, gameLines, stats.trend, averages, measures, contact.hudl]),
+  schedule: has(schedule),
+  academics: has([site.vitals.gpa, academics, activities, approvedQuote]),
+  about: has(site.about.text),
+  photos: has(gallery),
+  contact: hasContact,
+};
+const nav = Object.entries(t.nav).filter(([key]) => sections[key] && key !== 'contact');
+const relativeImage = has(site.ogImage) ? site.ogImage : '/share.png';
+const shareOrigin = has(site.siteUrl) ? site.siteUrl : site.preview ? site.previewUrl : undefined;
+const shareImage = URL.canParse(relativeImage, shareOrigin) ? new URL(relativeImage, shareOrigin).href : '';
+const accent = /^#[\da-f]{6}$/i.test(site.colors.accent) ? site.colors.accent : undefined;
+const gaId = /^G-[A-Z0-9]+$/.test(site.analytics.gaId) ? site.analytics.gaId : '';
+const team = {
+  '@type': 'SportsTeam', name: site.team.name, sport: site.team.sport,
+  location: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: site.team.city, addressRegion: site.team.region } },
+};
+const schema = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, description: site.description,
+  memberOf: team, award: stats.honors.filter(has), sameAs: socials.map(([key]) => contact[key]),
+  ...(has(contact.email) && { email: contact.email }),
+}).replaceAll('<', '\\u003c');
+---
+<!doctype html>
+<html lang="en" style={accent ? `--accent: ${accent}` : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1a33" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    {site.preview && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    {has(shareImage) && <>
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:alt" content={site.name} />
+      {!has(site.ogImage) && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    </>}
+    {has(site.siteUrl) && <meta property="og:url" content={site.siteUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
+    {has(shareImage) && <>
+      <meta name="twitter:image" content={shareImage} />
+      <meta name="twitter:image:alt" content={site.name} />
+    </>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <style is:inline set:html={`@font-face{font-family:Barlow Condensed;src:url("${displayFont}") format("woff2");font-weight:800;font-display:swap}@font-face{font-family:Inter;src:url("${bodyFont}") format("woff2");font-weight:400 800;font-display:swap}`} />
+    <script type="application/ld+json" is:inline set:html={schema}></script>
+    {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
+    {gaId && <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+    </script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <nav class="shell nav" aria-label={t.navigation}>
+        <a class="wordmark" href="#top">{site.name}</a>
+        <div class="nav-scroll">
+          {nav.map(([key, label]) => <a href={`#${key === 'film' ? filmAnchor : key}`}>{label}</a>)}
+        </div>
+        {hasContact && <a class="button nav-contact" href="#contact">{t.nav.contact}<Icon name="arrow" /></a>}
+      </nav>
+    </header>
+    <main id="main">
+      <section id="top" class="hero dark">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <h1>{site.name}</h1>
+            <div class="profile">{site.hero.profile}</div>
+            <div class="achievement">{site.hero.achievement}</div>
+            {has(site.hero.intro) && <p class="hero-intro">{site.hero.intro}</p>}
+            {has(site.scoutingSummary) && <p class="scouting">{site.scoutingSummary}</p>}
+            <dl class="vitals">
+              {Object.entries(t.vitals).filter(([key]) => has(site.vitals[key])).map(([key, label]) => (
+                <div><dt>{label}</dt><dd>{site.vitals[key]}</dd></div>
+              ))}
+            </dl>
+            <div class="hero-actions">
+              {sections.film && <a class="button primary" href={`#${filmAnchor}`}><Icon name="play" />{t.watch}</a>}
+              {hasContact && <a class="button secondary" href="#contact">{t.nav.contact}<Icon name="arrow" /></a>}
+            </div>
+            {has(socials) && <ul class="hero-socials" aria-label={t.social}>
+              {socials.map(([key, label]) => <li><a href={contact[key]} target="_blank" rel="noopener" aria-label={label}><Icon name={key} /></a></li>)}
+            </ul>}
+          </div>
+          {featured && <Film video={featured} labels={t} featured posterOverride={site.hero.poster} email={contact.email} />}
+        </div>
+      </section>
+
+      {has(highlights) && <section id="highlights" class="section dark">
+        <div class="shell">
+          <h2 class="section-title" data-enter>{t.highlights}</h2>
+          <div class="film-grid" data-stagger>
+            {highlights.map(video => <Film video={video} labels={t} email={contact.email} />)}
+          </div>
+        </div>
+      </section>}
+
+      {has(film) && <section id="film" class="section film-section dark">
+        <div class="shell">
+          <div class="section-heading" data-enter>
+            <h2 class="section-title">{t.film}</h2>
+            {has(contact.hudl) && <a class="text-link" href={contact.hudl} target="_blank" rel="noopener">{t.filmHudl}<Icon name="out" /></a>}
+          </div>
+          <div class="film-grid" data-stagger>
+            {film.map(video => <Film video={video} labels={t} email={contact.email} />)}
+          </div>
+        </div>
+      </section>}
+
+      {sections.stats && <section id="stats" class="section paper">
+        <div class="shell">
+          <div class="section-heading" data-enter>
+            <h2 class="section-title">{t.stats}</h2>
+            {has(contact.hudl) && <a class="text-link" href={contact.hudl} target="_blank" rel="noopener">{t.hudlHub}<Icon name="out" /></a>}
+          </div>
+          <div class="stats-layout" data-stagger>
+            {has(stats.honors) && <div class="award dark">
+              <h3 class="kicker">{t.honors}</h3>
+              <ul>{stats.honors.filter(has).map(honor => <li>{honor}</li>)}</ul>
+            </div>}
+            {has([gameLines, stats.trend]) && <div class="game-lines">
+              {has(gameLines) && <>
+                <h3 class="subhead">{t.gameLines}</h3>
+                {gameLines.map(game => <div class="game-line">
+                  <div><strong>{game.title}</strong>{has(game.date) && <span>{game.date}</span>}</div>
+                  <div><strong>{game.line}</strong><span>{t.source} {has(game.sourceUrl) ? <a href={game.sourceUrl}>{game.source}</a> : game.source}</span></div>
+                </div>)}
+              </>}
+              {has(stats.trend) && <div class="trend">
+                {has(stats.trend.value) && <div class="trend-number">{stats.trend.value} {has(stats.trend.unit) && <small>{stats.trend.unit}</small>}</div>}
+                <div>{has(stats.trend.detail) && <div>{stats.trend.detail}</div>}{has(stats.trend.source) && <span>{t.source} {stats.trend.source}</span>}</div>
+              </div>}
+            </div>}
+          </div>
+          {has(averages) && <div class="section-detail" data-enter>
+            <table><caption>{t.season}</caption>
+              <thead><tr><th scope="col">{t.metric}</th>{averages.map(([key]) => <th scope="col">{t[key]}</th>)}</tr></thead>
+              <tbody>{metrics.map(([key, label]) => <tr><th scope="row">{label}</th>{averages.map(([, values]) => <td>{has(values[key]) ? values[key] : null}</td>)}</tr>)}</tbody>
+            </table>
+            {has(stats.sourceUrl) && <a class="text-link" href={stats.sourceUrl}>{t.seasonSource}<Icon name="out" /></a>}
+          </div>}
+          {has(measures) && <div class="section-detail" data-enter>
+            <h3 class="subhead">{t.measurables}</h3>
+            <dl class="detail-list">{measures.map(item => <div><dt>{item.name}</dt><dd>{item.value} · {item.where} · {item.when}</dd></div>)}</dl>
+          </div>}
+        </div>
+      </section>}
+
+      {sections.schedule && <section id="schedule" class="section paper">
+        <div class="shell">
+          <h2 class="section-title" data-enter>{t.schedule}</h2>
+          {has(site.schedule.invite) && <p>{site.schedule.invite}</p>}
+          <div class="schedule-grid" data-stagger>
+            {schedule.map(game => <article class="schedule-game">
+              {game.featured === true && <div class="kicker">{t.scheduleFeatured}</div>}
+              <Details fields={t.scheduleFields} values={game} />
+            </article>)}
+          </div>
+        </div>
+      </section>}
+
+      {sections.academics && <section id="academics" class="section academic-section paper">
+        <div class="shell academic-layout" data-stagger>
+          <div><h2 class="section-title">{t.academics}</h2><Details fields={t.academicFields} values={academics} /></div>
+          {has(site.vitals.gpa) && <div class="academic-card"><strong>{site.vitals.gpa}</strong><span>{t.vitals.gpa}</span></div>}
+          {has([activities, approvedQuote]) && <div class="character">
+            <h3 class="subhead">{t.character}</h3>
+            {has(activities) && <ul>{activities.map(item => <li>{[item.activity, item.role, item.commitment].filter(has).join(' · ')}</li>)}</ul>}
+            {approvedQuote && <figure><blockquote>{approvedQuote.text}</blockquote><figcaption>{approvedQuote.name}, {approvedQuote.title}</figcaption></figure>}
+          </div>}
+        </div>
+      </section>}
+
+      {sections.about && <section id="about" class="section paper">
+        <div class="shell">
+          <h2 class="section-title" data-enter>{t.about}</h2>
+          <div class="prose" data-enter>{site.about.text.split(/\n\s*\n/).filter(has).map(paragraph => <p>{paragraph}</p>)}</div>
+        </div>
+      </section>}
+
+      {sections.photos && <section id="photos" class="section paper">
+        <div class="shell">
+          <h2 class="section-title" data-enter>{t.photos}</h2>
+          <div class="photo-grid" data-stagger>{gallery.map(photo => <figure>
+            <Image src={photos[`/src/assets/photos/${photo.src}`]} alt={photo.alt} layout="constrained" width={960}
+              sizes="(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw" loading="lazy" />
+            {has(photo.caption) && <figcaption>{photo.caption}</figcaption>}
+          </figure>)}</div>
+        </div>
+      </section>}
+
+      {hasContact && <section id="contact" class="section contact-section paper">
+        <div class="shell contact-layout" data-stagger>
+          <div>
+            <h2 class="section-title">{t.contact}</h2>
+            {has(contact.profile) && <p>{contact.profile}</p>}
+            {has(contact.email) && <a class="button primary email-button" href={`mailto:${contact.email}`}><Icon name="email" />{contact.email}<Icon name="arrow" /></a>}
+          </div>
+          {has(socials) && <ul class="contact-socials" aria-label={t.social}>
+            {socials.map(([key, label]) => <li><a href={contact[key]} target="_blank" rel="noopener"><Icon name={key} />{label}<Icon name="out" /></a></li>)}
+          </ul>}
+          {has(roles) && <dl class="detail-list contact-roles">
+            {roles.map(([key, role]) => <div><dt>{role}</dt><dd>
+              {[contact[key].name, contact[key].team].filter(has).join(' · ')}
+              {has(contact[key].phone) && <a href={`tel:${contact[key].phone.replace(/[^+\d]/g, '')}`}>{contact[key].phone}</a>}
+              {has(contact[key].email) && <a href={`mailto:${contact[key].email}`}>{contact[key].email}</a>}
+            </dd></div>)}
+          </dl>}
+        </div>
+      </section>}
+    </main>
+    {hasContact && <footer class="dark">
+      <div class="shell footer-inner">
+        <a class="wordmark" href="#top">{site.name}</a>
+        <div>
+          {has(contact.email) && <a href={`mailto:${contact.email}`}>{t.email}</a>}
+          {socials.map(([key, label]) => <a href={contact[key]} target="_blank" rel="noopener">{label}</a>)}
+        </div>
+      </div>
+    </footer>}
+    <script src="../scripts.ts"></script>
+  </body>
+</html>

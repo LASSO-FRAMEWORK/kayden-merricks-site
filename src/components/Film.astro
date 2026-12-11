@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { has } from '../content/present.mjs';
+
+const { video, labels, featured = false, posterOverride, email } = Astro.props;
+const url = new URL(video.url);
+const youtubeId = url.hostname === 'youtu.be'
+  ? url.pathname.split('/')[1]
+  : ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)
+    ? url.searchParams.get('v') ?? url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1]
+    : '';
+const youtube = /^[\w-]{11}$/.test(youtubeId ?? '');
+const vimeo = ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(url.hostname)
+  ? url.pathname.match(/^\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?\/?$/)
+  : null;
+const privacyHash = url.searchParams.get('h') || vimeo?.[2];
+const vimeoOptions = new URLSearchParams({ autoplay: '1', ...(privacyHash && { h: privacyHash }) });
+const embed = youtube ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0`
+  : vimeo ? `https://player.vimeo.com/video/${vimeo[1]}?${vimeoOptions}` : '';
+const poster = [posterOverride?.src, video.poster, youtube && `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`].find(has);
+const alt = has(posterOverride?.src) ? posterOverride.alt : video.posterAlt;
+const sourceLabel = youtube ? labels.watchYouTube : labels.watchSource;
+const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
+---
+<article class:list={['film-card', featured && 'featured']}>
+  {featured && <div class="featured-label"><span></span>{labels.featured}</div>}
+  <div class="film-header">
+    {featured ? <h2>{video.title}</h2> : <h3>{video.title}</h3>}
+    {has([video.date, video.setting, video.result]) && (
+      <div class="film-context">{[video.date, video.setting, video.result].filter(has).join(' · ')}</div>
+    )}
+  </div>
+  <div class="film-screen">
+    <a class="facade" href={url.href} target="_blank" rel="noopener" aria-label={action}
+      data-embed={embed || undefined} data-video-title={video.title}>
+      {has(poster) && (
+        <img src={poster} width="480" height="360" alt={alt || ''} decoding="async"
+          loading={featured ? 'eager' : 'lazy'} fetchpriority={featured ? 'high' : undefined} />
+      )}
+      <span class="play-button"><Icon name={embed ? 'play' : 'out'} /></span>
+    </a>
+  </div>
+  <div class="film-details">
+    <div>
+      {has(video.line) && <div class="film-line">{video.line}</div>}
+      {has(video.source) && <div class="source">{labels.source} {has(video.sourceUrl) ? <a href={video.sourceUrl}>{video.source}</a> : video.source}</div>}
+      {has(video.jersey) && <div class="source">{labels.vitals.jersey} {video.jersey}</div>}
+      {has(video.access) && <div class="source">{video.access} {has(email) && <a href={`mailto:${email}`}>{labels.requestAccess}</a>}</div>}
+    </div>
+    <a class="source-link" href={url.href} target="_blank" rel="noopener" aria-label={`${sourceLabel}: ${video.title}`}>
+      <span>{sourceLabel}</span><Icon name="out" />
+    </a>
+  </div>
+</article>

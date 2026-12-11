@@ -1,0 +1,12 @@
+---
+import { has } from '../content/present.mjs';
+const { fields, values } = Astro.props;
+const rows = Object.entries(fields).filter(([key]) => has(values[key]));
+---
+{has(rows) && (
+  <dl class="detail-list">
+    {rows.map(([key, label]) => (
+      <div><dt>{label}</dt><dd>{Array.isArray(values[key]) ? values[key].filter(has).join(' · ') : values[key]}</dd></div>
+    ))}
+  </dl>
+)}

@@ -1,0 +1,57 @@
+{
+  "320": {
+    "width": 320,
+    "height": 844,
+    "horizontalOverflow": 0,
+    "layoutShift": 0
+  },
+  "390": {
+    "width": 390,
+    "height": 844,
+    "horizontalOverflow": 0,
+    "layoutShift": 0,
+    "axeViolations": [],
+    "player": {
+      "id": "RPVhdQdtr04",
+      "loaded": true,
+      "playedSeconds": 0.471158,
+      "playbackAdvanced": true
+    }
+  },
+  "1440": {
+    "width": 1440,
+    "height": 900,
+    "horizontalOverflow": 0,
+    "layoutShift": 0,
+    "axeViolations": []
+  },
+  "reducedMotion": {
+    "animationCount": 0,
+    "scrollBehavior": "auto",
+    "allContentVisible": true
+  },
+  "withoutJavaScript": {
+    "contentVisible": true,
+    "originalVideoLink": true
+  },
+  "gameFilm": [
+    {
+      "id": "RPVhdQdtr04",
+      "loaded": true,
+      "playedSeconds": 0.528269,
+      "playbackAdvanced": true
+    },
+    {
+      "id": "rcKLuWCB5bg",
+      "loaded": true,
+      "playedSeconds": 0,
+      "playbackAdvanced": false
+    },
+    {
+      "id": "ky1AOuuzQ_c",
+      "loaded": true,
+      "playedSeconds": 0,
+      "playbackAdvanced": false
+    }
+  ]
+}
