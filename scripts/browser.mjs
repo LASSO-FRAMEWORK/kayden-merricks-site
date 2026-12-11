@@ -8,8 +8,8 @@ const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
 const results = {};
 const shot = (page,name,fullPage=false) => page.screenshot({path:'proof/r2/'+name+'.png',fullPage});
 try {
-  for (const width of [320,390,768,1440]) {
-    const height = width === 320 ? 568 : width === 1440 ? 900 : 844;
+  for (const width of [320,375,390,430,768,800,1440]) {
+    const height = width === 320 ? 568 : width === 375 ? 667 : width === 430 ? 932 : width === 1440 ? 900 : 844;
     const page = await browser.newPage({viewport:{width,height},permissions:['clipboard-read','clipboard-write']});
     const errors = [];
     page.on('pageerror',error=>errors.push(error.message));
@@ -21,6 +21,9 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     await page.waitForTimeout(850);
     const evidence = results[width] = await page.evaluate(()=>({
+      viewportHeight:innerHeight,
+      firstPlayerBottom:document.querySelector("#film .film-screen").getBoundingClientRect().bottom,
+      firstLineBottom:document.querySelector("#film .film-line").getBoundingClientRect().bottom,
       cls:window.cls,overflow:document.documentElement.scrollWidth-innerWidth,
       watchBottom:document.querySelector('.hero-actions a').getBoundingClientRect().bottom,
       headerHeight:document.querySelector('header').offsetHeight,
@@ -32,6 +35,15 @@ try {
     assert.equal(await page.locator('.hero-actions').getByRole('link',{name:'Email Kayden'}).getAttribute('href'),'mailto:Kayden03lee@icloud.com');
     assert.equal(await page.locator('.nav-contact').getAttribute('href'),'#contact');
     assert.equal(await page.locator('iframe').count(),0);
+    if (width === 390) assert.ok(evidence.firstLineBottom <= height && evidence.firstPlayerBottom <= height);
+    const phone = width < 800;
+    const filmLinks = page.locator('#film a:visible');
+    assert.equal(await filmLinks.first().getAttribute('class'), phone ? 'facade' : 'text-link');
+    const heading = page.getByRole('heading', {name:'Full Game Film',level:2});
+    assert.equal(await heading.count(),1);
+    assert.equal(await page.locator('#film article h3').count(),3);
+    assert.equal(await page.locator('#film .text-link:visible').count(),1);
+    if (![320,390,768,1440].includes(width)) { await page.close(); continue; }
     await shot(page,width+'-top');
     for(const section of await page.locator('main section').all()){
       await section.evaluate(el=>el.scrollIntoView({behavior:'instant'}));

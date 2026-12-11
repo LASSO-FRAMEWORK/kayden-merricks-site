@@ -38,3 +38,18 @@ The full browser verification exited successfully. At 390px the semifinal reache
 Each points tile now names its source beneath the numeral. The semifinal credits page 3 of the family-supplied spec. Columbia and Buchholz credit MaxPreps. The semifinal film label uses the supplied event and season wording because the spec provides no exact opponent, date or venue for that game. Research supplied presentation ideas only.
 
 The build and both content tests passed. At 320, 390, 768 and 1440px, browser checks confirmed the three source captions, three film cards, one confirmed honor, visible copy-email control, zero page overflow and zero axe violations in Stats. Full-page screenshots were refreshed at all four widths.
+
+## Phone first-film fold
+
+The first game appears immediately after the hero socials below 800px. The visible film-section introduction and Hudl link follow that card. At 800px and above, the introduction still leads the grid. One accessible section H2 precedes the three H3 game titles at all widths. Focus follows the visible controls. Each game has a single card.
+
+Initial page geometry in CSS pixels, rounded to the nearest pixel:
+
+| Viewport | Card top | Player bottom | Scoring line bottom |
+|---|---:|---:|---:|
+| 320×568 | 535 | 748 | 774 |
+| 375×667 | 534 | 777 | 803 |
+| 390×844 | 538 | 790 | 815 |
+| 430×932 | 528 | 803 | 828 |
+
+At 390×844, clicking the gold play button at scroll position zero kept the expanded iframe and score in the opening screen. Their bottoms measured y=810 and y=836 respectively. At 320×568 Watch Film ended at y=479. The shorter 320px and 375px viewports require scrolling to see the complete film. Browser receipts include the unrounded opening measurements. The content fixture and noindex checks passed. Kimi high and independent Sol medium reviewed the heading and small-screen navigation repairs.

@@ -1,32 +1,76 @@
 {
   "320": {
+    "viewportHeight": 568,
+    "firstPlayerBottom": 747.96875,
+    "firstLineBottom": 773.609375,
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 494.1875,
+    "watchBottom": 479.1875,
     "headerHeight": 61,
     "vitalRows": 1,
-    "firstFilmTop": 788.3125,
-    "actionRows": 1
+    "firstFilmTop": 535.1875
+  },
+  "375": {
+    "viewportHeight": 667,
+    "firstPlayerBottom": 777.34375,
+    "firstLineBottom": 802.984375,
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 477.625,
+    "headerHeight": 61,
+    "vitalRows": 1,
+    "firstFilmTop": 533.625
   },
   "390": {
+    "viewportHeight": 844,
+    "firstPlayerBottom": 789.6875,
+    "firstLineBottom": 815.328125,
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 496.53125,
+    "watchBottom": 481.53125,
     "headerHeight": 61,
     "vitalRows": 1,
-    "firstFilmTop": 790.65625,
+    "firstFilmTop": 537.53125,
     "axe": [],
-    "playedSeconds": 0
+    "playedSeconds": 1.067231
+  },
+  "430": {
+    "viewportHeight": 932,
+    "firstPlayerBottom": 802.765625,
+    "firstLineBottom": 828.40625,
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 472.1875,
+    "headerHeight": 61,
+    "vitalRows": 1,
+    "firstFilmTop": 528.1875
   },
   "768": {
+    "viewportHeight": 844,
+    "firstPlayerBottom": 1007.15625,
+    "firstLineBottom": 1032.796875,
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 538,
+    "watchBottom": 523,
     "headerHeight": 61,
     "vitalRows": 1,
-    "firstFilmTop": 761.15625
+    "firstFilmTop": 579
+  },
+  "800": {
+    "viewportHeight": 844,
+    "firstPlayerBottom": 1241.984375,
+    "firstLineBottom": 1292.625,
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 630.53125,
+    "headerHeight": 70,
+    "vitalRows": 1,
+    "firstFilmTop": 945.15625
   },
   "1440": {
+    "viewportHeight": 900,
+    "firstPlayerBottom": 1336.015625,
+    "firstLineBottom": 1386.671875,
     "cls": 0,
     "overflow": 0,
     "watchBottom": 666.5625,
@@ -34,7 +78,7 @@
     "vitalRows": 1,
     "firstFilmTop": 986,
     "axe": [],
-    "playedSeconds": 0
+    "playedSeconds": 1.216315
   },
   "reducedAnimations": 0,
   "noJsLinks": [

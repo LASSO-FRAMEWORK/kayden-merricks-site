@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+const { labels, hudl, phone = false } = Astro.props;
+---
+<div class:list={['section-heading', phone ? 'phone-film-heading' : 'desktop-film-heading']} data-enter>
+  <div>{phone ? <div class="section-title" aria-hidden="true">{labels.film}</div> : <h2 class="section-title">{labels.film}</h2>}<p class="section-intro">{labels.filmIntro}</p></div>
+  {hudl && <a class="text-link" href={hudl} target="_blank" rel="noopener">{labels.filmHudl}<Icon name="out" /></a>}
+</div>
