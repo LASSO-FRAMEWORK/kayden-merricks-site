@@ -1,6 +1,6 @@
 # Copy reconciliation for Donald
 
-The hero paragraph ends “Watch him play, see his full game film, and reach him below.” It stays verbatim. The profile, achievement chip and contact block retain their approved wording.
+Donald approved removing “Watch him play, see his full game film, and reach him below.” The complete hero subline now reads “Kayden Merricks plays varsity basketball at P.K. Yonge Developmental Research School.” The hero action changes from “Contact” to “Email Kayden” and opens the student's email address. The sticky nav retains “Contact” and links to the contact section.
 
 | Placement | Exact copy adjustment |
 |---|---|
@@ -17,3 +17,5 @@ The hero paragraph ends “Watch him play, see his full game film, and reach him
 | Contact actions | Repeated the existing “Kayden03lee@icloud.com” beside “Email Kayden”. Added “Copy email”, “Email copied”, and failure feedback “Select the address to copy it.” |
 
 Donald, please confirm which season label is right. COPY.md and the spec say “last season”. The YouTube title says “2026 SIAA Semi Finals”. The site retains “last season” pending your ruling.
+
+Donald addendum D2 adds “(Kayden Merricks Website Spec, p. 3)” after the single trend sentence. The spec names MaxPreps for the individual game lines and states the rolling figures on lines 131–132.

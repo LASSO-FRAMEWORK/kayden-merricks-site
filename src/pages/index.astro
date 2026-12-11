@@ -124,7 +124,7 @@ const schema = JSON.stringify({
             </dl>
             <div class="hero-actions">
               {sections.film && <a class="button primary" href={`#${filmAnchor}`}><Icon name="play" />{t.watch}</a>}
-              {hasContact && <a class="button secondary" href="#contact">{t.nav.contact}<Icon name="arrow" /></a>}
+              {has(contact.email) && <a class="button secondary" href={`mailto:${contact.email}`}><Icon name="email" />{t.emailButton}</a>}
             </div>
             {has(socials) && <ul class="hero-socials" aria-label={t.social}>
               {socials.map(([key, label]) => <li><a href={contact[key]} target="_blank" rel="noopener" aria-label={label}><Icon name={key} /></a></li>)}

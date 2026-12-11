@@ -1,6 +1,6 @@
 {
-  "url": "http://localhost:4545/",
-  "date": "2026-12-11T04:12:01.801Z",
+  "url": "http://localhost:4321/",
+  "date": "2026-12-11T04:17:36.401Z",
   "version": "13.8.0",
   "formFactor": "mobile",
   "categories": {
@@ -11,8 +11,8 @@
     "agentic-browsing": 100
   },
   "metrics": {
-    "largest-contentful-paint": 901.0856000000001,
-    "first-contentful-paint": 901.0856000000001,
+    "largest-contentful-paint": 754.0746999999999,
+    "first-contentful-paint": 754.0746999999999,
     "total-blocking-time": 0,
     "cumulative-layout-shift": 0
   }

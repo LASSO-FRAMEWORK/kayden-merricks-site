@@ -47,6 +47,11 @@ test('preview exposes only confirmed content and keeps all three indexing contro
     '>Academics</h2>', 'Coaches, reach Kayden directly by email.', 'Email Kayden', 'Hudl profile',
     'Instagram @kaydendasniper', 'X @kaydendasniper',
   ]) assert.ok(html.includes(copy), copy);
+  assert.match(html, /<p class="hero-intro">Kayden Merricks plays varsity basketball at P\.K\. Yonge Developmental Research School\.<\/p>/);
+  const embeds = [...html.matchAll(/data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]+)/g)];
+  assert.deepEqual(embeds.map(match => match[1]), ['RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c']);
+  assert.equal(html.split('Averaging 14.0 PPG').length - 1, 1);
+  assert.match(html, /12\.7 in his first 3\. \(Kayden Merricks Website Spec, p\. 3\)/);
   assertAnchors(html);
   assert.ok(html.includes('href="#film"'));
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)/)[1]);

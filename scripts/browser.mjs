@@ -23,9 +23,14 @@ try {
     const evidence = results[width] = await page.evaluate(()=>({
       cls:window.cls,overflow:document.documentElement.scrollWidth-innerWidth,
       watchBottom:document.querySelector('.hero-actions a').getBoundingClientRect().bottom,
-      headerHeight:document.querySelector('header').offsetHeight
+      headerHeight:document.querySelector('header').offsetHeight,
+      vitalRows:new Set([...document.querySelectorAll('.vitals > div')].map(el=>el.offsetTop)).size,
+      firstFilmTop:document.querySelector('#film article').getBoundingClientRect().top
     }));
     assert.equal(evidence.overflow,0);assert.equal(evidence.cls,0);assert.ok(evidence.watchBottom<=height);
+    assert.equal(evidence.vitalRows,1);
+    assert.equal(await page.locator('.hero-actions').getByRole('link',{name:'Email Kayden'}).getAttribute('href'),'mailto:Kayden03lee@icloud.com');
+    assert.equal(await page.locator('.nav-contact').getAttribute('href'),'#contact');
     assert.equal(await page.locator('iframe').count(),0);
     await shot(page,width+'-top');
     for(const section of await page.locator('main section').all()){

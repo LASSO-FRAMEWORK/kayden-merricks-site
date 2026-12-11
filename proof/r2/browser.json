@@ -2,30 +2,39 @@
   "320": {
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 534.15625,
-    "headerHeight": 61
+    "watchBottom": 494.1875,
+    "headerHeight": 61,
+    "vitalRows": 1,
+    "firstFilmTop": 788.3125,
+    "actionRows": 1
   },
   "390": {
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 536.5,
+    "watchBottom": 496.53125,
     "headerHeight": 61,
+    "vitalRows": 1,
+    "firstFilmTop": 790.65625,
     "axe": [],
     "playedSeconds": 0
   },
   "768": {
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 564,
-    "headerHeight": 61
+    "watchBottom": 538,
+    "headerHeight": 61,
+    "vitalRows": 1,
+    "firstFilmTop": 761.15625
   },
   "1440": {
     "cls": 0,
     "overflow": 0,
-    "watchBottom": 687.5625,
+    "watchBottom": 666.5625,
     "headerHeight": 70,
+    "vitalRows": 1,
+    "firstFilmTop": 986,
     "axe": [],
-    "playedSeconds": 1.055607
+    "playedSeconds": 0
   },
   "reducedAnimations": 0,
   "noJsLinks": [

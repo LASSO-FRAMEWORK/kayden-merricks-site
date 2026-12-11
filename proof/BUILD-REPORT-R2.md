@@ -20,3 +20,15 @@ Mobile Lighthouse measured 100 performance, 100 accessibility, 100 best practice
 The strict playback attempt on localhost:4545 recorded the semifinal advancing to 1.51 seconds at 390px and 1.85 seconds at 1440px. Both moving-frame screenshots were saved before a later page navigation timed out. Additional per-film verification uses the local Astro preview. The underlying video service can take longer to start than the site itself.
 
 The Astro preview returned byte-identical HTML to dist/index.html (SHA-256 8d18f2f3f55f2f7d1a251f270ee0073553b6dddd654c6dddd34eab92b75a9b45). On that preview, all three game clocks advanced past one second at 390px. See 390-playing-1.png, 390-playing-2.png and 390-playing-3.png. The desktop semifinal also advanced and is captured in 1440-playing-1.png. Earlier stalls are retained in the diagnostics.
+
+## Donald live-grade addendum
+
+The hero now opens the student's published email directly. Sticky Contact still navigates to the full contact block. Donald's exact one-sentence introduction is in the copy ledger. The three current vitals share one row on both phones. At 320px both actions also fit side by side.
+
+The trend cites the recruiting spec, page 3. The game-specific MaxPreps attributions stay with the Columbia and Buchholz lines and tiles. RESEARCH-TOP15 informed the compact profile and direct contact treatment. All player facts still come from the supplied Kayden materials.
+
+The amended content tests check the exact subline, three ordered privacy-enhanced embeds and a single sourced trend. The populated fixture and preview indexing controls passed. Mobile Lighthouse recorded 100 performance and accessibility, LCP 0.75 s and CLS 0. Current phone geometry and playback receipts are in r2/browser.json and r2/media-verification.json.
+
+On the final phone layout Watch Film ends at y=494.2 (320×568) and y=496.5 (390×844). The first film card starts at y=788.3 and y=790.7 respectively. There was zero horizontal overflow at either size, and axe returned zero violations at 390px and 1440px. Kimi high and the returning independent Sol medium reviewer found no code defect in the addendum.
+
+The full browser verification exited successfully. At 390px the semifinal reached 1.90 s, Columbia 1.54 s and Buchholz 1.73 s in their in-page youtube-nocookie players. The 1440px semifinal reached 1.68 s. The final static HTML matched the local preview byte for byte. The Engineering Lead milestone was sent and read back in the established recruiting-site reporting conversation.
