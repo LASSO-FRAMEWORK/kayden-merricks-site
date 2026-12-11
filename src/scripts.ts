@@ -1,4 +1,4 @@
-import { inView, stagger } from 'motion';
+import { inView, stagger, scroll, animate as count } from 'motion';
 import { animate } from 'motion/mini';
 
 document.addEventListener('click', event => {
@@ -34,6 +34,11 @@ if (navigation && 'IntersectionObserver' in window) {
   function updateCurrent() {
     const section = anchor?.section ?? (footerVisible ? 'contact' : current);
     const active = links.get(section) ?? (section === 'film' ? links.get('highlights') : undefined);
+    if (active && navigation) {
+      const box = active.getBoundingClientRect();
+      navigation.style.setProperty('--indicator-x', (box.left - navigation.getBoundingClientRect().left) + 'px');
+      navigation.style.setProperty('--indicator-w', String(box.width));
+    }
     for (const link of links.values()) {
       if (link === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -87,6 +92,8 @@ if (navigation && 'IntersectionObserver' in window) {
     }, { threshold: .85 });
     footerObserver.observe(footer);
   }
+  navigation.querySelector('.nav-scroll')?.addEventListener('scroll', updateCurrent);
+  document.fonts.ready.then(updateCurrent);
   observeSections();
   selectAnchor(location.hash.slice(1));
   window.addEventListener('resize', observeSections);
@@ -116,13 +123,24 @@ function setMotion() {
   animations = [];
   if (!preference.matches) return;
 
+  const portrait = document.querySelector('.portrait img');
+  if (portrait) {
+    const motion = animate(portrait, { transform: ['translateY(0%)','translateY(3%)'] });
+    animations.push(motion);
+    observers.push(scroll(motion, {target: document.querySelector('.hero')!, offset:['start start','end start']}));
+  }
+  observers.push(inView('[data-count]', element => {
+    const value = Number(element.getAttribute('data-count'));
+    const counter = count(0, value, {duration:.65,onUpdate:n => {element.textContent=String(Math.round(n));}});
+    observers.push(() => {counter.stop(); element.textContent=String(value);});
+  }));
   if (!namePlayed) {
     observers.push(inView('.hero h1', heading => {
       namePlayed = true;
       const lines = heading.querySelectorAll('span');
       const lineDelay = stagger(.055);
       lines.forEach((line, index) => {
-        animations.push(animate(line, { transform: ['translateY(7px)', 'none'] }, {
+        animations.push(animate(line, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], transform: ['translateY(18px)', 'none'] }, {
           duration: .32,
           delay: Math.min(.14, lineDelay(index, lines.length)),
           ease,
@@ -131,13 +149,13 @@ function setMotion() {
     }));
   }
 
-  observers.push(inView('[data-enter]', element => {
-    animations.push(animate(element, { opacity: [.88, 1], transform: ['translateY(8px)', 'none'] }, {
+  observers.push(inView('.section-title', element => {
+    animations.push(animate(element, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'], transform: ['translateY(8px)', 'none'] }, {
       duration: .34,
       ease,
     }));
   }));
-  for (const group of document.querySelectorAll('[data-stagger]')) {
+  for (const group of document.querySelectorAll('[data-stagger]:not(.film-grid)')) {
     const delay = stagger(.07);
     // Observe children individually so a tall mobile stack reveals only as it enters view.
     Array.from(group.children).forEach((child, index, siblings) => {
@@ -154,3 +172,15 @@ function setMotion() {
 
 setMotion();
 preference.addEventListener('change', setMotion);
+
+const copy = document.querySelector<HTMLButtonElement>('.copy-email');
+if (copy && navigator.clipboard) {
+  copy.hidden = false;
+  copy.onclick = async () => {
+    const status = document.querySelector('.copy-status')!;
+    try {
+      await navigator.clipboard.writeText(copy.dataset.address!);
+      status.textContent = copy.dataset.success!;
+    } catch { status.textContent = copy.dataset.error!; }
+  };
+}

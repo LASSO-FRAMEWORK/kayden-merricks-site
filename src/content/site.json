@@ -15,6 +15,7 @@
     "profile": "5'11\" PG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
     "achievement": "2025 SIAA State Champ & Tournament MVP • 4.2 GPA",
     "intro": "Kayden Merricks plays varsity basketball at P.K. Yonge Developmental Research School. Watch him play, see his full game film, and reach him below.",
+    "portraitAlt": "Kayden Merricks in his P.K. Yonge basketball uniform",
     "shareProfile": "5'11\" PG | Class of 2027 | PKY",
     "poster": {"src": "", "alt": ""}
   },
@@ -22,9 +23,9 @@
   "vitals": {"position": "PG (Point Guard)", "height": "5'11\"", "weight": "", "wingspan": "", "jersey": "", "gpa": "4.2"},
   "highlights": {"reel": null, "clips": []},
   "film": [
-    {"title": "SIAA State Championship Semifinal, last season", "result": "", "line": "Kayden scored 31 points.", "trend": "", "url": "https://youtu.be/RPVhdQdtr04?si=3QKzwvZ-YFgcOLfl", "posterAlt": "YouTube thumbnail for the SIAA State Championship semi-final", "poster": "RPVhdQdtr04.jpg", "jersey": "", "access": ""},
-    {"title": "vs Columbia Tigers, Sat Nov 28, 2026, tournament, neutral site", "result": "PKY won 62-52 (4-0).", "line": "Kayden had 14 points, 5 assists and 3 steals (MaxPreps).", "trend": "", "url": "https://youtu.be/rcKLuWCB5bg", "posterAlt": "YouTube thumbnail for the Columbia Tigers game", "poster": "rcKLuWCB5bg.jpg", "jersey": "", "access": ""},
-    {"title": "at Buchholz Bobcats, Sat Dec 5, 2026, away", "result": "PKY won 62-42 (6-1).", "line": "Kayden had 18 points and 3 steals (MaxPreps).", "trend": "Averaging 14.0 PPG over his last 4 games, up from 12.7 in his first 3.", "url": "https://youtu.be/ky1AOuuzQ_c", "posterAlt": "YouTube thumbnail for the Buchholz Bobcats game", "poster": "ky1AOuuzQ_c.jpg", "jersey": "", "access": ""},
+    {"title": "SIAA State Championship Semifinal, last season", "result": "", "line": "Kayden scored 31 points.", "trend": "", "url": "https://youtu.be/RPVhdQdtr04?si=3QKzwvZ-YFgcOLfl", "posterAlt": "YouTube thumbnail for the SIAA State Championship semi-final", "poster": "RPVhdQdtr04.jpg", "cover": "SIAA SEMIFINAL", "points": 31, "caption": "SIAA semifinal", "jersey": "", "access": ""},
+    {"title": "vs Columbia Tigers, Sat Nov 28, 2026, tournament, neutral site", "result": "PKY won 62-52 (4-0).", "line": "Kayden had 14 points, 5 assists and 3 steals (MaxPreps).", "trend": "", "url": "https://youtu.be/rcKLuWCB5bg", "posterAlt": "YouTube thumbnail for the Columbia Tigers game", "poster": "rcKLuWCB5bg.jpg", "points": 14, "caption": "vs Columbia · MaxPreps", "jersey": "", "access": ""},
+    {"title": "at Buchholz Bobcats, Sat Dec 5, 2026, away", "result": "PKY won 62-42 (6-1).", "line": "Kayden had 18 points and 3 steals (MaxPreps).", "trend": "Averaging 14.0 PPG over his last 4 games, up from 12.7 in his first 3.", "url": "https://youtu.be/ky1AOuuzQ_c", "posterAlt": "YouTube thumbnail for the Buchholz Bobcats game", "poster": "ky1AOuuzQ_c.jpg", "points": 18, "caption": "at Buchholz · MaxPreps", "jersey": "", "access": ""},
     null
   ],
   "stats": {
@@ -53,6 +54,11 @@
   "ogImage": "",
   "analytics": {"gaId": ""},
   "labels": {
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Select the address to copy it.",
+    "points": "PTS",
+    "school": "P.K. Yonge Developmental Research School",
     "skip": "Skip to content",
     "navigation": "Main navigation",
     "social": "Social profiles",

@@ -32,9 +32,9 @@ const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
     {has(video.result) && <div class="film-context">{video.result}</div>}
   </div>
   <div class="film-screen">
-    <a class="facade" href={url.href} target="_blank" rel="noopener" aria-label={action}
+    <a style={localPoster && !video.cover ? `--poster:url("${localPoster.src}")` : undefined} class="facade" href={url.href} target="_blank" rel="noopener" aria-label={video.cover ? `${video.cover} — ${action}` : action}
       data-embed={embed || undefined} data-video-title={video.title}>
-      {localPoster ? (
+      {video.cover ? <span class="cover">{video.cover}</span> : localPoster ? (
         <Image src={localPoster} width={localPoster.width} height={localPoster.height} alt={alt || ''}
           format="webp" quality={82} widths={posterWidths}
           sizes={featured ? '(min-width: 1440px) 720px, (min-width: 800px) 52vw, 92vw' : '(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw'}
@@ -49,7 +49,7 @@ const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
   <div class="film-details">
     <div>
       {has(video.line) && <div class="film-line">{video.line}</div>}
-      {has(video.trend) && <div class="source">{video.trend}</div>}
+
       {has(video.jersey) && <div class="source">{labels.vitals.jersey} {video.jersey}</div>}
       {has(video.access) && <div class="source">{labels.coachAccess} {has(email) && <a href={`mailto:${email}`}>{labels.requestAccess}</a>}</div>}
     </div>

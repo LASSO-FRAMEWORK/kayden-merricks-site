@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import portrait from '../assets/film/rcKLuWCB5bg.jpg';
+import profileFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
 import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
 import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import site from '../content/site.json';
@@ -16,7 +18,7 @@ const reel = { ...site.highlights.reel, title: t.reel };
 const hasReel = has(reel.url);
 const clips = site.highlights.clips.filter(video => has(video.url) && has(video.title)).slice(0, 3);
 const highlights = [...(hasReel ? [reel] : []), ...clips];
-const featured = hasReel ? reel : film[0];
+
 const filmAnchor = hasReel ? 'highlights' : has(film) ? 'film' : 'highlights';
 const gameLines = film.filter(video => has([video.line, video.trend]));
 const averages = [['current', stats.current], ['prior', stats.prior]].filter(([, values]) => has(values));
@@ -74,7 +76,7 @@ const schema = JSON.stringify({
       <meta property="og:image:alt" content={site.name} />
       {!has(site.ogImage) && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
     </>}
-    {has(site.siteUrl) && <meta property="og:url" content={site.siteUrl} />}
+    {has(shareOrigin) && <meta property="og:url" content={shareOrigin} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={site.title} />
     <meta name="twitter:description" content={site.description} />
@@ -82,10 +84,10 @@ const schema = JSON.stringify({
       <meta name="twitter:image" content={shareImage} />
       <meta name="twitter:image:alt" content={site.name} />
     </>}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="icon" href="/favicon.ico" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
-    <style is:inline set:html={`@font-face{font-family:Barlow Condensed;src:url("${displayFont}") format("woff2");font-weight:800;font-display:swap}@font-face{font-family:Inter;src:url("${bodyFont}") format("woff2");font-weight:400 800;font-display:swap}`} />
+    <style is:inline set:html={`@font-face{font-family:Barlow Condensed;src:url("${profileFont}");font-weight:700;font-display:swap}@font-face{font-family:Barlow Condensed;src:url("${displayFont}") format("woff2");font-weight:800;font-display:swap}@font-face{font-family:Inter;src:url("${bodyFont}") format("woff2");font-weight:400 800;font-display:swap}`} />
     <script type="application/ld+json" is:inline set:html={schema}></script>
     {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
     {gaId && <script is:inline define:vars={{ gaId }}>
@@ -99,7 +101,7 @@ const schema = JSON.stringify({
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <nav class="shell nav" aria-label={t.navigation} data-section-nav>
-        <a class="wordmark" href="#top">{site.name}</a>
+        <a class="wordmark" href="#top" aria-label={`${site.name.split(" ").map(word => word[0]).join("")} — ${site.name}`}><span>{site.name}</span><b aria-hidden="true">{site.name.split(" ").map(word => word[0]).join("")}</b></a>
         <div class="nav-scroll">
           {nav.map(([key, label]) => <a href={`#${key === 'film' ? filmAnchor : key}`}>{label}</a>)}
         </div>
@@ -128,7 +130,7 @@ const schema = JSON.stringify({
               {socials.map(([key, label]) => <li><a href={contact[key]} target="_blank" rel="noopener" aria-label={label}><Icon name={key} /></a></li>)}
             </ul>}
           </div>
-          {featured && <Film video={featured} labels={t} featured posterOverride={site.hero.poster} email={contact.email} />}
+          <div class="portrait"><Image src={portrait} widths={[220,360,580]} sizes="(max-width:799px) 34vw, 48vw" format="webp" alt={site.hero.portraitAlt} loading="eager" fetchpriority="high" /></div>
         </div>
       </section>
 
@@ -165,11 +167,11 @@ const schema = JSON.stringify({
               <h3 class="kicker">{t.honors}</h3>
               <ul>{stats.honors.filter(has).map(honor => <li>{honor}</li>)}</ul>
             </div>}
-            {has(gameLines) && <div class="game-lines" data-stagger>
-              {gameLines.map(game => <div class="game-line">
-                <strong>{game.title}</strong>
-                <div>{has(game.line) && <div>{game.line}</div>}{has(game.trend) && <span>{game.trend}</span>}</div>
+            {has(gameLines) && <div class="numbers">
+              {gameLines.filter(game => has(game.points)).map(game => <div class="number-tile">
+                <strong data-count={game.points}>{game.points}</strong><b>{t.points}</b><small>{game.caption}</small>
               </div>)}
+              {gameLines.filter(game => has(game.trend)).map(game => <p>{game.trend}</p>)}
             </div>}
           </div>
           {has(averages) && <div class="section-detail" data-enter>
@@ -204,7 +206,7 @@ const schema = JSON.stringify({
           <div>
             <h2 class="section-title">{hasCharacter ? t.academicsAndCharacter : t.academics}</h2>
             {hasCharacter && <h3 class="subhead">{t.academics}</h3>}
-            <Details fields={t.academicFields} values={academicFields} />
+            <p>{t.school}</p><Details fields={t.academicFields} values={academicFields} />
           </div>
           {has(site.vitals.gpa) && <div class="academic-card"><span>{t.vitals.gpa}</span><strong>{site.vitals.gpa}</strong></div>}
           {hasCharacter && <div class="character">
@@ -247,6 +249,8 @@ const schema = JSON.stringify({
           </dl>}
           {has(contact.email) && <div class="contact-cta">
             <p class="coach-line">{t.coachLine}</p>
+            <a class="direct-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <button hidden class="copy-email" data-address={contact.email} data-success={t.copied} data-error={t.copyFailed}>{t.copyEmail}</button><span role="status" class="copy-status"></span>
             <a class="button primary email-button" href={`mailto:${contact.email}`}><Icon name="email" />{t.emailButton}<Icon name="arrow" /></a>
           </div>}
           {has(roles) && <dl class="detail-list contact-roles">

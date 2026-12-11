@@ -110,7 +110,7 @@ h1 span { display: block; }
 .film-screen { position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 9; min-height: 200px; background: #0b1424; }
 .featured .film-screen { grid-area: 1 / 1; border-radius: 4px 4px 0 0; }
 .facade, .film-screen iframe { position: absolute; inset: 0; display: grid; width: 100%; height: 100%; place-items: center; border: 0; border-radius: inherit; overflow: hidden; }
-.facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.18); }
+.facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .facade::after { content: ""; position: absolute; inset: 0; background: rgb(5 14 30 / .11); }
 .featured .facade::after { background: linear-gradient(0deg, rgb(4 11 23 / .98), rgb(4 11 23 / .75) 29%, rgb(4 11 23 / .13) 69%); }
 .play-button {
@@ -260,3 +260,36 @@ th, td { border-bottom: 1px solid var(--line); padding: 8px; }
   }
   .film-card:has(.facade:active) { translate: 0 -1px; }
 }
+.hero{background:var(--navy);overflow:clip}
+.hero-inner{position:relative;isolation:isolate}
+.hero-inner::before,.cover::before{content:"";position:absolute;width:78%;aspect-ratio:1;border:1px solid #f2ce772c;border-radius:50%;top:-32%;right:-12%;pointer-events:none;z-index:-1}
+.portrait{position:relative;overflow:hidden;align-self:stretch;background:var(--navy);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+.portrait img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:center top}
+.hero-copy{position:relative;z-index:1}
+.profile{font:700 clamp(1rem,1.4vw,1.3rem)/1.2 var(--display);text-transform:uppercase;letter-spacing:.08em}
+.achievement{display:inline-block;border:1px solid #f2ce7780;padding:5px 9px;border-radius:2px}
+.hero-intro,.nav-scroll a{font-size:14px}
+.vitals dt,.kicker,.source,.film-context,.source-link{font-size:13px}
+.nav .wordmark b{display:none}
+.footer-inner div a{min-width:44px;justify-content:center}
+.film-section{border-block-start:6px dashed var(--dark-line)}
+.film-screen{min-height:0}
+.facade img{object-fit:contain;filter:none}
+.facade:has(img)::before{content:"";position:absolute;inset:-15px;background:linear-gradient(#08152a65,#08152a65),var(--poster) center/cover;filter:blur(12px)}
+.play-button{background:var(--accent);bottom:12px;right:12px;width:48px;height:48px}
+.cover{position:absolute;inset:0;display:grid;align-content:center;padding:10%;font:800 clamp(2.4rem,4.4vw,5rem)/.88 var(--display);max-width:100%;color:var(--accent);background:repeating-linear-gradient(90deg,transparent 0 24px,#ffffff09 25px),linear-gradient(130deg,#233c59,#08152a);isolation:isolate}
+.cover::before{width:75%;top:-50%;right:-30%;box-shadow:0 0 0 36px #ffffff06}
+.film-details{display:block;padding:12px 16px}.source-link{width:fit-content}
+.film-card:has(iframe){grid-column:1/-1;translate:none}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:12px}.number-tile{border-top:2px solid var(--ink);padding-top:10px}.number-tile strong{font:800 clamp(3rem,6vw,6rem)/1 var(--display);display:block;font-variant-numeric:tabular-nums}.number-tile small{display:block}.numbers p{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line)}
+.direct-email{font-weight:700;font-size:clamp(1rem,2vw,1.5rem);display:inline-flex;min-height:44px;align-items:center}.copy-email{background:none;border:1px solid var(--line);padding:8px;min-height:44px;margin-left:6px;cursor:pointer}.email-button{display:flex}.copy-status{display:block}
+@media(max-width:799px){
+.nav{display:flex;min-height:60px;padding:0;gap:10px}.nav .wordmark span,.nav-contact svg{display:none}.nav .wordmark b{display:inline;color:var(--accent)}.nav-scroll{gap:10px;flex:1}.nav-contact{padding-inline:8px}
+.hero-inner{display:block}.portrait{position:absolute;right:0;top:10px;width:34%;height:clamp(115px,32vw,210px)}h1{width:66%;font-size:clamp(3.5rem,16vw,7rem)}.profile{margin-top:24px}.vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.nav{position:relative}.nav::after{content:"";position:absolute;pointer-events:none;bottom:0;left:0;width:1px;height:2px;background:var(--accent);transform-origin:left;transform:translateX(var(--indicator-x,0px)) scaleX(var(--indicator-w,0))}
+.nav a::after{display:none}
+@media(prefers-reduced-motion:no-preference){.nav::after{transition:transform .22s ease}}
+@media(max-width:359px){h1{font-size:15vw}}
+
+@media(max-width:559px){.film-card:has(iframe) .film-screen{width:100vw;margin-left:calc((100% - 100vw)/2)}}

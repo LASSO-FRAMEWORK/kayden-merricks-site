@@ -1,0 +1,36 @@
+{
+  "320": {
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 534.15625,
+    "headerHeight": 61
+  },
+  "390": {
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 536.5,
+    "headerHeight": 61,
+    "axe": [],
+    "playedSeconds": 0
+  },
+  "768": {
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 564,
+    "headerHeight": 61
+  },
+  "1440": {
+    "cls": 0,
+    "overflow": 0,
+    "watchBottom": 687.5625,
+    "headerHeight": 70,
+    "axe": [],
+    "playedSeconds": 1.055607
+  },
+  "reducedAnimations": 0,
+  "noJsLinks": [
+    "https://youtu.be/RPVhdQdtr04?si=3QKzwvZ-YFgcOLfl",
+    "https://youtu.be/rcKLuWCB5bg",
+    "https://youtu.be/ky1AOuuzQ_c"
+  ]
+}
