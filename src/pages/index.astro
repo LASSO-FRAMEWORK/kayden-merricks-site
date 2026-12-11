@@ -5,12 +5,15 @@ import profileFont from '@fontsource/barlow-condensed/files/barlow-condensed-lat
 import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
 import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import site from '../content/site.json';
+import maxpreps from '../content/maxpreps.json';
 import { has } from '../content/present.mjs';
+import { asOfLabel, currentStatLabels, rankingContexts, scheduleDateLabel, scheduleRows, seasonRecord } from '../content/maxpreps-display.mjs';
 import Icon from '../components/Icon.astro';
 import FilmHeading from '../components/FilmHeading.astro';
 import Film from '../components/Film.astro';
 import Details from '../components/Details.astro';
 import Court from '../components/Court.astro';
+import ContactForm from '../components/ContactForm.astro';
 import '../styles/site.css';
 
 const { labels: t, contact, stats, academics, character } = site;
@@ -23,10 +26,13 @@ const highlights = [...(hasReel ? [reel] : []), ...clips];
 
 const filmAnchor = hasReel ? 'highlights' : has(film) ? 'film' : 'highlights';
 const gameLines = film.filter(video => has([video.line, video.trend]));
-const averages = [['current', stats.current], ['prior', stats.prior]].filter(([, values]) => has(values));
-const metrics = Object.entries(t.metrics).filter(([key]) => averages.some(([, values]) => has(values[key])));
+const averages = [['current', maxpreps.stats], ['prior', stats.prior]];
+const metrics = Object.entries({ ...t.metrics, pointsPer32: t.pointsPer32 })
+  .filter(([key]) => averages.some(([, values]) => has(values[key])));
+const honors = stats.honors.filter(has).map(honor => typeof honor === 'string' ? { text: honor } : honor);
 const measures = site.measurables.filter(item => [item.name, item.value, item.where, item.when].every(has));
 const schedule = site.schedule.games.filter(game => Object.keys(t.scheduleFields).some(key => has(game[key])));
+const gameSchedule = scheduleRows(maxpreps.schedule);
 const activities = character.items.filter(item => has(item.activity));
 const approvedQuote = [character.quote.text, character.quote.name, character.quote.title].every(has) ? character.quote : null;
 const hasCharacter = has([activities, approvedQuote]);
@@ -36,10 +42,11 @@ const gallery = site.photos.filter(photo => has(photo.alt) && photos[`/src/asset
 const roles = Object.entries(t.roles).filter(([key]) => key === 'parent'
   ? has([contact.parent.phone, contact.parent.email]) : has(contact[key]));
 const hasContact = has(contact.email) || has(socials) || has(roles);
+const phoneLink = contact.phone && `tel:+1${contact.phone.replace(/\D/g, '')}`;
 const sections = {
   film: has(film) || has(highlights),
-  stats: has([stats.honors, gameLines, averages, measures, contact.hudl]),
-  schedule: has(schedule),
+  stats: has([honors, gameLines, averages, measures, contact.hudl]),
+  schedule: has([schedule, gameSchedule]),
   academics: has([site.vitals.gpa, academics, activities, approvedQuote]),
   about: has(site.about.text),
   photos: has(gallery),
@@ -57,7 +64,9 @@ const team = {
 };
 const schema = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, description: site.description,
-  memberOf: team, award: stats.honors.filter(has), sameAs: socials.map(([key]) => contact[key]),
+  height: site.vitals.height, jobTitle: site.vitals.position,
+  affiliation: { '@type': 'EducationalOrganization', name: t.school },
+  memberOf: team, award: honors.map(honor => honor.text), sameAs: socials.map(([key]) => contact[key]),
   ...(has(contact.email) && { email: contact.email }),
 }).replaceAll('<', '\\u003c');
 ---
@@ -104,7 +113,7 @@ const schema = JSON.stringify({
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <nav class="shell nav" aria-label={t.navigation} data-section-nav>
-        <a class="wordmark" href="#top" aria-label={`${site.name.split(" ").map(word => word[0]).join("")} — ${site.name}`}><span>{site.name}</span><b aria-hidden="true">{site.name.split(" ").map(word => word[0]).join("")}</b></a>
+        <a class="wordmark" href="#top" aria-label={`${site.name.split(" ").map(word => word[0]).join("")}, ${site.name}`}><span>{site.name}</span><b aria-hidden="true">{site.name.split(" ").map(word => word[0]).join("")}</b></a>
         <div class="nav-scroll">
           {nav.map(([key, label]) => <a href={`#${key === 'film' && !has(film) ? filmAnchor : key}`}>{label}</a>)}
         </div>
@@ -120,7 +129,7 @@ const schema = JSON.stringify({
             <div class="achievement">{site.hero.achievement}</div>
             {has(site.hero.intro) && <p class="hero-intro">{site.hero.intro}</p>}
             {has(site.scoutingSummary) && <p class="scouting">{site.scoutingSummary}</p>}
-            <dl class="vitals">
+            <dl class:list={['vitals', { 'vitals--jersey': has(site.vitals.jersey) }]}>
               {Object.entries(t.vitals).filter(([key]) => has(site.vitals[key])).map(([key, label]) => (
                 <div><dt>{label}</dt><dd>{site.vitals[key]}</dd></div>
               ))}
@@ -174,11 +183,38 @@ const schema = JSON.stringify({
             <h2 class="section-title">{t.stats}</h2>
             {has(contact.hudl) && <a class="text-link" href={contact.hudl} target="_blank" rel="noopener">{t.hudlHub}<Icon name="out" /></a>}
           </div>
+          <div class="section-detail season-stats" data-reveal>
+            <table><caption>{t.season}</caption>
+              <thead><tr><th scope="col">{t.metric}</th>{averages.map(([key]) => {
+                const [name, year] = t[key].split(/ (?=\(\d{4}-\d{2}\)$)/);
+                return <th scope="col">{name} <span>{year}</span></th>;
+              })}</tr></thead>
+              <tbody>{metrics.map(([key, label]) => <tr>
+                <th scope="row">{label}</th>
+                {averages.map(([period, values]) => period === 'current' && Object.hasOwn(currentStatLabels, key)
+                  ? <td data-current-stat={key}>{values[key]}</td>
+                  : <td>{has(values[key]) ? values[key] : null}</td>)}
+              </tr>)}</tbody>
+            </table>
+            <div class="season-context">
+              <p class="snapshot-meta"><span>{t.asOf} <time data-maxpreps-as-of datetime={maxpreps.asOf}>{asOfLabel(maxpreps.asOf)}</time></span>
+                <a class="text-link" data-maxpreps-source href={maxpreps.source}>{t.maxpreps}<Icon name="out" /></a>
+              </p>
+              <p class="season-record" data-maxpreps-record>{seasonRecord(maxpreps.stats)}</p>
+              <div class="season-ranking-panel">
+                <h3 class="subhead" data-maxpreps-rank-heading hidden={!Object.keys(maxpreps.stats.rankings ?? {}).length}>{t.rankings}</h3>
+                <ul class="season-rankings" data-maxpreps-ranks>{Object.entries(rankingContexts).map(([key, label]) =>
+                  maxpreps.stats.rankings?.[key] && <li><strong data-maxpreps-rank={key}>#{maxpreps.stats.rankings[key]}</strong> {label}</li>
+                )}</ul>
+              </div>
+              {has(stats.sourceUrl) && <a class="text-link" href={stats.sourceUrl}>{t.source}<Icon name="out" /></a>}
+            </div>
+          </div>
           <div class="stats-layout">
-            {has(stats.honors) && <div class="award dark" data-reveal="wipe">
+            {has(honors) && <div class="award dark" data-reveal="wipe">
               <span class="glint" aria-hidden="true"></span>
               <h3 class="kicker">{t.honors}</h3>
-              <ul>{stats.honors.filter(has).map(honor => <li>{honor}</li>)}</ul>
+              <ul>{honors.map(honor => <li>{honor.url ? <a href={honor.url}>{honor.text}</a> : honor.text}</li>)}</ul>
             </div>}
             {has(gameLines) && <div class="numbers" data-stagger>
               {gameLines.filter(game => has(game.points)).map(game => <div class="number-tile">
@@ -188,13 +224,6 @@ const schema = JSON.stringify({
               {gameLines.filter(game => has(game.trend)).map(game => <p class="trend"><span class="rule" aria-hidden="true"></span>{game.trend}</p>)}
             </div>}
           </div>
-          {has(averages) && <div class="section-detail" data-reveal>
-            <table><caption>{t.season}</caption>
-              <thead><tr><th scope="col">{t.metric}</th>{averages.map(([key]) => <th scope="col">{t[key]}</th>)}</tr></thead>
-              <tbody>{metrics.map(([key, label]) => <tr><th scope="row">{label}</th>{averages.map(([, values]) => <td>{has(values[key]) ? values[key] : null}</td>)}</tr>)}</tbody>
-            </table>
-            {has(stats.sourceUrl) && <a class="text-link" href={stats.sourceUrl}>{t.source}<Icon name="out" /></a>}
-          </div>}
           {has(measures) && <div class="section-detail" data-reveal>
             <h3 class="subhead">{t.measurables}</h3>
             <dl class="detail-list">{measures.map(item => <div><dt>{item.name}</dt><dd>{item.value} · {item.where} · {item.when}</dd></div>)}</dl>
@@ -205,13 +234,43 @@ const schema = JSON.stringify({
       {sections.schedule && <section id="schedule" class="section paper">
         <div class="shell">
           <h2 class="section-title">{t.schedule}</h2>
+          <p class="snapshot-meta"><span>{t.asOf} <time data-maxpreps-as-of datetime={maxpreps.asOf}>{asOfLabel(maxpreps.asOf)}</time></span>
+            <a class="text-link" href={maxpreps.source}>{t.maxpreps}<Icon name="out" /></a>
+          </p>
           {has(site.schedule.invite) && <p>{site.schedule.invite}</p>}
-          <div class="schedule-grid" data-stagger>
+          <div class="schedule-table-frame" role="region" aria-label="Played and upcoming games" tabindex="0">
+          <table class="season-schedule">
+            <caption>{t.played} &amp; {t.upcoming}</caption>
+            <colgroup><col class="schedule-date-column" /><col /><col class="schedule-outcome-column" /></colgroup>
+            <thead><tr><th scope="col">Date</th><th scope="col">Opponent or event</th><th scope="col">Result or time</th></tr></thead>
+            <tbody data-maxpreps-schedule>{gameSchedule.map(game => (
+              <tr data-maxpreps-date={game.date} data-maxpreps-opponent={game.opponent}>
+                <th scope="row"><time datetime={game.date}>{scheduleDateLabel(game.date, Boolean(game.result))}</time></th>
+                <td>{game.opponent}</td>
+                <td><span data-maxpreps-outcome class:list={['schedule-outcome', { 'is-result': game.result }]}>{game.result ?? game.when}</span></td>
+              </tr>
+            ))}</tbody>
+          </table>
+          </div>
+          <div class="section-detail postseason">
+            <h3 class="subhead">{t.postseason}</h3>
+            <p>{maxpreps.schedule.postseason}</p>
+          </div>
+          {has(schedule) && <div class="schedule-grid" data-stagger>
             {schedule.map(game => <article class="schedule-game">
               {game.featured === true && <div class="kicker">{t.scheduleFeatured}</div>}
               <Details fields={t.scheduleFields} values={game} />
             </article>)}
-          </div>
+          </div>}
+        </div>
+      </section>}
+
+      {sections.about && <section id="about" class="section paper">
+        <div class="shell">
+          <h2 class="section-title">{t.about}</h2>
+          <blockquote class="prose about-quote" data-reveal>
+            {site.about.text.split(/\n\s*\n/).filter(has).map(paragraph => <p>{paragraph}</p>)}
+          </blockquote>
         </div>
       </section>}
 
@@ -231,19 +290,12 @@ const schema = JSON.stringify({
         </div>
       </section>}
 
-      {sections.about && <section id="about" class="section paper">
-        <div class="shell">
-          <h2 class="section-title">{t.about}</h2>
-          <div class="prose" data-reveal>{site.about.text.split(/\n\s*\n/).filter(has).map(paragraph => <p>{paragraph}</p>)}</div>
-        </div>
-      </section>}
-
       {sections.photos && <section id="photos" class="section paper">
         <div class="shell">
           <h2 class="section-title">{t.photos}</h2>
           <div class="photo-grid" data-stagger>{gallery.map(photo => <figure>
-            <Image src={photos[`/src/assets/photos/${photo.src}`]} alt={photo.alt} layout="constrained" width={960}
-              sizes="(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw" loading="lazy" />
+            <Image src={photos[`/src/assets/photos/${photo.src}`]} alt={photo.alt} format="webp" quality={78} width={960}
+              widths={[320, 480, 640, 960]} sizes="(min-width: 900px) 23vw, (min-width: 560px) 31vw, 45vw" loading="lazy" decoding="async" />
             {has(photo.caption) && <figcaption>{photo.caption}</figcaption>}
           </figure>)}</div>
         </div>
@@ -256,8 +308,9 @@ const schema = JSON.stringify({
             <h2 class="section-title">{t.contact}</h2>
             {has(contact.profile) && <p>{contact.profile}</p>}
           </div>
-          {has([contact.email, socials]) && <dl class="contact-socials">
+          {has([contact.email, contact.phone, socials]) && <dl class="contact-socials">
             {has(contact.email) && <div><dt>{t.email}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>}
+            {phoneLink && <div><dt>{t.phone}</dt><dd><a href={phoneLink}>{contact.phone}</a></dd></div>}
             {socials.map(([key]) => <div><dt>{t.contactPlatforms[key].label}</dt><dd>
               <a href={contact[key]} target="_blank" rel="noopener">{t.contactPlatforms[key].link}<Icon name="out" /></a>
             </dd></div>)}
@@ -276,12 +329,13 @@ const schema = JSON.stringify({
               {has(contact[key].email) && <a href={`mailto:${contact[key].email}`}>{contact[key].email}</a>}
             </dd></div>)}
           </dl>}
+          {has(contact.email) && <ContactForm email={contact.email} />}
         </div>
       </section>}
     </main>
     {hasContact && <footer class="dark">
       <div class="shell footer-inner">
-        <a class="wordmark" href="#top">{site.name}</a>
+        <a class="wordmark copyright" href="#top">{t.copyright}</a>
         <div>
           {has(contact.email) && <a href={`mailto:${contact.email}`}>{t.email}</a>}
           {socials.map(([key, label]) => <a href={contact[key]} target="_blank" rel="noopener">{label}</a>)}
@@ -289,5 +343,6 @@ const schema = JSON.stringify({
       </div>
     </footer>}
     <script src="../scripts.ts"></script>
+    <script src="../maxpreps-client.ts"></script>
   </body>
 </html>

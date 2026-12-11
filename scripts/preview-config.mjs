@@ -3,7 +3,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 const { preview } = JSON.parse(await readFile('src/content/site.json', 'utf8'));
 if (typeof preview !== 'boolean') throw new Error('site.json preview must be a boolean');
 
-const config = { framework: 'astro', outputDirectory: 'dist' };
+const config = {
+  framework: 'astro',
+  outputDirectory: 'dist',
+  crons: [{ path: '/api/maxpreps', schedule: '0 10 * * *' }],
+};
 if (preview) {
   config.headers = [{
     source: '/(.*)',

@@ -3,8 +3,8 @@
   "previewUrl": "https://kayden-merricks-r3.vercel.app",
   "siteUrl": "",
   "name": "Kayden Merricks",
-  "title": "Kayden Merricks | 5'11\" PG, Class of 2027 | PKY Basketball",
-  "description": "Kayden Merricks, 5'11\" point guard, Class of 2027, PKY, Gainesville, FL. 2025 SIAA State Champ and Tournament MVP. 4.2 GPA. Full game film and contact.",
+  "title": "Kayden Merricks | 5'10\" PG/SG, Class of 2027 | PKY Basketball, Gainesville FL",
+  "description": "Kayden Merricks, 5'10\" PG/SG, Class of 2027, P.K. Yonge, Gainesville, FL. 2026 SIAA Sunshine Division Tournament MVP. 4.2 GPA.",
   "team": {
     "name": "P.K. Yonge (PKY) Varsity Basketball",
     "sport": "Basketball",
@@ -12,13 +12,13 @@
     "region": "FL"
   },
   "hero": {
-    "profile": "5'11\" PG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
-    "achievement": "2025 SIAA State Champ & Tournament MVP • 4.2 GPA",
+    "profile": "5'10\" PG/SG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
+    "achievement": "2026 SIAA Sunshine Division State Champ & Tournament MVP • 4.2 GPA",
     "intro": "Kayden Merricks plays varsity basketball at P.K. Yonge Developmental Research School.",
     "portraitAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball"
   },
   "scoutingSummary": "",
-  "vitals": {"position": "PG (Point Guard)", "height": "5'11\"", "weight": "", "wingspan": "", "jersey": "", "gpa": "4.2"},
+  "vitals": {"position": "PG/SG (point guard / shooting guard)", "height": "5'10\"", "weight": "", "wingspan": "", "jersey": "3", "gpa": "4.2"},
   "highlights": {
     "reel": {
       "url": "https://youtu.be/216YJzzQnjE",
@@ -35,32 +35,73 @@
     "clips": []
   },
   "film": [
-    {"title": "SIAA State Championship Semifinal, last season", "result": "", "line": "Kayden scored 31 points.", "trend": "", "url": "https://youtu.be/RPVhdQdtr04?si=3QKzwvZ-YFgcOLfl", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-siaa-semifinal.jpg", "points": 31, "caption": "SIAA semifinal · Kayden Merricks Website Spec, p. 3", "jersey": "", "access": ""},
-    {"title": "vs Columbia Tigers, Sat Nov 28, 2026, tournament, neutral site", "result": "PKY won 62-52 (4-0).", "line": "Kayden had 14 points, 5 assists and 3 steals (MaxPreps).", "trend": "", "url": "https://youtu.be/rcKLuWCB5bg", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-vs-columbia-tigers.jpg", "points": 14, "caption": "vs Columbia · MaxPreps", "jersey": "", "access": ""},
-    {"title": "at Buchholz Bobcats, Sat Dec 5, 2026, away", "result": "PKY won 62-42 (6-1).", "line": "Kayden had 18 points and 3 steals (MaxPreps).", "trend": "Averaging 14.0 PPG over his last 4 games, up from 12.7 in his first 3. (Kayden Merricks Website Spec, p. 3)", "url": "https://youtu.be/ky1AOuuzQ_c", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-at-buchholz-bobcats.jpg", "points": 18, "caption": "at Buchholz · MaxPreps", "jersey": "", "access": ""},
+    {"title": "SIAA State Championship Semifinal (junior year, The Rock School)", "result": "", "line": "Kayden scored 31 points with 4 assists.", "trend": "", "url": "https://youtu.be/4cC_-BUEBFI", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-siaa-semifinal.jpg", "points": 31, "caption": "SIAA state semifinal", "jersey": "", "access": "", "watch": "Kayden’s 31 points and 4 assists."},
+    {"title": "vs Columbia, Sat Nov 28, 2026 (Mighty Ike Shootout, Williston HS)", "result": "PKY won 62-52.", "line": "Kayden had 14 points, 5 assists and 3 steals.", "trend": "", "url": "https://youtu.be/rcKLuWCB5bg", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-vs-columbia-tigers.jpg", "points": 14, "caption": "vs Columbia · MaxPreps", "jersey": "", "access": "", "watch": "14 points, 5 assists and 3 steals."},
+    {"title": "at Buchholz, Sat Dec 5, 2026", "result": "PKY won 62-42.", "line": "Kayden had 18 points and 3 steals.", "trend": "", "url": "https://youtu.be/ky1AOuuzQ_c", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-at-buchholz-bobcats.jpg", "points": 18, "caption": "at Buchholz · MaxPreps", "jersey": "", "access": "", "watch": "18 points and 3 steals."},
     null
   ],
   "stats": {
-    "current": {"ppg": "", "rpg": "", "apg": "", "spg": "", "bpg": "", "fgPct": "", "threePct": "", "ftPct": ""},
-    "prior": {"ppg": "", "rpg": "", "apg": "", "spg": "", "bpg": "", "fgPct": "", "threePct": "", "ftPct": ""},
+    "prior": {"ppg": 18.5, "apg": 5.2, "rpg": 4.1, "threePct": "42%"},
     "sourceUrl": "",
-    "honors": ["2025 SIAA State Champ & Tournament MVP"]
+    "honors": [
+      {"text": "2026 SIAA Sunshine Division State Champion & Tournament MVP (The Rock School)"},
+      {"text": "2026 All-SIAA First Team, Sunshine Division", "url": "https://siaa1.com/all-siaa-selections/2026#division-4"},
+      {"text": "Scored 31 points in the SIAA state semifinal"}
+    ]
   },
   "measurables": [],
-  "schedule": {"games": [], "invite": "Coaches are welcome to come watch in person. Email Kayden for details."},
-  "academics": {"act": "", "sat": "", "coursework": [], "major": "", "honors": []},
-  "character": {"items": [], "quote": {"text": "", "name": "", "title": ""}},
-  "about": {"text": ""},
-  "photos": [],
+  "schedule": {"games": [], "invite": ""},
+  "academics": {"act": "", "sat": "SAT 1030 (540 Reading & Writing, 490 Math, March 2026), retaking to improve.", "coursework": ["Homeschool-educated; dual enrolled for senior year to prepare for college"], "major": "Plans to major in business", "honors": []},
+  "character": {
+    "items": [
+      {
+        "activity": "Volunteers monthly in his church's children's ministry, hundreds of volunteer hours, for as long as he can remember"
+      }
+    ],
+    "quote": {
+      "text": "Kayden is the hardest working kid I've ever seen on the basketball court. The cool thing about it is that he's also one of the nicest and most respectable kids I've been around as well. He's going to be an excellent young man.",
+      "name": "Brian Findley",
+      "title": "Head Coach, The Rock School (2026 SIAA Sunshine Division Coach of the Year)"
+    }
+  },
+  "about": {"text": "I love basketball, and I want to win. I've dedicated my youth to this game, spending hours every day sharpening my craft. My work ethic is who I am. Wherever I land, I'm going to stick, compete, and help the program that believes in me win."},
+  "photos": [
+    {"src": "01-hero-kayden-solo-ball.jpg", "alt": "Kayden Merricks in his blue Blue Wave #3 jersey holding a basketball, standing in a wood-floored room", "caption": "Blue Wave portrait"},
+    {"src": "02-kayden-coach-portrait.jpg", "alt": "Kayden Merricks standing next to a coach in a red polo", "caption": "Kayden with a coach"},
+    {"src": "03-team-group-indoors.jpg", "alt": "The P.K. Yonge Blue Wave team posed together indoors", "caption": "Team photo"},
+    {"src": "04-kayden-dribble-teammate.jpg", "alt": "Kayden Merricks dribbling a basketball with a teammate behind him", "caption": "Kayden dribbling"},
+    {"src": "05-kayden-piggyback-fun.jpg", "alt": "Kayden Merricks with a teammate on his back, both laughing", "caption": "Kayden with a teammate"},
+    {"src": "06-team-spurriers-outdoors.jpg", "alt": "The P.K. Yonge Blue Wave team posed outdoors", "caption": "Outdoor team photo"},
+    {"src": "07-poster-ball-spin-point-blue.jpg", "alt": "Kayden Merricks spinning a basketball on his finger, Blue Wave poster, blue jersey", "caption": "Blue Wave varsity poster"},
+    {"src": "08-poster-dribble-white.jpg", "alt": "Kayden Merricks dribbling, Blue Wave varsity poster, white jersey", "caption": "Blue Wave varsity poster"},
+    {"src": "09-poster-kayden-coach-white.jpg", "alt": "Kayden Merricks and his coach, Blue Wave varsity poster", "caption": "Blue Wave varsity poster with coach"},
+    {"src": "10-poster-smiling-ball-white.jpg", "alt": "Kayden Merricks smiling with a basketball, Blue Wave varsity poster", "caption": "Blue Wave varsity poster"},
+    {"src": "11-team-poster-new-era.jpg", "alt": "Blue Wave Basketball team poster, 2026 2027, A New Era Regime", "caption": "Blue Wave team poster, 2026-27"},
+    {"src": "12-poster-ball-shoulder-smiling-white.jpg", "alt": "Kayden Merricks with a basketball on his shoulder, Blue Wave varsity poster", "caption": "Blue Wave varsity poster"}
+  ],
   "contact": {
-    "profile": "Kayden Merricks, 5'11\" PG, Class of 2027, P.K. Yonge (PKY), Gainesville, FL",
+    "profile": "Kayden Merricks, 5'10\" PG/SG, Class of 2027, P.K. Yonge (PKY), Gainesville, FL",
     "email": "Kayden03lee@icloud.com",
     "hudl": "https://www.hudl.com/profile/24342959/Kayden-Merricks",
     "instagram": "https://www.instagram.com/kaydendasniper",
     "x": "https://x.com/kaydendasniper",
-    "parent": {"name": "Sherman Merricks", "phone": "", "email": ""},
-    "hsCoach": {"name": "", "phone": "", "email": ""},
-    "aauCoach": {"name": "", "team": "", "phone": "", "email": ""}
+    "parent": {
+      "name": "Sherman Merricks",
+      "phone": "",
+      "email": ""
+    },
+    "hsCoach": {
+      "name": "Willie Powers III",
+      "phone": "+1 (352) 214-7822",
+      "email": "williep2250@gmail.com"
+    },
+    "aauCoach": {
+      "name": "",
+      "team": "",
+      "phone": "",
+      "email": ""
+    },
+    "phone": "352-339-9442"
   },
   "colors": {"accent": ""},
   "ogImage": "",
@@ -74,7 +115,7 @@
     "skip": "Skip to content",
     "navigation": "Main navigation",
     "social": "Social profiles",
-    "nav": {"film": "Film", "stats": "Stats", "schedule": "Schedule", "academics": "Academics", "about": "About", "photos": "Photos", "contact": "Contact"},
+    "nav": {"film": "Film", "stats": "Stats", "schedule": "Schedule", "about": "About", "academics": "Academics", "photos": "Photos", "contact": "Contact"},
     "vitals": {"position": "Position", "height": "Height", "weight": "Weight", "wingspan": "Wingspan", "jersey": "Jersey #", "gpa": "GPA"},
     "socialNames": {"hudl": "Hudl", "instagram": "Instagram", "x": "X"},
     "watch": "Watch Film",
@@ -93,8 +134,18 @@
     "hudlHub": "Hudl profile, film and stats",
     "season": "Season Averages",
     "metric": "Stat",
-    "current": "This Season",
-    "prior": "Last Season",
+    "current": "Current season · P.K. Yonge (2026-27)",
+    "prior": "Junior year · The Rock School (2025-26)",
+    "asOf": "As of",
+    "maxpreps": "MaxPreps",
+    "rankings": "Points per 32 rankings",
+    "pointsPer32": "Points per 32",
+    "played": "Played",
+    "upcoming": "Upcoming",
+    "postseason": "Postseason",
+    "whatToWatch": "What to watch",
+    "phone": "Phone",
+    "copyright": "© 2026 Kayden Merricks",
     "metrics": {"ppg": "PPG", "rpg": "RPG", "apg": "APG", "spg": "SPG", "bpg": "BPG", "fgPct": "FG%", "threePct": "3PT%", "ftPct": "FT%"},
     "measurables": "Measurables",
     "schedule": "Schedule",

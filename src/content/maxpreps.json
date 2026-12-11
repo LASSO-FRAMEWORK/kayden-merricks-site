@@ -1,0 +1,178 @@
+{
+  "asOf": "2026-12-10",
+  "source": "https://www.maxpreps.com/fl/gainesville/pk-yonge-blue-wave/athletes/kayden-merricks/?careerid=t5p0jto41g133",
+  "stats": {
+    "ppg": 12.9,
+    "apg": 1.5,
+    "rpg": 1.5,
+    "spg": 2.4,
+    "bpg": 0.1,
+    "pointsPer32": 18.1,
+    "gamesPlayed": 8,
+    "wins": 7,
+    "losses": 1,
+    "rankings": {
+      "district": 1,
+      "division": 7,
+      "state": 76,
+      "national": 272
+    }
+  },
+  "schedule": {
+    "played": [
+      {
+        "date": "2026-11-16",
+        "opponent": "@ Nease",
+        "result": "W 74-66",
+        "providerOpponent": "Nease"
+      },
+      {
+        "date": "2026-11-20",
+        "opponent": "vs NFEI (Blue Wave Takeover, home)",
+        "result": "W 81-62",
+        "providerOpponent": "NFEI"
+      },
+      {
+        "date": "2026-11-27",
+        "opponent": "vs Winter Haven (Florida Get Down, Orlando)",
+        "result": "W 77-45",
+        "providerOpponent": "Winter Haven"
+      },
+      {
+        "date": "2026-11-28",
+        "opponent": "vs Columbia (Mighty Ike Shootout, Williston HS)",
+        "result": "W 62-52",
+        "providerOpponent": "Columbia"
+      },
+      {
+        "date": "2026-12-01",
+        "opponent": "@ Oak Hall (district)",
+        "result": "L 63-57",
+        "providerOpponent": "Oak Hall"
+      },
+      {
+        "date": "2026-12-03",
+        "opponent": "@ North Marion",
+        "result": "W 61-44",
+        "providerOpponent": "North Marion"
+      },
+      {
+        "date": "2026-12-05",
+        "opponent": "@ Buchholz",
+        "result": "W 62-42",
+        "providerOpponent": "Buchholz"
+      },
+      {
+        "date": "2026-12-08",
+        "opponent": "vs Gainesville (home)",
+        "result": "W 68-44",
+        "providerOpponent": "Gainesville"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026-12-12",
+        "opponent": "Potter's House Christian Classic",
+        "when": "NFEI, 5:30pm",
+        "providerOpponent": "PHCB"
+      },
+      {
+        "date": "2026-12-15",
+        "opponent": "@ Columbia",
+        "when": "7:30pm",
+        "providerOpponent": "Columbia"
+      },
+      {
+        "date": "2026-12-22",
+        "opponent": "@ Wildwood",
+        "when": "7:30pm",
+        "providerOpponent": "Wildwood"
+      },
+      {
+        "date": "2026-12-28",
+        "opponent": "vs Archbishop Moeller (Battle at The Villages)",
+        "when": "The Villages, 5:00pm",
+        "providerOpponent": "Archbishop Moeller"
+      },
+      {
+        "date": "2026-12-29",
+        "opponent": "Battle at The Villages",
+        "when": "The Villages, TBA",
+        "providerOpponent": "TBA"
+      },
+      {
+        "date": "2026-12-30",
+        "opponent": "Battle at The Villages",
+        "when": "The Villages, TBA",
+        "providerOpponent": "TBA"
+      },
+      {
+        "date": "2027-01-02",
+        "opponent": "Eastside Shootout (vs Mainland per MaxPreps)",
+        "when": "Eastside HS, TBA",
+        "providerOpponent": "Mainland"
+      },
+      {
+        "date": "2027-01-04",
+        "opponent": "vs Bradford, Jersey Night (home)",
+        "when": "7:00pm",
+        "providerOpponent": "Bradford"
+      },
+      {
+        "date": "2027-01-12",
+        "opponent": "@ Gainesville",
+        "when": "7:30pm",
+        "providerOpponent": "Gainesville"
+      },
+      {
+        "date": "2027-01-14",
+        "opponent": "@ Trenton",
+        "when": "7:30pm",
+        "providerOpponent": "Trenton"
+      },
+      {
+        "date": "2027-01-16",
+        "opponent": "@ NFEI",
+        "when": "7:30pm",
+        "providerOpponent": "NFEI"
+      },
+      {
+        "date": "2027-01-18",
+        "opponent": "MLK Shootout (vs Lakeland per MaxPreps)",
+        "when": "Hawthorne, 1:00pm",
+        "providerOpponent": "Lakeland"
+      },
+      {
+        "date": "2027-01-21",
+        "opponent": "@ South Marion",
+        "when": "7:30pm",
+        "providerOpponent": "South Marion"
+      },
+      {
+        "date": "2027-01-23",
+        "opponent": "vs Oakleaf (Champions Challenge)",
+        "when": "Fleming Island HS, 3:00pm",
+        "providerOpponent": "Oakleaf"
+      },
+      {
+        "date": "2027-01-25",
+        "opponent": "@ Williston",
+        "when": "7:30pm",
+        "providerOpponent": "Williston"
+      },
+      {
+        "date": "2027-01-26",
+        "opponent": "@ Eastside",
+        "when": "7:30pm",
+        "providerOpponent": "Eastside"
+      },
+      {
+        "date": "2027-01-30",
+        "opponent": "vs Hawthorne, Senior Night (home)",
+        "when": "3:00pm",
+        "providerOpponent": "Hawthorne"
+      }
+    ],
+    "postseason": "Districts Feb 5, 9 & 11; Regionals Feb 17, 23 & 26; State Semifinals & Finals March 2027, CSI Companies Court at UNF Arena, Jacksonville, FL. Subject to qualification."
+  }
+}

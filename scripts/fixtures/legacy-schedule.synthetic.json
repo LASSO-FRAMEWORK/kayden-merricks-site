@@ -1,0 +1,14 @@
+{
+  "pageProps": {
+    "teamRecord": { "wins": 3, "losses": 1 },
+    "games": [
+      { "date": "2026-11-10", "opponent": "Alpha Academy", "homeAway": "home", "result": "W 50-40" },
+      { "date": "2026-11-12", "opponent": "Beta High", "homeAway": "away", "result": "L 60-55" },
+      { "date": "2026-11-14", "opponent": "Gamma School", "homeAway": "home", "result": "W 70-66" },
+      { "date": "2026-11-18", "opponent": "Delta Prep", "homeAway": "away", "result": "W 65-60" },
+      { "date": "2026-12-01", "opponent": "Epsilon High", "homeAway": "home", "when": "7:00pm" },
+      { "date": "2026-12-28", "opponent": "TBA", "homeAway": "home", "when": "TBA", "note": "Winter Classic" },
+      { "date": "2027-01-05", "opponent": "Zeta Academy", "homeAway": "away", "when": "7:30pm" }
+    ]
+  }
+}

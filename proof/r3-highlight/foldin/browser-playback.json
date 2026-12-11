@@ -1,0 +1,411 @@
+{
+  "mode": "strict Chrome playback",
+  "failures": [
+    {
+      "width": 320,
+      "id": "216YJzzQnjE",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 320,
+      "id": "4cC_-BUEBFI",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 320,
+      "id": "ky1AOuuzQ_c",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 390,
+      "id": "216YJzzQnjE",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 390,
+      "id": "4cC_-BUEBFI",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 390,
+      "id": "rcKLuWCB5bg",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 768,
+      "id": "4cC_-BUEBFI",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 1440,
+      "id": "4cC_-BUEBFI",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 1440,
+      "id": "rcKLuWCB5bg",
+      "attempts": 3,
+      "clock": 0
+    },
+    {
+      "width": 1440,
+      "id": "ky1AOuuzQ_c",
+      "attempts": 3,
+      "clock": 0
+    }
+  ],
+  "widths": {
+    "320": [
+      {
+        "id": "216YJzzQnjE",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/216YJzzQnjE",
+        "mountMs": 78,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 0.8,
+        "playerSize": "282x353",
+        "playerTop": 107.5,
+        "playerBottom": 460,
+        "inView": true,
+        "titleAndLineInView": false,
+        "iframes": 1,
+        "line": "2:45 · Cut by LeeVisuals",
+        "consoleErrors": []
+      },
+      {
+        "id": "4cC_-BUEBFI",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/4cC_-BUEBFI",
+        "mountMs": 82,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "320x180",
+        "playerTop": 204.9,
+        "playerBottom": 384.8,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden scored 31 points with 4 assists.",
+        "consoleErrors": []
+      },
+      {
+        "id": "rcKLuWCB5bg",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/rcKLuWCB5bg",
+        "mountMs": 80,
+        "attempts": 1,
+        "playedSeconds": 1.57235,
+        "waitedSeconds": 47.7,
+        "firstPlaybackMs": 45323,
+        "ratio": 1.78,
+        "playerSize": "320x180",
+        "videoSize": [
+          426,
+          240
+        ],
+        "playerTop": 204.8,
+        "playerBottom": 384.8,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden had 14 points, 5 assists and 3 steals.",
+        "consoleErrors": []
+      },
+      {
+        "id": "ky1AOuuzQ_c",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/ky1AOuuzQ_c",
+        "mountMs": 40,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "320x180",
+        "playerTop": 205,
+        "playerBottom": 385,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden had 18 points and 3 steals.",
+        "consoleErrors": []
+      }
+    ],
+    "390": [
+      {
+        "id": "216YJzzQnjE",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/216YJzzQnjE",
+        "mountMs": 26,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 0.8,
+        "playerSize": "352x440",
+        "playerTop": 232.1,
+        "playerBottom": 672.1,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "2:45 · Cut by LeeVisuals",
+        "consoleErrors": []
+      },
+      {
+        "id": "4cC_-BUEBFI",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/4cC_-BUEBFI",
+        "mountMs": 106,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "390x219",
+        "playerTop": 323.3,
+        "playerBottom": 542.7,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden scored 31 points with 4 assists.",
+        "consoleErrors": []
+      },
+      {
+        "id": "rcKLuWCB5bg",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/rcKLuWCB5bg",
+        "mountMs": 81,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "390x219",
+        "playerTop": 323.3,
+        "playerBottom": 542.7,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden had 14 points, 5 assists and 3 steals.",
+        "consoleErrors": []
+      },
+      {
+        "id": "ky1AOuuzQ_c",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/ky1AOuuzQ_c",
+        "mountMs": 86,
+        "attempts": 1,
+        "playedSeconds": 1.078473,
+        "waitedSeconds": 30.3,
+        "firstPlaybackMs": 28683,
+        "ratio": 1.78,
+        "playerSize": "390x219",
+        "videoSize": [
+          426,
+          240
+        ],
+        "playerTop": 322.9,
+        "playerBottom": 542.2,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden had 18 points and 3 steals.",
+        "consoleErrors": []
+      }
+    ],
+    "768": [
+      {
+        "id": "216YJzzQnjE",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/216YJzzQnjE",
+        "mountMs": 66,
+        "attempts": 1,
+        "playedSeconds": 1.054243,
+        "waitedSeconds": 31.2,
+        "firstPlaybackMs": 29564,
+        "ratio": 0.8,
+        "playerSize": "420x525",
+        "videoSize": [
+          360,
+          450
+        ],
+        "reelVideo": {
+          "x": 0,
+          "y": 0,
+          "width": 420,
+          "height": 525,
+          "innerWidth": 420,
+          "innerHeight": 525,
+          "fit": "cover"
+        },
+        "playerTop": 280,
+        "playerBottom": 805,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "2:45 · Cut by LeeVisuals",
+        "consoleErrors": []
+      },
+      {
+        "id": "4cC_-BUEBFI",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/4cC_-BUEBFI",
+        "mountMs": 129,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "702x394",
+        "playerTop": 314.9,
+        "playerBottom": 709.3,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden scored 31 points with 4 assists.",
+        "consoleErrors": []
+      },
+      {
+        "id": "rcKLuWCB5bg",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/rcKLuWCB5bg",
+        "mountMs": 151,
+        "attempts": 1,
+        "playedSeconds": 1.592694,
+        "waitedSeconds": 40.3,
+        "firstPlaybackMs": 37962,
+        "ratio": 1.78,
+        "playerSize": "702x395",
+        "videoSize": [
+          426,
+          240
+        ],
+        "playerTop": 366.5,
+        "playerBottom": 761.1,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden had 14 points, 5 assists and 3 steals.",
+        "consoleErrors": []
+      },
+      {
+        "id": "ky1AOuuzQ_c",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/ky1AOuuzQ_c",
+        "mountMs": 87,
+        "attempts": 1,
+        "playedSeconds": 1.282787,
+        "waitedSeconds": 29.7,
+        "firstPlaybackMs": 28156,
+        "ratio": 1.78,
+        "playerSize": "701x395",
+        "videoSize": [
+          426,
+          240
+        ],
+        "playerTop": 490.5,
+        "playerBottom": 885.1,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden had 18 points and 3 steals.",
+        "consoleErrors": []
+      }
+    ],
+    "1440": [
+      {
+        "id": "216YJzzQnjE",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/216YJzzQnjE",
+        "mountMs": 81,
+        "attempts": 2,
+        "playedSeconds": 1.500931,
+        "waitedSeconds": 30.7,
+        "firstPlaybackMs": 28387,
+        "ratio": 0.8,
+        "playerSize": "440x550",
+        "videoSize": [
+          360,
+          450
+        ],
+        "reelVideo": {
+          "x": 0,
+          "y": 0,
+          "width": 440,
+          "height": 550,
+          "innerWidth": 440,
+          "innerHeight": 550,
+          "fit": "cover"
+        },
+        "playerTop": 175.2,
+        "playerBottom": 725.2,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "2:45 · Cut by LeeVisuals",
+        "consoleErrors": []
+      },
+      {
+        "id": "4cC_-BUEBFI",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/4cC_-BUEBFI",
+        "mountMs": 79,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "1074x604",
+        "playerTop": 152.1,
+        "playerBottom": 756,
+        "inView": true,
+        "titleAndLineInView": true,
+        "iframes": 1,
+        "line": "Kayden scored 31 points with 4 assists.",
+        "consoleErrors": []
+      },
+      {
+        "id": "rcKLuWCB5bg",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/rcKLuWCB5bg",
+        "mountMs": 179,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "1074x604",
+        "playerTop": 171.3,
+        "playerBottom": 775.3,
+        "inView": true,
+        "titleAndLineInView": false,
+        "iframes": 1,
+        "line": "Kayden had 14 points, 5 assists and 3 steals.",
+        "consoleErrors": []
+      },
+      {
+        "id": "ky1AOuuzQ_c",
+        "host": "www.youtube-nocookie.com",
+        "path": "/embed/ky1AOuuzQ_c",
+        "mountMs": 81,
+        "attempts": 3,
+        "playedSeconds": 0,
+        "waitedSeconds": 25.9,
+        "ratio": 1.78,
+        "playerSize": "1074x604",
+        "playerTop": 170.8,
+        "playerBottom": 774.8,
+        "inView": true,
+        "titleAndLineInView": false,
+        "iframes": 1,
+        "line": "Kayden had 18 points and 3 steals.",
+        "consoleErrors": []
+      }
+    ]
+  }
+}

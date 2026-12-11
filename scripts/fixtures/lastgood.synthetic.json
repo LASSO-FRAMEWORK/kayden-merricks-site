@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-11-19",
+  "source": "https://www.maxpreps.com/fl/gainesville/pk-yonge-blue-wave/athletes/kayden-merricks/?careerid=t5p0jto41g133",
+  "stats": {
+    "ppg": 18.0,
+    "apg": 4.0,
+    "rpg": 5.0,
+    "spg": 1.8,
+    "bpg": 0.8,
+    "pointsPer32": 19.5,
+    "gamesPlayed": 2,
+    "wins": 1,
+    "losses": 1,
+    "rankings": { "district": 3, "division": 8, "state": 44, "national": 210 }
+  },
+  "schedule": {
+    "played": [
+      { "date": "2026-11-10", "opponent": "vs Alpha Academy (home)", "result": "W 48-40" },
+      { "date": "2026-11-12", "opponent": "@ Beta High", "result": "L 58-55" }
+    ],
+    "upcoming": [
+      { "date": "2026-11-14", "opponent": "vs Gamma School (Tip-Off Classic)", "when": "Neutral Arena, 6:30pm" },
+      { "date": "2026-11-18", "opponent": "@ Delta Prep, Rivalry Night", "when": "7:30pm" },
+      { "date": "2026-12-01", "opponent": "vs Epsilon High (home)", "when": "Main Gym, 6:00pm" },
+      { "date": "2026-12-28", "opponent": "Holiday Tournament", "when": "Neutral Site Arena, TBA" },
+      { "date": "2027-01-05", "opponent": "@ Zeta Academy", "when": "7:30pm" }
+    ],
+    "postseason": "Synthetic postseason note."
+  }
+}

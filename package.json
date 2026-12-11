@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/preview-config.mjs",
+    "prebuild": "node scripts/preview-config.mjs && node scripts/maxpreps-refresh.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test scripts/content.test.mjs",
-    "verify:browser": "node scripts/browser.mjs && node scripts/cls.mjs http://localhost:4321 5 proof/r3-highlight/cls.json"
+    "test": "node --test scripts/content.test.mjs scripts/maxpreps.test.mjs",
+    "verify:browser": "node scripts/browser.mjs && node scripts/cls.mjs \"$PREVIEW_URL\" 5 proof/r3-highlight/foldin/cls.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

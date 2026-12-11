@@ -1,0 +1,594 @@
+{
+  "url": "http://localhost:4322",
+  "mode": "layout-only",
+  "widths": {
+    "320": {
+      "viewport": "320x568",
+      "headerHeight": 61,
+      "nameBottom": 151.8,
+      "profileBottom": 214.1,
+      "achievementBottom": 299,
+      "gpaBottom": 455,
+      "gpaText": "4.2",
+      "vitalsBottom": 464,
+      "profileText": "5'10\" PG/SG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
+      "achievementText": "2026 SIAA Sunshine Division State Champ & Tournament MVP • 4.2 GPA",
+      "watchFilmBottom": 520,
+      "reelHeaderBottom": 774.5,
+      "reelPlayerTop": 774.5,
+      "firstFilmTop": 1324,
+      "firstPlayerBottom": 1557.4,
+      "firstLineBottom": 1603.7,
+      "vitalRows": 1,
+      "overflow": 0,
+      "iframesBeforeTap": 0,
+      "videoElements": 0,
+      "heroImage": {
+        "file": "kayden-cutout-columbia-1200.D4OB7Y1o_1PyBBp.webp",
+        "loading": "eager",
+        "fetchPriority": "high",
+        "naturalWidth": 166,
+        "alt": "Kayden Merricks in his Blue Wave jersey holding a basketball"
+      },
+      "portraitBox": {
+        "width": 165,
+        "height": 117,
+        "top": 61,
+        "right": 334
+      },
+      "reelCover": {
+        "origin": "http://localhost:4322",
+        "attributes": [
+          "1080",
+          "1350"
+        ],
+        "fit": "cover",
+        "ratio": "4 / 5"
+      },
+      "covers": [
+        {
+          "file": "cover-siaa-semifinal…_1u2m2P.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        }
+      ],
+      "playButtons": [
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)"
+      ],
+      "smallTargets": [],
+      "hiddenAfterReading": [],
+      "numerals": [
+        "31",
+        "14",
+        "18",
+        "4.2"
+      ],
+      "cls": 0,
+      "navScrolled": {
+        "current": "Stats",
+        "headerTop": 0,
+        "links": [
+          "Kayden MerricksKM",
+          "Film",
+          "Stats",
+          "Schedule",
+          "About",
+          "Academics",
+          "Photos",
+          "Contact"
+        ],
+        "contactRight": 314
+      },
+      "hover": {
+        "tilt": "perspective(1000px) rotateX(0.745518deg) rotateY(-1.20683deg)",
+        "lift": "0px -4px",
+        "light": "1.00",
+        "playButtonHit": true
+      },
+      "consoleErrors": [],
+      "players": [],
+      "reducedMotion": {
+        "animations": 0,
+        "smoothScroll": "auto",
+        "hidden": 0,
+        "scoreboards": 0,
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "inlineStyles": 0
+      },
+      "noJs": {
+        "h1": true,
+        "filmLinks": [
+          "https://youtu.be/4cC_-BUEBFI",
+          "https://youtu.be/rcKLuWCB5bg",
+          "https://youtu.be/ky1AOuuzQ_c"
+        ],
+        "youtubeFallbacks": 3,
+        "reelLinks": [
+          "https://youtu.be/216YJzzQnjE",
+          "https://youtu.be/216YJzzQnjE"
+        ],
+        "formAction": "mailto:Kayden03lee@icloud.com",
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "hidden": 0,
+        "iframes": 0,
+        "overflow": 0
+      }
+    },
+    "390": {
+      "viewport": "390x844",
+      "headerHeight": 61,
+      "nameBottom": 175.1,
+      "profileBottom": 237.5,
+      "achievementBottom": 301,
+      "gpaBottom": 434.3,
+      "gpaText": "4.2",
+      "vitalsBottom": 443.3,
+      "profileText": "5'10\" PG/SG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
+      "achievementText": "2026 SIAA Sunshine Division State Champ & Tournament MVP • 4.2 GPA",
+      "watchFilmBottom": 499.3,
+      "reelHeaderBottom": 705.1,
+      "reelPlayerTop": 705.1,
+      "firstFilmTop": 1292.1,
+      "firstPlayerBottom": 1544.2,
+      "firstLineBottom": 1569.9,
+      "vitalRows": 1,
+      "overflow": 0,
+      "iframesBeforeTap": 0,
+      "videoElements": 0,
+      "heroImage": {
+        "file": "kayden-cutout-columbia-1200.D4OB7Y1o_1PyBBp.webp",
+        "loading": "eager",
+        "fetchPriority": "high",
+        "naturalWidth": 202,
+        "alt": "Kayden Merricks in his Blue Wave jersey holding a basketball"
+      },
+      "portraitBox": {
+        "width": 198,
+        "height": 140,
+        "top": 61,
+        "right": 404
+      },
+      "firstGameOneScroll": {
+        "cardTop": 448.078125,
+        "lineBottom": 725.875
+      },
+      "reelCover": {
+        "origin": "http://localhost:4322",
+        "attributes": [
+          "1080",
+          "1350"
+        ],
+        "fit": "cover",
+        "ratio": "4 / 5"
+      },
+      "covers": [
+        {
+          "file": "cover-siaa-semifinal…_1u2m2P.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-vs-columbia-tigers…_ZUFce6.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-at-buchholz-bobcats…_1spNI9.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        }
+      ],
+      "playButtons": [
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)"
+      ],
+      "smallTargets": [],
+      "hiddenAfterReading": [],
+      "numerals": [
+        "31",
+        "14",
+        "18",
+        "4.2"
+      ],
+      "cls": 0,
+      "navScrolled": {
+        "current": "Stats",
+        "headerTop": 0,
+        "links": [
+          "Kayden MerricksKM",
+          "Film",
+          "Stats",
+          "Schedule",
+          "About",
+          "Academics",
+          "Photos",
+          "Contact"
+        ],
+        "contactRight": 372
+      },
+      "hover": {
+        "tilt": "perspective(1000px) rotateX(0.698955deg) rotateY(-1.2025deg)",
+        "lift": "0px -4px",
+        "light": "1.00",
+        "playButtonHit": true
+      },
+      "axe": [],
+      "consoleErrors": [],
+      "players": [],
+      "reducedMotion": {
+        "animations": 0,
+        "smoothScroll": "auto",
+        "hidden": 0,
+        "scoreboards": 0,
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "inlineStyles": 0
+      },
+      "noJs": {
+        "h1": true,
+        "filmLinks": [
+          "https://youtu.be/4cC_-BUEBFI",
+          "https://youtu.be/rcKLuWCB5bg",
+          "https://youtu.be/ky1AOuuzQ_c"
+        ],
+        "youtubeFallbacks": 3,
+        "reelLinks": [
+          "https://youtu.be/216YJzzQnjE",
+          "https://youtu.be/216YJzzQnjE"
+        ],
+        "formAction": "mailto:Kayden03lee@icloud.com",
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "hidden": 0,
+        "iframes": 0,
+        "overflow": 0
+      }
+    },
+    "768": {
+      "viewport": "768x1024",
+      "headerHeight": 61,
+      "nameBottom": 255.4,
+      "profileBottom": 298.6,
+      "achievementBottom": 362.2,
+      "gpaBottom": 484.5,
+      "gpaText": "4.2",
+      "vitalsBottom": 493.5,
+      "profileText": "5'10\" PG/SG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
+      "achievementText": "2026 SIAA Sunshine Division State Champ & Tournament MVP • 4.2 GPA",
+      "watchFilmBottom": 549.5,
+      "reelHeaderBottom": 759,
+      "reelPlayerTop": 759,
+      "firstFilmTop": 1431,
+      "firstPlayerBottom": 1859.2,
+      "firstLineBottom": 1884.8,
+      "vitalRows": 1,
+      "overflow": 0,
+      "iframesBeforeTap": 0,
+      "videoElements": 0,
+      "heroImage": {
+        "file": "kayden-cutout-columbia-1200.D4OB7Y1o_Uhbo7.webp",
+        "loading": "eager",
+        "fetchPriority": "high",
+        "naturalWidth": 399,
+        "alt": "Kayden Merricks in his Blue Wave jersey holding a basketball"
+      },
+      "portraitBox": {
+        "width": 311,
+        "height": 220,
+        "top": 61,
+        "right": 782
+      },
+      "reelCover": {
+        "origin": "http://localhost:4322",
+        "attributes": [
+          "1080",
+          "1350"
+        ],
+        "fit": "cover",
+        "ratio": "4 / 5"
+      },
+      "covers": [
+        {
+          "file": "cover-siaa-semifinal…_1u2m2P.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-vs-columbia-tigers…_ZUFce6.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-at-buchholz-bobcats…_1spNI9.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        }
+      ],
+      "playButtons": [
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)"
+      ],
+      "smallTargets": [],
+      "hiddenAfterReading": [],
+      "numerals": [
+        "31",
+        "14",
+        "18",
+        "4.2"
+      ],
+      "cls": 0,
+      "navScrolled": {
+        "current": "Stats",
+        "headerTop": 0,
+        "links": [
+          "Kayden MerricksKM",
+          "Film",
+          "Stats",
+          "Schedule",
+          "About",
+          "Academics",
+          "Photos",
+          "Contact"
+        ],
+        "contactRight": 736
+      },
+      "hover": {
+        "tilt": "perspective(1000px) rotateX(0.747141deg) rotateY(-1.2099deg)",
+        "lift": "0px -4px",
+        "light": "1.00",
+        "playButtonHit": true
+      },
+      "consoleErrors": [],
+      "players": [],
+      "reducedMotion": {
+        "animations": 0,
+        "smoothScroll": "auto",
+        "hidden": 0,
+        "scoreboards": 0,
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "inlineStyles": 0
+      },
+      "noJs": {
+        "h1": true,
+        "filmLinks": [
+          "https://youtu.be/4cC_-BUEBFI",
+          "https://youtu.be/rcKLuWCB5bg",
+          "https://youtu.be/ky1AOuuzQ_c"
+        ],
+        "youtubeFallbacks": 3,
+        "reelLinks": [
+          "https://youtu.be/216YJzzQnjE",
+          "https://youtu.be/216YJzzQnjE"
+        ],
+        "formAction": "mailto:Kayden03lee@icloud.com",
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "hidden": 0,
+        "iframes": 0,
+        "overflow": 0
+      }
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "headerHeight": 70,
+      "nameBottom": 323.1,
+      "profileBottom": 395.5,
+      "achievementBottom": 462.3,
+      "gpaBottom": 637.2,
+      "gpaText": "4.2",
+      "vitalsBottom": 646.2,
+      "profileText": "5'10\" PG/SG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL",
+      "achievementText": "2026 SIAA Sunshine Division State Champ & Tournament MVP • 4.2 GPA",
+      "watchFilmBottom": 719.2,
+      "reelHeaderBottom": 1287.2,
+      "reelPlayerTop": 1012.2,
+      "firstFilmTop": 1847.3,
+      "firstPlayerBottom": 2197.3,
+      "firstLineBottom": 2247.9,
+      "vitalRows": 1,
+      "overflow": 0,
+      "iframesBeforeTap": 0,
+      "videoElements": 0,
+      "heroImage": {
+        "file": "kayden-cutout-columbia-1200.D4OB7Y1o_1DBgDl.webp",
+        "loading": "eager",
+        "fetchPriority": "high",
+        "naturalWidth": 518,
+        "alt": "Kayden Merricks in his Blue Wave jersey holding a basketball"
+      },
+      "portraitBox": {
+        "width": 547,
+        "height": 720,
+        "top": 91,
+        "right": 1279
+      },
+      "reelCover": {
+        "origin": "http://localhost:4322",
+        "attributes": [
+          "1080",
+          "1350"
+        ],
+        "fit": "cover",
+        "ratio": "4 / 5"
+      },
+      "covers": [
+        {
+          "file": "cover-siaa-semifinal…_Zg1QfC.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-vs-columbia-tigers…_1uTrEg.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-at-buchholz-bobcats…_ZiTUCb.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        }
+      ],
+      "playButtons": [
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)"
+      ],
+      "smallTargets": [],
+      "hiddenAfterReading": [],
+      "numerals": [
+        "31",
+        "14",
+        "18",
+        "4.2"
+      ],
+      "cls": 0,
+      "navScrolled": {
+        "current": "Stats",
+        "headerTop": 0,
+        "links": [
+          "Kayden MerricksKM",
+          "Film",
+          "Stats",
+          "Schedule",
+          "About",
+          "Academics",
+          "Photos",
+          "Contact"
+        ],
+        "contactRight": 1360
+      },
+      "hover": {
+        "tilt": "perspective(1000px) rotateX(0.735725deg) rotateY(-1.20087deg)",
+        "lift": "0px -4px",
+        "light": "0.97",
+        "playButtonHit": true
+      },
+      "axe": [],
+      "consoleErrors": [],
+      "players": [],
+      "reducedMotion": {
+        "animations": 0,
+        "smoothScroll": "auto",
+        "hidden": 0,
+        "scoreboards": 0,
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "inlineStyles": 0
+      },
+      "noJs": {
+        "h1": true,
+        "filmLinks": [
+          "https://youtu.be/4cC_-BUEBFI",
+          "https://youtu.be/rcKLuWCB5bg",
+          "https://youtu.be/ky1AOuuzQ_c"
+        ],
+        "youtubeFallbacks": 3,
+        "reelLinks": [
+          "https://youtu.be/216YJzzQnjE",
+          "https://youtu.be/216YJzzQnjE"
+        ],
+        "formAction": "mailto:Kayden03lee@icloud.com",
+        "numerals": [
+          "31",
+          "14",
+          "18",
+          "4.2"
+        ],
+        "hidden": 0,
+        "iframes": 0,
+        "overflow": 0
+      }
+    }
+  },
+  "maxpreps": {
+    "fresh": {
+      "asOf": [
+        "2026-12-11",
+        "2026-12-11"
+      ],
+      "ppg": "13.9",
+      "firstResult": "W 75-66",
+      "rescheduled": "Sun Dec 13Potter's House Christian ClassicNFEI, 6:00pm",
+      "added": 1,
+      "stateRank": 0,
+      "sectionHeights": [
+        1490.109375,
+        974.515625
+      ],
+      "cls": 0
+    },
+    "invalid": {
+      "asOf": [
+        "2026-12-10",
+        "2026-12-10"
+      ],
+      "ppg": "12.9",
+      "firstResult": "W 74-66",
+      "rescheduled": null,
+      "added": 0,
+      "stateRank": 1,
+      "sectionHeights": [
+        1490.109375,
+        974.515625
+      ],
+      "cls": 0
+    }
+  }
+}

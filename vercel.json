@@ -1,6 +1,12 @@
 {
   "framework": "astro",
   "outputDirectory": "dist",
+  "crons": [
+    {
+      "path": "/api/maxpreps",
+      "schedule": "0 10 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

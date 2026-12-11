@@ -50,6 +50,7 @@ const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
   <div class="film-details">
     {has(metadata) && <div class="film-meta">{metadata.join(' · ')}</div>}
     {has(video.line) && <div class="film-line">{video.line}</div>}
+    {has(video.watch) && <p class="film-watch"><strong>{labels.whatToWatch}:</strong> {video.watch}</p>}
     {has(video.jersey) && <div class="source">{labels.vitals.jersey} {video.jersey}</div>}
     {has(video.access) && <div class="source">{labels.coachAccess} {has(email) && <a href={`mailto:${email}`}>{labels.requestAccess}</a>}</div>}
     {portrait && has(email) && <a class="button secondary" href={`mailto:${email}`}><Icon name="email" />{labels.emailButton}</a>}

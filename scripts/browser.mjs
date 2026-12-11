@@ -1,22 +1,30 @@
 // Round 3 browser receipts. Run with the preview server up: node scripts/browser.mjs
 // Uses the installed Chrome (channel 'chrome'); set CHROME_PATH to use another binary.
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 
 const url = process.env.PREVIEW_URL || 'http://localhost:4321';
-const out = process.env.PROOF_DIR || 'proof/r3-highlight';
+const out = process.env.PROOF_DIR || 'proof/r3-highlight/foldin';
 // QUIC is off for the test browser only. It shortened some of YouTube's headless stream stalls in testing; it does not remove them.
 const launch = { ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--disable-quic'] };
-const sizes = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
-const ids = ['RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c'];
+const widths = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
+const selectedWidth = process.env.BROWSER_WIDTH;
+const sizes = selectedWidth ? widths.filter(([width]) => String(width) === selectedWidth) : widths;
+assert.ok(sizes.length, 'BROWSER_WIDTH must be one of the four proof widths');
+const layoutOnly = process.env.BROWSER_LAYOUT_ONLY === '1';
+const receipt = process.env.BROWSER_RECEIPT || `${out}/browser.json`;
+const ids = ['4cC_-BUEBFI', 'rcKLuWCB5bg', 'ky1AOuuzQ_c'];
 const reelId = '216YJzzQnjE';
-const results = { url, widths: {} };
+const sections = ['highlights', 'film', 'stats', 'schedule', 'about', 'academics', 'photos', 'contact'];
+const baseline = JSON.parse(await readFile(new URL('../src/content/maxpreps.json', import.meta.url), 'utf8'));
+const results = { url, mode: layoutOnly ? 'layout-only' : 'full', widths: {} };
+const playbackFailures = [];
 
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch(launch);
-const shot = (page, name, fullPage = false) => page.screenshot({ path: `${out}/${name}.png`, fullPage });
+const shot = (page, name, fullPage = false) => page.screenshot({ path: `${out}/${name}.png`, fullPage, caret: 'initial' });
 
 const own = new URL(url).origin;
 const foreign = address => /^https?:/.test(address) && new URL(address).origin !== own;
@@ -41,6 +49,7 @@ function watch(page) {
 /** Wheel through the page the way a reader does, so every entrance has played before a full-page capture. */
 async function readThrough(page, height) {
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.mouse.move(1, height / 2);
   for (let y = 0; y < total; y += Math.round(height * .45)) {
     await page.mouse.wheel(0, Math.round(height * .45));
     await page.waitForTimeout(170);
@@ -73,6 +82,8 @@ try {
         headerHeight: document.querySelector('header').offsetHeight,
         nameBottom: bottom('h1'), profileBottom: bottom('.profile'), achievementBottom: bottom('.achievement'),
         gpaBottom: Math.round(gpa.getBoundingClientRect().bottom * 10) / 10, gpaText: gpa.querySelector('dd').textContent,
+        vitalsBottom: bottom('.vitals'), profileText: document.querySelector('.profile').textContent,
+        achievementText: document.querySelector('.achievement').textContent,
         watchFilmBottom: bottom('.hero-actions a'),
         reelHeaderBottom: bottom('#highlights .film-header'),
         reelPlayerTop: edge('#highlights .film-screen', 'top'),
@@ -86,10 +97,14 @@ try {
         portraitBox: (({ width, height, top, right }) => ({ width: Math.round(width), height: Math.round(height), top: Math.round(top), right: Math.round(right) }))(document.querySelector('.hero-figure').getBoundingClientRect()),
       };
     }));
-    for (const key of ['nameBottom', 'profileBottom', 'achievementBottom', 'gpaBottom', 'watchFilmBottom']) {
+    for (const key of ['nameBottom', 'profileBottom', 'achievementBottom', 'gpaBottom', 'watchFilmBottom', 'vitalsBottom']) {
       assert.ok(evidence[key] <= height, `${key} must sit on the first screen at ${width}x${height}`);
     }
     assert.equal(evidence.gpaText, '4.2');
+    assert.equal(evidence.profileText, '5\'10" PG/SG | Class of 2027 | P.K. Yonge (PKY), Gainesville, FL');
+    assert.equal(evidence.achievementText, '2026 SIAA Sunshine Division State Champ & Tournament MVP • 4.2 GPA');
+    assert.equal(await page.locator('.vitals').getByText('3', { exact: true }).count(), 1);
+    for (const id of sections) assert.equal(await page.locator(`section#${id}`).count(), 1);
     assert.equal(evidence.overflow, 0);
     assert.equal(evidence.vitalRows, 1);
     assert.equal(evidence.iframesBeforeTap, 0);
@@ -101,7 +116,7 @@ try {
       await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }));
       const firstGame = page.locator('#film article').first();
       const firstGameBox = await firstGame.boundingBox();
-      const firstLine = firstGame.getByText('Kayden scored 31 points.', { exact: true });
+      const firstLine = firstGame.getByText('Kayden scored 31 points with 4 assists.', { exact: true });
       const lineBox = await firstLine.boundingBox();
       evidence.firstGameOneScroll = { cardTop: firstGameBox.y, lineBottom: lineBox.y + lineBox.height };
       assert.ok(firstGameBox.y >= evidence.headerHeight && lineBox.y + lineBox.height <= height,
@@ -122,6 +137,7 @@ try {
     const navFilm = page.getByRole('navigation').getByRole('link', { name: 'Film', exact: true });
     assert.equal(await navFilm.getAttribute('aria-current'), 'location');
     const reel = page.locator('#highlights .film-card--portrait');
+    await page.waitForFunction(() => document.querySelector('#highlights .facade img')?.naturalWidth > 0);
     evidence.reelCover = await reel.locator('.facade img').evaluate(image => ({
       origin: new URL(image.currentSrc).origin,
       attributes: [image.getAttribute('width'), image.getAttribute('height')],
@@ -137,6 +153,18 @@ try {
     assert.equal(new URL(page.url()).hash, '#film');
     assert.equal(await navFilm.getAttribute('aria-current'), 'location');
     await top(page);
+    assert.deepEqual(await page.locator('.nav a').evaluateAll(links => links.map(link => link.hash.slice(1))),
+      ['top', ...sections.slice(1)]);
+    assert.ok(await page.locator('.nav-scroll a').evaluateAll(links => links.every((link, index) =>
+      !index || links[index - 1].getBoundingClientRect().right <= link.getBoundingClientRect().left)));
+    assert.equal(await page.locator('#contact a[href="tel:+13523399442"]').count(), 1);
+    assert.equal(await page.locator('#contact a[href="tel:+13522147822"]').count(), 1);
+    assert.equal(await page.locator('#contact a[href="mailto:williep2250@gmail.com"]').count(), 1);
+    assert.equal(await page.locator('#schedule [data-maxpreps-date]').count(), baseline.schedule.played.length + baseline.schedule.upcoming.length);
+    const gallery = page.locator('#photos img');
+    assert.equal(await gallery.count(), 12);
+    assert.ok(await gallery.evaluateAll(images => images.every(img => img.loading === 'lazy'
+      && img.getAttribute('width') && img.getAttribute('height') && img.alt && img.srcset.includes('.webp'))));
 
     // Film covers are in full colour and never cropped through the frame.
     evidence.covers = await page.locator('#film .facade img').evaluateAll(images => images.map(image => ({
@@ -165,6 +193,25 @@ try {
     assert.deepEqual(evidence.numerals, ['31', '14', '18', '4.2']);
     await top(page);
     await shot(page, `${width}-full`, true);
+    for (const id of sections.slice(2)) {
+      await page.locator(`#${id}`).evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
+      await shot(page, `${width}-${id}`);
+      if (id === 'schedule') {
+        const frame = page.locator('.schedule-table-frame');
+        assert.equal(await frame.evaluate(node => node.scrollWidth - node.clientWidth), 0);
+        await frame.evaluate(node => {
+          const table = node.querySelector('table');
+          const upcoming = table?.querySelector('tbody tr:not(:has(.is-result))');
+          if (upcoming instanceof HTMLElement) {
+            node.scrollTop += upcoming.getBoundingClientRect().top - node.getBoundingClientRect().top - 42;
+          }
+        });
+        await shot(page, `${width}-schedule-upcoming`);
+        await frame.evaluate(node => { node.scrollTop = 0; });
+      }
+    }
+    await page.locator('.character').evaluate(section => section.scrollIntoView({ behavior: 'instant', block: 'center' }));
+    await shot(page, `${width}-character`);
     evidence.cls = Number((await page.evaluate(() => window.cls)).toFixed(5));
     assert.equal(evidence.cls, 0);
 
@@ -196,11 +243,19 @@ try {
     await page.locator('.copy-email').click();
     await page.getByRole('status').getByText('Email copied').waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'Kayden03lee@icloud.com');
+    const form = page.getByRole('form', { name: 'Recruiting inquiry' });
+    assert.equal(await form.getAttribute('action'), 'mailto:Kayden03lee@icloud.com');
+    assert.ok(await form.getByText('Opens your email app').isVisible());
+    await form.getByRole('button', { name: 'Open email draft' }).click();
+    assert.equal(await form.locator('[aria-invalid="true"]').count(), 4);
+    assert.equal(await form.getByText('Complete this field.').count(), 4);
+    assert.ok(await form.getByLabel('Name', { exact: true }).evaluate(field => field === document.activeElement));
 
     // Film card hover: tilt, moving light, cover drift. The play button stays put and clickable.
     await page.evaluate(() => scrollTo({ top: document.querySelector('#film .film-grid').getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }));
     await page.waitForTimeout(700);
     const card = page.locator('#film article').nth(width < 560 ? 0 : 1);
+    await card.scrollIntoViewIfNeeded();
     const box = await card.boundingBox();
     await page.mouse.move(box.x + box.width * .3, box.y + box.height * .35, { steps: 10 });
     await page.waitForTimeout(650);
@@ -227,7 +282,7 @@ try {
     // spinner for 15 to 30 s before the first frame, so the clock is watched for 45 s (the round 2 window), and a
     // clock that never moves gets up to two more fresh attempts. Every attempt and the wait are in the receipt.
     evidence.players = [];
-    for (const [index, id] of [reelId, ...ids].entries()) {
+    for (const [index, id] of (layoutOnly ? [] : [reelId, ...ids]).entries()) {
       const isReel = id === reelId;
       let row;
       for (let attempt = 1; attempt <= 3 && !(row?.playedSeconds >= 1); attempt++) {
@@ -250,6 +305,7 @@ try {
         // Headless Chrome will not autoplay, so start the video the way a tap would and watch the clock move.
         const video = iframe.contentFrame().locator('video').first();
         let playedSeconds = 0;
+        let firstPlaybackMs;
         let videoSize;
         let reelVideo;
         const watching = Date.now();
@@ -261,6 +317,7 @@ try {
             ({ playedSeconds, videoSize } = await video.evaluate(element => ({
               playedSeconds: element.currentTime, videoSize: [element.videoWidth, element.videoHeight],
             })));
+            if (playedSeconds > 0) firstPlaybackMs ??= Date.now() - started;
           }
           if (isReel && playedSeconds >= 1) {
             reelVideo = await video.evaluate(element => {
@@ -278,6 +335,7 @@ try {
         row = {
           id, host: source.hostname, path: source.pathname, mountMs, attempts: attempt,
           playedSeconds, waitedSeconds: Math.round((Date.now() - watching) / 100) / 10,
+          firstPlaybackMs,
           ratio: Math.round(frame.width / frame.height * 100) / 100,
           playerSize: `${Math.round(frame.width)}x${Math.round(frame.height)}`,
           videoSize,
@@ -316,7 +374,7 @@ try {
         await player.close();
       }
       evidence.players.push(row);
-      assert.ok(row.playedSeconds >= 1, `film ${id} must actually play at ${width}`);
+      if (row.playedSeconds < 1) playbackFailures.push(`film ${id} must actually play at ${width}`);
     }
 
     // Reduced motion: nothing animates, nothing waits to appear, numerals show their real values.
@@ -347,6 +405,7 @@ try {
       filmLinks: await plain.locator('#film .facade').evaluateAll(links => links.map(link => link.href)),
       youtubeFallbacks: await plain.locator('#film .source-link').count(),
       reelLinks: await plain.locator('#highlights :is(.facade, .source-link)').evaluateAll(links => links.map(link => link.href)),
+      formAction: await plain.locator('.recruiting-form').getAttribute('action'),
       numerals: await plain.locator('[data-count]').allTextContents(),
       hidden: await plain.locator('main *').evaluateAll(nodes => nodes.filter(node => node.getClientRects().length && !node.closest('[aria-hidden="true"]') && Number(getComputedStyle(node).opacity) < 1).length),
       iframes: await plain.locator('iframe').count(),
@@ -356,6 +415,7 @@ try {
     assert.deepEqual(evidence.noJs.filmLinks.map(link => new URL(link).pathname.slice(1)), ids);
     assert.equal(evidence.noJs.youtubeFallbacks, 3);
     assert.deepEqual(evidence.noJs.reelLinks, Array(2).fill(`https://youtu.be/${reelId}`));
+    assert.equal(evidence.noJs.formAction, 'mailto:Kayden03lee@icloud.com');
     assert.deepEqual(evidence.noJs.numerals, ['31', '14', '18', '4.2']);
     assert.equal(evidence.noJs.hidden, 0);
     assert.equal(evidence.noJs.iframes, 0);
@@ -365,7 +425,67 @@ try {
     await plain.close();
     console.log(width, JSON.stringify(evidence));
   }
+
+  // Exercise a late, valid response and a malformed one without accessing the live provider.
+  if (!selectedWidth || selectedWidth === '390') results.maxpreps = {};
+  for (const valid of results.maxpreps ? [true, false] : []) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const errors = watch(page);
+    await page.addInitScript(() => {
+      window.foldinShift = 0;
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.foldinShift += entry.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    const fixture = structuredClone(baseline);
+    fixture.fresh = true;
+    fixture.asOf = new Date(Date.parse(baseline.asOf) + 86_400_000).toISOString().slice(0, 10);
+    fixture.stats.ppg = valid ? baseline.stats.ppg + 1 : 'bad';
+    delete fixture.stats.rankings.state;
+    fixture.schedule.played[0].result = 'W 75-66';
+    fixture.schedule.upcoming[0].date = '2026-12-13';
+    fixture.schedule.upcoming[0].when = 'NFEI, 6:00pm';
+    fixture.schedule.upcoming.push({ date: '2027-02-01', opponent: 'Fixture added game', when: '7:00pm' });
+    let respond;
+    const release = new Promise(resolve => { respond = resolve; });
+    await page.route('**/api/maxpreps', async route => {
+      await release;
+      await route.fulfill({ json: fixture });
+    });
+    await page.goto(url, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const size = () => page.locator('#stats, #schedule').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+    const before = await size();
+    await page.locator('#schedule').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
+    const received = page.waitForResponse(resp => new URL(resp.url()).pathname === '/api/maxpreps');
+    respond();
+    await received;
+    await page.waitForTimeout(300);
+    const evidence = {
+      asOf: await page.locator('[data-maxpreps-as-of]').evaluateAll(nodes => nodes.map(node => node.dateTime)),
+      ppg: await page.locator('[data-current-stat="ppg"]').textContent(),
+      firstResult: await page.locator('[data-maxpreps-outcome]').first().textContent(),
+      rescheduled: await page.locator('[data-maxpreps-date="2026-12-13"]').evaluateAll(rows => rows[0]?.textContent ?? null),
+      added: await page.locator('[data-maxpreps-date="2027-02-01"]').count(),
+      stateRank: await page.locator('[data-maxpreps-rank="state"]').count(),
+      sectionHeights: await size(),
+      cls: await page.evaluate(() => window.foldinShift),
+    };
+    assert.deepEqual(evidence.asOf, Array(2).fill(valid ? fixture.asOf : baseline.asOf));
+    assert.equal(evidence.ppg, String(valid ? fixture.stats.ppg : baseline.stats.ppg));
+    assert.equal(evidence.firstResult, valid ? 'W 75-66' : baseline.schedule.played[0].result);
+    if (valid) assert.match(evidence.rescheduled, /NFEI, 6:00pm/);
+    else assert.equal(evidence.rescheduled, null);
+    assert.equal(evidence.added, valid ? 1 : 0);
+    assert.equal(evidence.stateRank, valid ? 0 : 1);
+    assert.deepEqual(evidence.sectionHeights, before);
+    assert.equal(evidence.cls, 0);
+    assert.deepEqual(errors, []);
+    results.maxpreps[valid ? 'fresh' : 'invalid'] = evidence;
+    await page.close();
+  }
+  assert.deepEqual(playbackFailures, []);
 } finally {
-  await writeFile(`${out}/browser.json`, JSON.stringify(results, null, 2) + '\n');
+  await writeFile(receipt, JSON.stringify(results, null, 2) + '\n');
   await browser.close();
 }

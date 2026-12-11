@@ -1,0 +1,17 @@
+{
+  "pageProps": {
+    "athlete": {
+      "seasonYear": 2026,
+      "stats": {
+        "ppg": 20.5,
+        "apg": 4.5,
+        "rpg": 5.5,
+        "spg": 2.0,
+        "bpg": 1.0,
+        "gamesPlayed": 4,
+        "pointsPer32": 22.0
+      },
+      "rankings": { "national": 100, "state": 20, "division": 5, "district": 2 }
+    }
+  }
+}
