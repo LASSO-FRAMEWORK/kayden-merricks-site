@@ -85,7 +85,6 @@ const schema = JSON.stringify({
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preconnect" href="https://i.ytimg.com" />
     <style is:inline set:html={`@font-face{font-family:Barlow Condensed;src:url("${displayFont}") format("woff2");font-weight:800;font-display:swap}@font-face{font-family:Inter;src:url("${bodyFont}") format("woff2");font-weight:400 800;font-display:swap}`} />
     <script type="application/ld+json" is:inline set:html={schema}></script>
     {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
