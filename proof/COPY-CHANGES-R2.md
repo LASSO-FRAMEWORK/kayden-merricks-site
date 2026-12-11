@@ -19,3 +19,5 @@ Donald approved removing “Watch him play, see his full game film, and reach hi
 Donald, please confirm which season label is right. COPY.md and the spec say “last season”. The YouTube title says “2026 SIAA Semi Finals”. The site retains “last season” pending your ruling.
 
 Donald addendum D2 adds “(Kayden Merricks Website Spec, p. 3)” after the single trend sentence. The spec names MaxPreps for the individual game lines and states the rolling figures on lines 131–132.
+
+Research follow-up adds “ · Kayden Merricks Website Spec, p. 3” beneath the 31-point semifinal tile. The two other tiles retain their MaxPreps credits.

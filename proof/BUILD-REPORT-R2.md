@@ -32,3 +32,9 @@ The amended content tests check the exact subline, three ordered privacy-enhance
 On the final phone layout Watch Film ends at y=494.2 (320×568) and y=496.5 (390×844). The first film card starts at y=788.3 and y=790.7 respectively. There was zero horizontal overflow at either size, and axe returned zero violations at 390px and 1440px. Kimi high and the returning independent Sol medium reviewer found no code defect in the addendum.
 
 The full browser verification exited successfully. At 390px the semifinal reached 1.90 s, Columbia 1.54 s and Buchholz 1.73 s in their in-page youtube-nocookie players. The 1440px semifinal reached 1.68 s. The final static HTML matched the local preview byte for byte. The Engineering Lead milestone was sent and read back in the established recruiting-site reporting conversation.
+
+## Research source-credit follow-up
+
+Each points tile now names its source beneath the numeral. The semifinal credits page 3 of the family-supplied spec. Columbia and Buchholz credit MaxPreps. The semifinal film label uses the supplied event and season wording because the spec provides no exact opponent, date or venue for that game. Research supplied presentation ideas only.
+
+The build and both content tests passed. At 320, 390, 768 and 1440px, browser checks confirmed the three source captions, three film cards, one confirmed honor, visible copy-email control, zero page overflow and zero axe violations in Stats. Full-page screenshots were refreshed at all four widths.
