@@ -244,12 +244,35 @@ try {
     await page.getByRole('status').getByText('Email copied').waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'Kayden03lee@icloud.com');
     const form = page.getByRole('form', { name: 'Recruiting inquiry' });
-    assert.equal(await form.getAttribute('action'), 'mailto:Kayden03lee@icloud.com');
+    for (const attribute of ['action', 'method', 'enctype']) {
+      assert.equal(await form.getAttribute(attribute), null);
+    }
     assert.ok(await form.getByText('Opens your email app').isVisible());
     await form.getByRole('button', { name: 'Open email draft' }).click();
     assert.equal(await form.locator('[aria-invalid="true"]').count(), 4);
     assert.equal(await form.getByText('Complete this field.').count(), 4);
     assert.ok(await form.getByLabel('Name', { exact: true }).evaluate(field => field === document.activeElement));
+    await page.evaluate(() => {
+      const click = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        if (this.protocol !== 'mailto:') return click.call(this);
+        window.recruitingDraft = this.href;
+        HTMLAnchorElement.prototype.click = click;
+      };
+    });
+    await form.getByLabel('Name', { exact: true }).fill('A & B');
+    await form.getByLabel('School', { exact: true }).fill('School? North');
+    await form.getByLabel('Email', { exact: true }).fill('coach+recruiting@example.test');
+    await form.getByLabel('Message', { exact: true }).fill('First line\nSecond line');
+    await form.getByRole('button', { name: 'Open email draft' }).click();
+    const draft = new URL(await page.evaluate(() => window.recruitingDraft));
+    assert.equal(draft.protocol, 'mailto:');
+    assert.equal(draft.pathname, 'Kayden03lee@icloud.com');
+    assert.deepEqual([...draft.searchParams.keys()], ['subject', 'body']);
+    assert.equal(draft.searchParams.get('subject'), 'Recruiting inquiry from A & B, School? North');
+    assert.equal(draft.searchParams.get('body'), 'First line\nSecond line\r\n\r\nReply email: coach+recruiting@example.test');
+    assert.equal(await form.locator('[aria-invalid="true"]').count(), 0);
+    evidence.recruitingDraftVerified = true;
 
     // Film card hover: tilt, moving light, cover drift. The play button stays put and clickable.
     await page.evaluate(() => scrollTo({ top: document.querySelector('#film .film-grid').getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }));
@@ -400,12 +423,19 @@ try {
     const plain = await browser.newPage({ viewport: { width, height }, javaScriptEnabled: false });
     await plain.goto(url, { waitUntil: 'load' });
     await plain.waitForTimeout(1300);
+    const fallback = plain.locator('.recruiting-form-area noscript');
+    const fallbackMail = fallback.getByRole('link', { name: 'Email Kayden', exact: true });
+    const fallbackHelp = fallback.locator('p');
+    assert.ok(await fallbackMail.isVisible());
+    assert.ok(await fallbackHelp.isVisible());
+    assert.equal(await fallbackHelp.textContent(), 'Opens your email app');
+    assert.equal(await plain.locator('.recruiting-form').isVisible(), false);
     evidence.noJs = {
       h1: await plain.locator('h1').isVisible(),
       filmLinks: await plain.locator('#film .facade').evaluateAll(links => links.map(link => link.href)),
       youtubeFallbacks: await plain.locator('#film .source-link').count(),
       reelLinks: await plain.locator('#highlights :is(.facade, .source-link)').evaluateAll(links => links.map(link => link.href)),
-      formAction: await plain.locator('.recruiting-form').getAttribute('action'),
+      recruitingFallback: await fallbackMail.getAttribute('href'),
       numerals: await plain.locator('[data-count]').allTextContents(),
       hidden: await plain.locator('main *').evaluateAll(nodes => nodes.filter(node => node.getClientRects().length && !node.closest('[aria-hidden="true"]') && Number(getComputedStyle(node).opacity) < 1).length),
       iframes: await plain.locator('iframe').count(),
@@ -415,7 +445,7 @@ try {
     assert.deepEqual(evidence.noJs.filmLinks.map(link => new URL(link).pathname.slice(1)), ids);
     assert.equal(evidence.noJs.youtubeFallbacks, 3);
     assert.deepEqual(evidence.noJs.reelLinks, Array(2).fill(`https://youtu.be/${reelId}`));
-    assert.equal(evidence.noJs.formAction, 'mailto:Kayden03lee@icloud.com');
+    assert.equal(evidence.noJs.recruitingFallback, 'mailto:Kayden03lee@icloud.com');
     assert.deepEqual(evidence.noJs.numerals, ['31', '14', '18', '4.2']);
     assert.equal(evidence.noJs.hidden, 0);
     assert.equal(evidence.noJs.iframes, 0);

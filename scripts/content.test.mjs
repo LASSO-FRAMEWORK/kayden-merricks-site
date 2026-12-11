@@ -70,8 +70,15 @@ test('preview exposes only confirmed content and keeps all three indexing contro
     '>Academics and Character</h2>', 'Coaches, reach Kayden directly by email.', 'Email Kayden', 'Hudl profile',
     'https://www.hudl.com/profile/24342959/Kayden-Merricks', 'Instagram @kaydendasniper', 'X @kaydendasniper',
     'Willie Powers III', 'mailto:williep2250@gmail.com', '© 2026 Kayden Merricks',
-    'action="mailto:Kayden03lee@icloud.com" method="post" enctype="text/plain"', 'Opens your email app',
+    'Opens your email app',
   ]) assert.ok(html.includes(copy), copy);
+  const recruitingForm = html.match(/<form class="recruiting-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert.ok(recruitingForm);
+  assert.doesNotMatch(recruitingForm.split('>')[0], /\s(?:action|method|enctype)=/);
+  for (const name of ['name', 'school', 'email', 'message']) {
+    assert.match(recruitingForm, new RegExp(`<(?:input|textarea)\\b[^>]*name="${name}"[^>]*required`));
+  }
+  assert.match(html, /<noscript>\s*<p>Opens your email app<\/p>\s*<a\b[^>]*href="mailto:Kayden03lee@icloud.com"[^>]*>Email Kayden<\/a>\s*<\/noscript>/);
   assert.equal((html.match(/>What to watch:<\/strong>/g) ?? []).length, 3);
   assert.match(html, /<p class="hero-intro">Kayden Merricks plays varsity basketball at P\.K\. Yonge Developmental Research School\.<\/p>/);
   const embeds = [...html.matchAll(/data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]+)/g)];

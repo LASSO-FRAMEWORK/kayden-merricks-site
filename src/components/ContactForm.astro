@@ -1,29 +1,36 @@
 ---
 const { email } = Astro.props;
 ---
-<form class="recruiting-form" action={`mailto:${email}`} method="post" enctype="text/plain" aria-labelledby="recruiting-form-title" aria-describedby="recruiting-form-help">
-  <h3 id="recruiting-form-title" class="subhead">Recruiting inquiry</h3>
-  <p id="recruiting-form-help">Opens your email app</p>
-  <label for="recruiting-name">Name</label>
-  <input id="recruiting-name" name="name" autocomplete="name" maxlength="90" required aria-describedby="recruiting-name-error" />
-  <span id="recruiting-name-error" class="field-error" aria-live="polite"></span>
-  <label for="recruiting-school">School</label>
-  <input id="recruiting-school" name="school" autocomplete="organization" maxlength="90" required aria-describedby="recruiting-school-error" />
-  <span id="recruiting-school-error" class="field-error" aria-live="polite"></span>
-  <label for="recruiting-email">Email</label>
-  <input id="recruiting-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="recruiting-email-error" />
-  <span id="recruiting-email-error" class="field-error" aria-live="polite"></span>
-  <label for="recruiting-message">Message</label>
-  <textarea id="recruiting-message" name="message" rows="4" maxlength="1000" required aria-describedby="recruiting-message-error"></textarea>
-  <span id="recruiting-message-error" class="field-error" aria-live="polite"></span>
-  <button class="button primary" type="submit">Open email draft</button>
-</form>
+<div class="recruiting-form-area">
+  <form class="recruiting-form" data-email={email} hidden aria-labelledby="recruiting-form-title" aria-describedby="recruiting-form-help">
+    <h3 id="recruiting-form-title" class="subhead">Recruiting inquiry</h3>
+    <p id="recruiting-form-help">Opens your email app</p>
+    <label for="recruiting-name">Name</label>
+    <input id="recruiting-name" name="name" autocomplete="name" maxlength="90" required aria-describedby="recruiting-name-error" />
+    <span id="recruiting-name-error" class="field-error" aria-live="polite"></span>
+    <label for="recruiting-school">School</label>
+    <input id="recruiting-school" name="school" autocomplete="organization" maxlength="90" required aria-describedby="recruiting-school-error" />
+    <span id="recruiting-school-error" class="field-error" aria-live="polite"></span>
+    <label for="recruiting-email">Email</label>
+    <input id="recruiting-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="recruiting-email-error" />
+    <span id="recruiting-email-error" class="field-error" aria-live="polite"></span>
+    <label for="recruiting-message">Message</label>
+    <textarea id="recruiting-message" name="message" rows="4" maxlength="1000" required aria-describedby="recruiting-message-error"></textarea>
+    <span id="recruiting-message-error" class="field-error" aria-live="polite"></span>
+    <button class="button primary" type="submit">Open email draft</button>
+  </form>
+  <noscript>
+    <p>Opens your email app</p>
+    <a class="button primary" href={`mailto:${email}`}>Email Kayden</a>
+  </noscript>
+</div>
 
 <script>
   import { recruitingMailto } from '../content/recruiting-mailto.mjs';
 
   const form = document.querySelector<HTMLFormElement>('.recruiting-form');
-  if (form) {
+  const email = form?.dataset.email;
+  if (form && email) {
     const fields = Array.from(form.querySelectorAll('input, textarea'));
     form.noValidate = true;
     form.addEventListener('submit', event => {
@@ -42,9 +49,12 @@ const { email } = Astro.props;
 
       const data = new FormData(form);
       const value = (name: string) => String(data.get(name) ?? '').trim();
-      window.location.href = recruitingMailto(form.action, {
+      const draft = document.createElement('a');
+      draft.href = recruitingMailto(`mailto:${email}`, {
         name: value('name'), school: value('school'), email: value('email'), message: value('message'),
       });
+      draft.click();
     });
+    form.hidden = false;
   }
 </script>

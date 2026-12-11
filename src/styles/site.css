@@ -357,8 +357,10 @@ th, td { border-bottom: 1px solid var(--line); padding: 8px; }
 .contact-socials a:hover { text-decoration: underline; }
 .contact-socials svg { width: 16px; }
 .contact-roles a { display: block; width: fit-content; min-height: 44px; padding-block: 10px; }
-.recruiting-form { display: grid; align-content: start; min-width: 0; max-width: 44rem; border-top: 1px solid var(--line); padding-top: 22px; }
-.recruiting-form p { margin: 4px 0 18px; color: var(--muted); font-size: .9rem; }
+.recruiting-form-area { min-width: 0; max-width: 44rem; border-top: 1px solid var(--line); padding-top: 22px; }
+.recruiting-form { display: grid; align-content: start; }
+.recruiting-form[hidden] { display: none; }
+.recruiting-form-area p { margin: 4px 0 18px; color: var(--muted); font-size: .9rem; }
 .recruiting-form label { margin-bottom: 5px; font-weight: 650; }
 .recruiting-form :is(input, textarea) { width: 100%; min-height: 44px; border: 1px solid var(--muted); border-radius: 4px; padding: 9px 11px; background: var(--white); color: var(--ink); font: inherit; }
 .recruiting-form :is(input, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -385,7 +387,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 8px; }
   .film-grid, .schedule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .schedule-outcome { min-block-size: 2.7em; }
-  .recruiting-form { grid-column: 1 / -1; width: 100%; }
+  .recruiting-form-area { grid-column: 1 / -1; width: 100%; }
   .contact-layout, .academic-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .character, .contact-roles { grid-column: 1 / -1; }
   .contact-socials { grid-column: 2; grid-row: 1 / span 2; align-self: center; }

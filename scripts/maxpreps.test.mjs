@@ -68,9 +68,9 @@ async function legacyFetch(overrides = {}) {
   });
 }
 
-test('committed PDF baseline passes read-only validation', () => {
+test('bundled snapshot passes read-only validation before or after refresh', () => {
   assert.doesNotThrow(() => validateSnapshot(committedBaseline));
-  assert.equal(committedBaseline.asOf, '2026-12-10');
+  assert.ok(committedBaseline.asOf >= '2026-12-10', 'the snapshot must be at least as recent as the PDF baseline');
 });
 
 test('probeNextData parses buildId from the actual __NEXT_DATA__ script JSON', async () => {
