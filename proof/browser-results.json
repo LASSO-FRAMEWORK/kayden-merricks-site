@@ -14,7 +14,7 @@
     "player": {
       "id": "RPVhdQdtr04",
       "loaded": true,
-      "playedSeconds": 0.471158,
+      "playedSeconds": 0.478861,
       "playbackAdvanced": true
     }
   },
@@ -38,7 +38,7 @@
     {
       "id": "RPVhdQdtr04",
       "loaded": true,
-      "playedSeconds": 0.528269,
+      "playedSeconds": 0.547251,
       "playbackAdvanced": true
     },
     {
@@ -50,8 +50,8 @@
     {
       "id": "ky1AOuuzQ_c",
       "loaded": true,
-      "playedSeconds": 0,
-      "playbackAdvanced": false
+      "playedSeconds": 0.643305,
+      "playbackAdvanced": true
     }
   ]
 }

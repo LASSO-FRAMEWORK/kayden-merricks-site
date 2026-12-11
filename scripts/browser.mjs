@@ -62,7 +62,7 @@ try {
     await observe(page);
     await ready(page);
     assert.equal(await page.locator('iframe').count(), 0);
-    assert.equal(await page.title(), 'Kayden Merricks | 5\'11" PG, Class of 2027 | PKY Basketball, Gainesville FL');
+    assert.equal(await page.title(), 'Kayden Merricks | 5\'11" PG, Class of 2027 | PKY Basketball');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     const headerContact = await page.locator('.nav-contact').boundingBox();
     assert.ok(headerContact.height >= 44 && headerContact.width >= 44);
@@ -123,7 +123,7 @@ try {
   const noJs = await browser.newPage({ javaScriptEnabled: false });
   await ready(noJs);
   assert.equal(await noJs.getByRole('heading', { level: 1 }).isVisible(), true);
-  assert.equal(await noJs.locator('.featured .facade').getAttribute('href'), `https://youtu.be/${filmIds[0]}`);
+  assert.equal(new URL(await noJs.locator('.featured .facade').getAttribute('href')).pathname, `/${filmIds[0]}`);
   evidence.withoutJavaScript = { contentVisible: true, originalVideoLink: true };
 
   evidence.gameFilm = [];

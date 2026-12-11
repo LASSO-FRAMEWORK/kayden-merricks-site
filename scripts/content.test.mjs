@@ -24,16 +24,29 @@ function assertAnchors(html) {
 test('preview exposes only confirmed content and keeps all three indexing controls', async () => {
   const html = await build(root);
   assert.doesNotMatch(html, /TO SUPPLY|lorem|placeholder|\bTBD\b|coming soon|\[TO/i);
+  assert.doesNotMatch(html, /\(\s*(?:show only\b|builder note\b|TO SUPPLY\b|spec wording\b|jumps to\b|hide (?:each|unless)\b|if applicable\b)/i);
   assert.deepEqual([...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)].map(match => match[1]), ['Kayden Merricks']);
   const encodedTitle = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert.equal(encodedTitle?.replaceAll('&#39;', "'").replaceAll('&quot;', '"'),
-    'Kayden Merricks | 5\'11" PG, Class of 2027 | PKY Basketball, Gainesville FL');
+    'Kayden Merricks | 5\'11" PG, Class of 2027 | PKY Basketball');
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  assert.equal(description?.replaceAll('&quot;', '"'),
+    'Kayden Merricks, 5\'11" point guard, Class of 2027, PKY, Gainesville, FL. 2025 SIAA State Champ and Tournament MVP. 4.2 GPA. Full game film and contact.');
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.match(html, /property="og:image" content="http:\/\/localhost:4321\/share\.png"/);
   assert.match(html, /name="twitter:image" content="http:\/\/localhost:4321\/share\.png"/);
   assert.match(html, /href="mailto:Kayden03lee@icloud.com"/);
   for (const id of ['highlights', 'schedule', 'about', 'photos']) assert.ok(!html.includes(`id="${id}"`));
-  assert.doesNotMatch(html, /<dt>(?:Weight|Wingspan|Jersey)<\/dt>|<iframe\b|googletagmanager\.com/);
+  assert.doesNotMatch(html, /<dt>(?:Weight|Wingspan|Jersey #|Parent|PKY Head Coach|AAU or Travel Coach)<\/dt>|<iframe\b|googletagmanager\.com|tel:|Sherman Merricks|Eugene Hall|Levi Hyatt|Academics and Character|Season Averages|Measurables|<blockquote/);
+  for (const copy of [
+    '<dt>Position</dt><dd>PG (Point Guard)</dd>', 'SIAA State Championship Semifinal, last season', 'Kayden scored 31 points.',
+    'vs Columbia Tigers, Sat Nov 28, 2026, tournament, neutral site', 'PKY won 62-52 (4-0).',
+    'Kayden had 14 points, 5 assists and 3 steals (MaxPreps).', 'at Buchholz Bobcats, Sat Dec 5, 2026, away',
+    'PKY won 62-42 (6-1).', 'Kayden had 18 points and 3 steals (MaxPreps).',
+    'Averaging 14.0 PPG over his last 4 games, up from 12.7 in his first 3.',
+    '>Academics</h2>', 'Coaches, reach Kayden directly by email.', 'Email Kayden', 'Hudl profile',
+    'Instagram @kaydendasniper', 'X @kaydendasniper',
+  ]) assert.ok(html.includes(copy), copy);
   assertAnchors(html);
   assert.ok(html.includes('href="#film"'));
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)/)[1]);
@@ -64,6 +77,7 @@ test('filled fixture enables optional rows and sections in an isolated build', a
     fixture.vitals.wingspan = 'Fixture wingspan';
     fixture.vitals.jersey = '99';
     fixture.film[1].jersey = 'Fixture jersey';
+    fixture.film[3] = { title: 'Fixture result-only game', result: 'Fixture score', url: 'https://vimeo.com/987654321' };
     fixture.stats.current.ppg = 0;
     fixture.stats.prior.ppg = '2.0';
     fixture.stats.sourceUrl = 'https://example.invalid/stats';
@@ -88,12 +102,15 @@ test('filled fixture enables optional rows and sections in an isolated build', a
     for (const id of ['highlights', 'schedule', 'about', 'photos']) assert.ok(html.includes(`id="${id}"`));
     assertAnchors(html);
     assert.ok(html.includes('href="#highlights"'));
+    assert.ok(html.includes('Fixture result-only game'));
+    const stats = html.match(/<section id="stats"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(stats && !stats.includes('Fixture result-only game'));
     for (const copy of [
-      'Fixture reel', 'https://player.vimeo.com/video/123456789?autoplay=1&amp;h=abc123', 'Fixture clip 2', 'Fixture scouting summary.', 'Fixture jersey', 'Fixture honor',
-      'Season averages', '<td>0</td>', 'Fixture measure', 'Fixture opponent', 'Featured game',
-      'Fixture ACT', 'Fixture volunteering', 'Fixture quote', 'Fixture about text.',
+      'Kayden Merricks Highlight Reel', 'Kayden Merricks highlight reel and short clips.', 'https://player.vimeo.com/video/123456789?autoplay=1&amp;h=abc123', 'Fixture clip 2', 'Fixture scouting summary.', 'Fixture jersey', 'Fixture honor',
+      'Season Averages', '<td>0</td>', 'Fixture measure', 'Fixture opponent', 'Featured game',
+      'Academics and Character', 'Fixture ACT', 'Fixture volunteering', 'Fixture quote', 'Fixture about text.',
       'alt="Fixture image alt"', 'Fixture photo caption', 'srcset=', 'tel:+12025550100',
-      'Fixture school coach', 'Fixture team', 'https://example.invalid/fixture.png',
+      'Phone and email', 'Fixture school coach', 'Fixture team', 'https://example.invalid/fixture.png',
       'googletagmanager.com/gtag/js?id=G-FIXTURE123',
     ]) assert.ok(html.includes(copy), copy);
     assert.doesNotMatch(html, /Fixture clip 3|name="robots"|<dt>SAT<\/dt>/);

@@ -11,27 +11,30 @@ import '../styles/site.css';
 
 const { labels: t, contact, stats, academics, character } = site;
 const socials = Object.entries(t.socialNames).filter(([key]) => has(contact[key]));
-const film = site.film.filter(video => has(video.url) && has(video.title));
-const reel = site.highlights.reel;
-const hasReel = has(reel?.url) && has(reel?.title);
+const film = site.film.filter(video => has(video?.url) && has(video?.title));
+const reel = { ...site.highlights.reel, title: t.reel };
+const hasReel = has(reel.url);
 const clips = site.highlights.clips.filter(video => has(video.url) && has(video.title)).slice(0, 3);
 const highlights = [...(hasReel ? [reel] : []), ...clips];
 const featured = hasReel ? reel : film[0];
 const filmAnchor = hasReel ? 'highlights' : has(film) ? 'film' : 'highlights';
-const gameLines = film.filter(video => has(video.source) && has(video.line));
+const gameLines = film.filter(video => has([video.line, video.trend]));
 const averages = [['current', stats.current], ['prior', stats.prior]].filter(([, values]) => has(values));
 const metrics = Object.entries(t.metrics).filter(([key]) => averages.some(([, values]) => has(values[key])));
 const measures = site.measurables.filter(item => [item.name, item.value, item.where, item.when].every(has));
 const schedule = site.schedule.games.filter(game => Object.keys(t.scheduleFields).some(key => has(game[key])));
 const activities = character.items.filter(item => has(item.activity));
 const approvedQuote = [character.quote.text, character.quote.name, character.quote.title].every(has) ? character.quote : null;
+const hasCharacter = has([activities, approvedQuote]);
+const academicFields = { ...academics, tests: [academics.act, academics.sat].filter(has) };
 const photos = import.meta.glob('/src/assets/photos/**/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' });
 const gallery = site.photos.filter(photo => has(photo.alt) && photos[`/src/assets/photos/${photo.src}`]);
-const roles = Object.entries(t.roles).filter(([key]) => has(contact[key]));
+const roles = Object.entries(t.roles).filter(([key]) => key === 'parent'
+  ? has([contact.parent.phone, contact.parent.email]) : has(contact[key]));
 const hasContact = has(contact.email) || has(socials) || has(roles);
 const sections = {
   film: has(film) || has(highlights),
-  stats: has([stats.honors, gameLines, stats.trend, averages, measures, contact.hudl]),
+  stats: has([stats.honors, gameLines, averages, measures, contact.hudl]),
   schedule: has(schedule),
   academics: has([site.vitals.gpa, academics, activities, approvedQuote]),
   about: has(site.about.text),
@@ -133,6 +136,7 @@ const schema = JSON.stringify({
       {has(highlights) && <section id="highlights" class="section dark">
         <div class="shell">
           <h2 class="section-title" data-enter>{t.highlights}</h2>
+          <p class="section-intro">{t.highlightsIntro}</p>
           <div class="film-grid" data-stagger>
             {highlights.map(video => <Film video={video} labels={t} email={contact.email} />)}
           </div>
@@ -142,7 +146,7 @@ const schema = JSON.stringify({
       {has(film) && <section id="film" class="section film-section dark">
         <div class="shell">
           <div class="section-heading" data-enter>
-            <h2 class="section-title">{t.film}</h2>
+            <div><h2 class="section-title">{t.film}</h2><p class="section-intro">{t.filmIntro}</p></div>
             {has(contact.hudl) && <a class="text-link" href={contact.hudl} target="_blank" rel="noopener">{t.filmHudl}<Icon name="out" /></a>}
           </div>
           <div class="film-grid" data-stagger>
@@ -162,18 +166,11 @@ const schema = JSON.stringify({
               <h3 class="kicker">{t.honors}</h3>
               <ul>{stats.honors.filter(has).map(honor => <li>{honor}</li>)}</ul>
             </div>}
-            {has([gameLines, stats.trend]) && <div class="game-lines">
-              {has(gameLines) && <>
-                <h3 class="subhead">{t.gameLines}</h3>
-                {gameLines.map(game => <div class="game-line">
-                  <div><strong>{game.title}</strong>{has(game.date) && <span>{game.date}</span>}</div>
-                  <div><strong>{game.line}</strong><span>{t.source} {has(game.sourceUrl) ? <a href={game.sourceUrl}>{game.source}</a> : game.source}</span></div>
-                </div>)}
-              </>}
-              {has(stats.trend) && <div class="trend">
-                {has(stats.trend.value) && <div class="trend-number">{stats.trend.value} {has(stats.trend.unit) && <small>{stats.trend.unit}</small>}</div>}
-                <div>{has(stats.trend.detail) && <div>{stats.trend.detail}</div>}{has(stats.trend.source) && <span>{t.source} {stats.trend.source}</span>}</div>
-              </div>}
+            {has(gameLines) && <div class="game-lines">
+              {gameLines.map(game => <div class="game-line">
+                <strong>{game.title}</strong>
+                <div>{has(game.line) && <div>{game.line}</div>}{has(game.trend) && <span>{game.trend}</span>}</div>
+              </div>)}
             </div>}
           </div>
           {has(averages) && <div class="section-detail" data-enter>
@@ -181,7 +178,7 @@ const schema = JSON.stringify({
               <thead><tr><th scope="col">{t.metric}</th>{averages.map(([key]) => <th scope="col">{t[key]}</th>)}</tr></thead>
               <tbody>{metrics.map(([key, label]) => <tr><th scope="row">{label}</th>{averages.map(([, values]) => <td>{has(values[key]) ? values[key] : null}</td>)}</tr>)}</tbody>
             </table>
-            {has(stats.sourceUrl) && <a class="text-link" href={stats.sourceUrl}>{t.seasonSource}<Icon name="out" /></a>}
+            {has(stats.sourceUrl) && <a class="text-link" href={stats.sourceUrl}>{t.source}<Icon name="out" /></a>}
           </div>}
           {has(measures) && <div class="section-detail" data-enter>
             <h3 class="subhead">{t.measurables}</h3>
@@ -205,9 +202,13 @@ const schema = JSON.stringify({
 
       {sections.academics && <section id="academics" class="section academic-section paper">
         <div class="shell academic-layout" data-stagger>
-          <div><h2 class="section-title">{t.academics}</h2><Details fields={t.academicFields} values={academics} /></div>
-          {has(site.vitals.gpa) && <div class="academic-card"><strong>{site.vitals.gpa}</strong><span>{t.vitals.gpa}</span></div>}
-          {has([activities, approvedQuote]) && <div class="character">
+          <div>
+            <h2 class="section-title">{hasCharacter ? t.academicsAndCharacter : t.academics}</h2>
+            {hasCharacter && <h3 class="subhead">{t.academics}</h3>}
+            <Details fields={t.academicFields} values={academicFields} />
+          </div>
+          {has(site.vitals.gpa) && <div class="academic-card"><span>{t.vitals.gpa}</span><strong>{site.vitals.gpa}</strong></div>}
+          {hasCharacter && <div class="character">
             <h3 class="subhead">{t.character}</h3>
             {has(activities) && <ul>{activities.map(item => <li>{[item.activity, item.role, item.commitment].filter(has).join(' · ')}</li>)}</ul>}
             {approvedQuote && <figure><blockquote>{approvedQuote.text}</blockquote><figcaption>{approvedQuote.name}, {approvedQuote.title}</figcaption></figure>}
@@ -238,14 +239,21 @@ const schema = JSON.stringify({
           <div>
             <h2 class="section-title">{t.contact}</h2>
             {has(contact.profile) && <p>{contact.profile}</p>}
-            {has(contact.email) && <a class="button primary email-button" href={`mailto:${contact.email}`}><Icon name="email" />{contact.email}<Icon name="arrow" /></a>}
           </div>
-          {has(socials) && <ul class="contact-socials" aria-label={t.social}>
-            {socials.map(([key, label]) => <li><a href={contact[key]} target="_blank" rel="noopener"><Icon name={key} />{label}<Icon name="out" /></a></li>)}
-          </ul>}
+          {has([contact.email, socials]) && <dl class="contact-socials">
+            {has(contact.email) && <div><dt>{t.email}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>}
+            {socials.map(([key]) => <div><dt>{t.contactPlatforms[key].label}</dt><dd>
+              <a href={contact[key]} target="_blank" rel="noopener">{t.contactPlatforms[key].link}<Icon name="out" /></a>
+            </dd></div>)}
+          </dl>}
+          {has(contact.email) && <div class="contact-cta">
+            <p class="coach-line">{t.coachLine}</p>
+            <a class="button primary email-button" href={`mailto:${contact.email}`}><Icon name="email" />{t.emailButton}<Icon name="arrow" /></a>
+          </div>}
           {has(roles) && <dl class="detail-list contact-roles">
             {roles.map(([key, role]) => <div><dt>{role}</dt><dd>
               {[contact[key].name, contact[key].team].filter(has).join(' · ')}
+              {key === 'parent' && <div>{t.parentContact}</div>}
               {has(contact[key].phone) && <a href={`tel:${contact[key].phone.replace(/[^+\d]/g, '')}`}>{contact[key].phone}</a>}
               {has(contact[key].email) && <a href={`mailto:${contact[key].email}`}>{contact[key].email}</a>}
             </dd></div>)}
