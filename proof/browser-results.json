@@ -11,10 +11,90 @@
     "horizontalOverflow": 0,
     "layoutShift": 0,
     "axeViolations": [],
+    "responsiveWebpPosters": 4,
+    "academicHeight": 198.515625,
+    "motionTimings": [
+      {
+        "group": "name",
+        "duration": 320,
+        "delay": 0
+      },
+      {
+        "group": "name",
+        "duration": 320,
+        "delay": 55
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 70
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 70
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 70
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 70
+      }
+    ],
+    "scrollNavigation": true,
+    "emailButton": {
+      "height": 60,
+      "width": 354
+    },
+    "focusFill": true,
     "player": {
       "id": "RPVhdQdtr04",
       "loaded": true,
-      "playedSeconds": 0.478861,
+      "playedSeconds": 0.597753,
       "playbackAdvanced": true
     }
   },
@@ -23,7 +103,89 @@
     "height": 900,
     "horizontalOverflow": 0,
     "layoutShift": 0,
-    "axeViolations": []
+    "axeViolations": [],
+    "responsiveWebpPosters": 4,
+    "academicHeight": 217.671875,
+    "featuredColumnShare": 0.5813965406790519,
+    "motionTimings": [
+      {
+        "group": "name",
+        "duration": 320,
+        "delay": 0
+      },
+      {
+        "group": "name",
+        "duration": 320,
+        "delay": 55
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 70
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 70
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "film",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 0
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 140
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 70
+      },
+      {
+        "group": "stats",
+        "duration": 400,
+        "delay": 70
+      }
+    ],
+    "scrollNavigation": true,
+    "emailButton": {
+      "height": 60,
+      "width": 336
+    },
+    "hoverScale": 1.03,
+    "focusFill": true
   },
   "reducedMotion": {
     "animationCount": 0,
@@ -38,7 +200,7 @@
     {
       "id": "RPVhdQdtr04",
       "loaded": true,
-      "playedSeconds": 0.547251,
+      "playedSeconds": 0.611227,
       "playbackAdvanced": true
     },
     {
@@ -50,7 +212,7 @@
     {
       "id": "ky1AOuuzQ_c",
       "loaded": true,
-      "playedSeconds": 0.643305,
+      "playedSeconds": 0.551425,
       "playbackAdvanced": true
     }
   ]

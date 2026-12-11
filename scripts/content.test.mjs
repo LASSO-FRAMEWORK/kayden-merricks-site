@@ -25,7 +25,7 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   const html = await build(root);
   assert.doesNotMatch(html, /TO SUPPLY|lorem|placeholder|\bTBD\b|coming soon|\[TO/i);
   assert.doesNotMatch(html, /\(\s*(?:show only\b|builder note\b|TO SUPPLY\b|spec wording\b|jumps to\b|hide (?:each|unless)\b|if applicable\b)/i);
-  assert.deepEqual([...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)].map(match => match[1]), ['Kayden Merricks']);
+  assert.deepEqual([...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)].map(match => match[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()), ['Kayden Merricks']);
   const encodedTitle = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert.equal(encodedTitle?.replaceAll('&#39;', "'").replaceAll('&quot;', '"'),
     'Kayden Merricks | 5\'11" PG, Class of 2027 | PKY Basketball');

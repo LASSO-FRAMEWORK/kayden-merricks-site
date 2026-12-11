@@ -11,6 +11,13 @@ const filmIds = ['RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c'];
 async function observe(page) {
   await page.addInitScript(() => {
     window.layoutShift = 0;
+    window.motionTimings = [];
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      const group = this.matches('.hero h1 span') ? 'name' : this.matches('#film .film-card') ? 'film' : this.matches('.game-line') ? 'stats' : '';
+      if (group) window.motionTimings.push({ group, duration: options.duration, delay: options.delay ?? 0 });
+      return animate.call(this, frames, options);
+    };
     new PerformanceObserver(list => {
       for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.layoutShift += entry.value;
     }).observe({ type: 'layout-shift', buffered: true });
@@ -90,13 +97,84 @@ try {
       });
       await page.waitForTimeout(600);
       await page.screenshot({ path: `proof/local-${width}-full.png`, fullPage: true });
+      const posters = await page.locator('.film-screen img').evaluateAll(images => images.map(img => ({
+        aspectRatio: Number(img.getAttribute('width')) / Number(img.getAttribute('height')),
+        webp: new URL(img.currentSrc).pathname.endsWith('.webp'),
+      })));
+      assert.equal(posters.length, 4);
+      assert.ok(posters.every(poster => poster.webp && poster.aspectRatio === 16 / 9));
+      layout.responsiveWebpPosters = posters.length;
+      const academicHeight = (await page.locator('#academics').boundingBox()).height;
+      assert.ok(academicHeight < 240, 'Academics should stay a compact section at launch');
+      layout.academicHeight = academicHeight;
+      if (width === 1440) {
+        const featuredWidth = (await page.locator('.featured').boundingBox()).width;
+        const copyWidth = (await page.locator('.hero-copy').boundingBox()).width;
+        const share = featuredWidth / (featuredWidth + copyWidth);
+        assert.ok(share > .56 && share < .6);
+        layout.featuredColumnShare = share;
+      }
+      const motionTimings = await page.evaluate(() => window.motionTimings);
+      const timings = group => motionTimings.filter(timing => timing.group === group).sort((a, b) => a.delay - b.delay);
+      const name = timings('name');
+      assert.equal(name.length, 2);
+      assert.ok(name.every(timing => timing.duration + timing.delay < 500));
+      for (const group of ['film', 'stats']) {
+        const stagger = [...new Set(timings(group).map(timing => Math.round(timing.delay)))];
+        assert.deepEqual(stagger, [0, 70, 140]);
+      }
+      layout.motionTimings = motionTimings;
+      for (const id of ['film', 'stats']) {
+        await page.locator(`#${id}`).evaluate(section => section.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        await page.locator(`.nav a[href="#${id}"][aria-current="location"]`).waitFor();
+      }
+      if (width === 1440) {
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await page.locator('.nav-contact[aria-current="location"]').waitFor();
+      }
+      await page.locator('.nav a[href="#academics"]').click();
+      await page.locator('.nav a[href="#academics"][aria-current="location"]').waitFor();
+      if (width === 1440) {
+        await page.goBack();
+        await page.locator('.nav-contact[aria-current="location"]').waitFor();
+      }
+      layout.scrollNavigation = true;
+      const email = page.locator('.email-button');
+      const buttonSize = await email.boundingBox();
+      assert.ok(buttonSize.height >= 56);
+      if (width === 390) assert.equal(buttonSize.width, (await page.locator('.contact-cta').boundingBox()).width);
+      assert.equal(await page.locator('.contact-socials a[href^="mailto:"]').count(), 1);
+      layout.emailButton = { height: buttonSize.height, width: buttonSize.width };
       assert.deepEqual(await page.locator('#film .facade').evaluateAll(links => links.map(link => new URL(link.href).pathname.slice(1))), filmIds);
+      const featuredFacade = page.locator('.featured .facade');
+      const playBackground = facade => facade.locator('.play-button').evaluate(button => getComputedStyle(button).backgroundColor);
+      const defaultPlayFill = await playBackground(featuredFacade);
+      await page.keyboard.press('Tab');
+      await featuredFacade.focus();
+      assert.notEqual(await playBackground(featuredFacade), defaultPlayFill);
+      await featuredFacade.evaluate(link => link.blur());
+      if (width === 1440) {
+        await featuredFacade.hover();
+        await page.waitForFunction(() => {
+          const card = document.querySelector('.featured');
+          const image = card.querySelector('.facade img');
+          return getComputedStyle(image).transform.startsWith('matrix(1.03') && getComputedStyle(card).translate.endsWith('-4px');
+        });
+        assert.notEqual(await playBackground(featuredFacade), defaultPlayFill);
+        layout.hoverScale = 1.03;
+        await page.mouse.move(0, 0);
+      }
+      layout.focusFill = true;
       if (width === 390) {
+        await page.mouse.move(0, 0);
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await page.locator('.nav a[href="#top"][aria-current="location"]').waitFor();
         layout.player = await play(page, page.locator('.featured'), filmIds[0], true);
         await page.screenshot({ path: 'proof/local-390-film-open.png' });
 
         await page.locator('.nav-contact').click();
         await page.waitForFunction(() => location.hash === '#contact');
+        await page.locator('.nav-contact[aria-current="location"]').waitFor();
         await page.locator('.email-button').waitFor({ state: 'visible' });
         assert.equal(await page.locator('.email-button').getAttribute('href'), 'mailto:Kayden03lee@icloud.com');
         assert.equal(await page.locator('.nav-contact').isVisible(), true);
