@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { has } from '../content/present.mjs';
 
-const { video, labels, featured = false, posterOverride, email } = Astro.props;
+const { video, labels, email, eager = false } = Astro.props;
 const url = new URL(video.url);
 const youtubeId = url.hostname === 'youtu.be'
   ? url.pathname.split('/')[1]
@@ -18,41 +18,37 @@ const privacyHash = url.searchParams.get('h') || vimeo?.[2];
 const vimeoOptions = new URLSearchParams({ autoplay: '1', ...(privacyHash && { h: privacyHash }) });
 const embed = youtube ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0`
   : vimeo ? `https://player.vimeo.com/video/${vimeo[1]}?${vimeoOptions}` : '';
-const poster = [posterOverride?.src, video.poster, youtube && `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`].find(has);
+const poster = [video.poster, youtube && `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`].find(has);
 const posters = import.meta.glob('/src/assets/film/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' });
 const localPoster = posters[`/src/assets/film/${poster}`];
-const posterWidths = localPoster && [320, 480, localPoster.width].filter((width, index) => index === 2 || width < localPoster.width);
-const alt = has(posterOverride?.src) ? posterOverride.alt : video.posterAlt;
+const posterWidths = localPoster && [400, 640, 960, localPoster.width].filter((width, index) => index === 3 || width < localPoster.width);
 const sourceLabel = youtube ? labels.watchYouTube : labels.watchSource;
 const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
 ---
-<article class:list={['film-card', featured && 'featured']}>
+<article class="film-card" data-film>
+  <span class="film-glow" aria-hidden="true"><span></span></span>
   <div class="film-header">
-    {featured ? <h2>{video.title}</h2> : <h3>{video.title}</h3>}
+    <h3>{video.title}</h3>
     {has(video.result) && <div class="film-context">{video.result}</div>}
   </div>
   <div class="film-screen">
-    <a style={localPoster && !video.cover ? `--poster:url("${localPoster.src}")` : undefined} class="facade" href={url.href} target="_blank" rel="noopener" aria-label={video.cover ? `${video.cover} — ${action}` : action}
+    <a class="facade" href={url.href} target="_blank" rel="noopener" aria-label={action}
       data-embed={embed || undefined} data-video-title={video.title}>
-      {video.cover ? <span class="cover">{video.cover}</span> : localPoster ? (
-        <Image src={localPoster} width={localPoster.width} height={localPoster.height} alt={alt || ''}
-          format="webp" quality={82} widths={posterWidths}
-          sizes={featured ? '(min-width: 1440px) 720px, (min-width: 800px) 52vw, 92vw' : '(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw'}
-          loading={featured ? 'eager' : 'lazy'} fetchpriority={featured ? 'high' : undefined} />
+      {localPoster ? (
+        <Image src={localPoster} width={localPoster.width} height={localPoster.height} alt={video.posterAlt || ''}
+          format="webp" quality={80} widths={posterWidths}
+          sizes="(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw"
+          loading={eager ? 'eager' : 'lazy'} />
       ) : has(poster) && (
-        <img src={poster} width="480" height="360" alt={alt || ''} decoding="async"
-          loading={featured ? 'eager' : 'lazy'} fetchpriority={featured ? 'high' : undefined} />
+        <img src={poster} width="480" height="360" alt={video.posterAlt || ''} decoding="async" loading={eager ? 'eager' : 'lazy'} />
       )}
-      <span class="play-button"><Icon name={embed ? 'play' : 'out'} /></span>
+      <span class="play-button"><span class="play-ring" aria-hidden="true"></span><Icon name={embed ? 'play' : 'out'} /></span>
     </a>
   </div>
   <div class="film-details">
-    <div>
-      {has(video.line) && <div class="film-line">{video.line}</div>}
-
-      {has(video.jersey) && <div class="source">{labels.vitals.jersey} {video.jersey}</div>}
-      {has(video.access) && <div class="source">{labels.coachAccess} {has(email) && <a href={`mailto:${email}`}>{labels.requestAccess}</a>}</div>}
-    </div>
+    {has(video.line) && <div class="film-line">{video.line}</div>}
+    {has(video.jersey) && <div class="source">{labels.vitals.jersey} {video.jersey}</div>}
+    {has(video.access) && <div class="source">{labels.coachAccess} {has(email) && <a href={`mailto:${email}`}>{labels.requestAccess}</a>}</div>}
     <a class="source-link" href={url.href} target="_blank" rel="noopener" aria-label={`${sourceLabel}: ${video.title}`}>
       <span>{sourceLabel}</span><Icon name="out" />
     </a>

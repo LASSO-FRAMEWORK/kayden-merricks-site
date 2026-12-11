@@ -1,0 +1,105 @@
+{
+  "url": "http://localhost:4321",
+  "widths": {
+    "320": {
+      "viewport": "320x568",
+      "headerHeight": 61,
+      "nameBottom": 151.8,
+      "profileBottom": 214.1,
+      "achievementBottom": 277.7,
+      "gpaBottom": 422.8,
+      "gpaText": "4.2",
+      "watchFilmBottom": 487.8,
+      "firstFilmTop": 543.8,
+      "firstPlayerBottom": 756.5,
+      "firstLineBottom": 782.2,
+      "vitalRows": 1,
+      "overflow": 0,
+      "iframesBeforeTap": 0,
+      "videoElements": 0,
+      "heroImage": {
+        "file": "kayden-cutout-columbia-1200.D4OB7Y1o_1PyBBp.webp",
+        "loading": "eager",
+        "fetchPriority": "high",
+        "naturalWidth": 166,
+        "alt": "Kayden Merricks in his Blue Wave jersey holding a basketball"
+      },
+      "portraitBox": {
+        "width": 165,
+        "height": 117,
+        "top": 61,
+        "right": 334
+      },
+      "covers": [
+        {
+          "file": "cover-siaa-semifinal…_1u2m2P.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-vs-columbia-tigers…_ZUFce6.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        },
+        {
+          "file": "cover-at-buchholz-bobcats…_1spNI9.webp",
+          "filter": "none",
+          "fit": "cover",
+          "ratio": 1.78
+        }
+      ],
+      "playButtons": [
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)",
+        "rgb(242, 206, 119)"
+      ],
+      "smallTargets": [],
+      "hiddenAfterReading": [],
+      "numerals": [
+        "31",
+        "14",
+        "18",
+        "4.2"
+      ],
+      "cls": 0,
+      "navScrolled": {
+        "current": "Stats",
+        "headerTop": 0,
+        "links": [
+          "Kayden MerricksKM",
+          "Film",
+          "Stats",
+          "Academics",
+          "Contact"
+        ],
+        "contactRight": 314
+      },
+      "hover": {
+        "tilt": "perspective(1000px) rotateX(0.745176deg) rotateY(-1.20754deg)",
+        "lift": "0px -4px",
+        "light": "1.00",
+        "playButtonHit": true
+      },
+      "consoleErrors": [],
+      "players": [
+        {
+          "id": "RPVhdQdtr04",
+          "host": "www.youtube-nocookie.com",
+          "path": "/embed/RPVhdQdtr04",
+          "mountMs": 40,
+          "attempts": 3,
+          "playedSeconds": 1.12,
+          "ratio": 1.78,
+          "playerSize": "320x180",
+          "inView": true,
+          "titleAndLineInView": true,
+          "iframes": 1,
+          "line": "Kayden scored 31 points.",
+          "consoleErrors": []
+        }
+      ]
+    }
+  }
+}
