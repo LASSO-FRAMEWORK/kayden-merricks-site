@@ -170,7 +170,7 @@ h1 .line, h1 .line > span { display: block; }
 .source-link svg { width: 17px; }
 .film-card:has(iframe) { grid-column: 1 / -1; }
 /* A playing film never outgrows the screen: its title, the player and the stat line stay in one view. */
-.film-card:has(iframe) .film-screen { width: min(100%, max(220px, 100svh - 275px) * 16 / 9); margin-inline: auto; }
+.film-card:has(iframe) .film-screen { width: min(100%, max(220px, 100svh - 296px) * 16 / 9); margin-inline: auto; }
 
 .section { position: relative; padding-block: clamp(48px, 7vw, 104px); }
 .section + .paper { border-top: 1px solid var(--line); }

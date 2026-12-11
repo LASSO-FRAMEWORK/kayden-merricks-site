@@ -38,7 +38,7 @@ const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
         <Image src={localPoster} width={localPoster.width} height={localPoster.height} alt={video.posterAlt || ''}
           format="webp" quality={80} widths={posterWidths}
           sizes="(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw"
-          loading={eager ? 'eager' : 'lazy'} />
+          loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
       ) : has(poster) && (
         <img src={poster} width="480" height="360" alt={video.posterAlt || ''} decoding="async" loading={eager ? 'eager' : 'lazy'} />
       )}

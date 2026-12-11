@@ -7,7 +7,8 @@ import axe from 'axe-core';
 
 const url = process.env.PREVIEW_URL || 'http://localhost:4321';
 const out = process.env.PROOF_DIR || 'proof/r3';
-const launch = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' };
+// QUIC is off for the test browser only. It shortened some of YouTube's headless stream stalls in testing; it does not remove them.
+const launch = { ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--disable-quic'] };
 const sizes = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
 const ids = ['RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c'];
 const results = { url, widths: {} };
@@ -16,12 +17,22 @@ await mkdir(out, { recursive: true });
 const browser = await chromium.launch(launch);
 const shot = (page, name, fullPage = false) => page.screenshot({ path: `${out}/${name}.png`, fullPage });
 
+const own = new URL(url).origin;
+const foreign = address => /^https?:/.test(address) && new URL(address).origin !== own;
+
 function watch(page) {
   const errors = [];
   page.on('pageerror', error => errors.push(`pageerror: ${error.message}`));
-  // Only this page's own console: messages from inside the third-party YouTube frame are not ours to fix.
+  // Only this page's own console counts: the YouTube frame logs its own network noise (thumbnails, stream
+  // retries) against its own hosts, and that is not ours to fix.
   page.on('console', message => {
-    if (message.type() === 'error' && !/youtube|googlevideo|doubleclick|ytimg|google\.com/.test(message.location().url || '')) errors.push(`console: ${message.text()}`);
+    if (message.type() === 'error' && !foreign(message.location().url || '')) errors.push(`console: ${message.text()}`);
+  });
+  // In exchange, the page itself may not ask any other host for anything. Only the player frame, mounted by a tap, may.
+  page.on('request', request => {
+    try {
+      if (request.frame() === page.mainFrame() && foreign(request.url())) errors.push(`third-party request from the page: ${request.url()}`);
+    } catch { /* requests with no frame (service workers) are not the page's */ }
   });
   return errors;
 }
@@ -175,8 +186,9 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
 
-    // Each film opens in place, one fresh page per player. YouTube's stream sometimes stalls in headless
-    // Chrome, so a stalled clock gets up to two more fresh attempts; every attempt is counted in the receipt.
+    // Each film opens in place, one fresh page per player. In headless Chrome YouTube's stream can sit on its
+    // spinner for 15 to 30 s before the first frame, so the clock is watched for 45 s (the round 2 window), and a
+    // clock that never moves gets up to two more fresh attempts. Every attempt and the wait are in the receipt.
     evidence.players = [];
     for (const [index, id] of ids.entries()) {
       let row;
@@ -197,10 +209,11 @@ try {
         // Headless Chrome will not autoplay, so start the video the way a tap would and watch the clock move.
         const video = iframe.contentFrame().locator('video').first();
         let playedSeconds = 0;
+        const watching = Date.now();
         try {
           await video.waitFor({ state: 'attached', timeout: 25000 });
           await video.evaluate(element => { element.muted = true; element.play().catch(() => {}); });
-          for (let tick = 0; tick < 32 && playedSeconds < 1; tick++) {
+          for (let tick = 0; tick < 60 && playedSeconds < 1; tick++) {
             await player.waitForTimeout(750);
             playedSeconds = await video.evaluate(element => element.currentTime);
           }
@@ -211,7 +224,7 @@ try {
         const cardBox = await article.boundingBox();
         row = {
           id, host: source.hostname, path: source.pathname, mountMs, attempts: attempt,
-          playedSeconds: Number(playedSeconds.toFixed(2)),
+          playedSeconds: Number(playedSeconds.toFixed(2)), waitedSeconds: Math.round((Date.now() - watching) / 100) / 10,
           ratio: Math.round(frame.width / frame.height * 100) / 100,
           playerSize: `${Math.round(frame.width)}x${Math.round(frame.height)}`,
           inView: frame.y >= 0 && frame.y + frame.height <= height + 1,
