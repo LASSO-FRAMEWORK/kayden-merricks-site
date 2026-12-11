@@ -33,8 +33,8 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   assert.equal(description?.replaceAll('&quot;', '"'),
     'Kayden Merricks, 5\'11" point guard, Class of 2027, PKY, Gainesville, FL. 2025 SIAA State Champ and Tournament MVP. 4.2 GPA. Full game film and contact.');
   assert.match(html, /name="robots" content="noindex, nofollow"/);
-  assert.match(html, /property="og:image" content="http:\/\/localhost:4321\/share\.png"/);
-  assert.match(html, /name="twitter:image" content="http:\/\/localhost:4321\/share\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/kayden-merricks-site\.vercel\.app\/share\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/kayden-merricks-site\.vercel\.app\/share\.png"/);
   assert.match(html, /href="mailto:Kayden03lee@icloud.com"/);
   for (const id of ['highlights', 'schedule', 'about', 'photos']) assert.ok(!html.includes(`id="${id}"`));
   assert.doesNotMatch(html, /<dt>(?:Weight|Wingspan|Jersey #|Parent|PKY Head Coach|AAU or Travel Coach)<\/dt>|<iframe\b|googletagmanager\.com|tel:|Sherman Merricks|Eugene Hall|Levi Hyatt|Academics and Character|Season Averages|Measurables|<blockquote/);
