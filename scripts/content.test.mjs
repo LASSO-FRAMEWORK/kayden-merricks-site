@@ -37,7 +37,16 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   assert.ok(html.includes(`property="og:image" content="${previewUrl}/share.png"`));
   assert.ok(html.includes(`name="twitter:image" content="${previewUrl}/share.png"`));
   assert.match(html, /href="mailto:Kayden03lee@icloud.com"/);
-  for (const id of ['highlights', 'schedule', 'about', 'photos']) assert.ok(!html.includes(`id="${id}"`));
+  for (const id of ['schedule', 'about', 'photos']) assert.ok(!html.includes(`id="${id}"`));
+  assert.equal([...html.matchAll(/\bid="highlights"/g)].length, 1);
+  const highlights = html.match(/<section id="highlights"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(highlights);
+  for (const copy of [
+    'data-embed="https://www.youtube-nocookie.com/embed/216YJzzQnjE?autoplay=1&amp;playsinline=1&amp;rel=0"',
+    'Kayden Merricks Highlight Reel', '2:45', 'Cut by LeeVisuals',
+    'alt="Kayden Merricks holding a basketball, highlight reel cover"',
+  ]) assert.ok(highlights.includes(copy), copy);
+  assert.doesNotMatch(html, /<video\b|i\.ytimg\.com|class="[^"]*\bfeatured\b|(?<!&)#3\b/);
   assert.doesNotMatch(html, /<dt>(?:Weight|Wingspan|Jersey #|Parent|PKY Head Coach|AAU or Travel Coach)<\/dt>|<iframe\b|googletagmanager\.com|tel:|Sherman Merricks|Eugene Hall|Levi Hyatt|Academics and Character|Season Averages|Measurables|<blockquote/);
   for (const copy of [
     '<dt>Position</dt><dd>PG (Point Guard)</dd>', 'SIAA State Championship Semifinal, last season', 'Kayden scored 31 points.',
@@ -50,10 +59,11 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   ]) assert.ok(html.includes(copy), copy);
   assert.match(html, /<p class="hero-intro">Kayden Merricks plays varsity basketball at P\.K\. Yonge Developmental Research School\.<\/p>/);
   const embeds = [...html.matchAll(/data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]+)/g)];
-  assert.deepEqual(embeds.map(match => match[1]), ['RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c']);
+  assert.deepEqual(embeds.map(match => match[1]), ['216YJzzQnjE', 'RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c']);
   assert.equal(html.split('Averaging 14.0 PPG').length - 1, 1);
   assert.match(html, /12\.7 in his first 3\. \(Kayden Merricks Website Spec, p\. 3\)/);
   assertAnchors(html);
+  assert.match(html, /class="button primary" href="#highlights"/);
   assert.ok(html.includes('href="#film"'));
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)/)[1]);
   assert.equal(schema['@type'], 'Person');

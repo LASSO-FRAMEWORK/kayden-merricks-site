@@ -19,7 +19,21 @@
   },
   "scoutingSummary": "",
   "vitals": {"position": "PG (Point Guard)", "height": "5'11\"", "weight": "", "wingspan": "", "jersey": "", "gpa": "4.2"},
-  "highlights": {"reel": null, "clips": []},
+  "highlights": {
+    "reel": {
+      "url": "https://youtu.be/216YJzzQnjE",
+      "poster": "highlight-reel.jpg",
+      "posterAlt": "Kayden Merricks holding a basketball, highlight reel cover",
+      "aspect": "4:5",
+      "duration": "2:45",
+      "credit": "Cut by LeeVisuals",
+      "line": "",
+      "result": "",
+      "jersey": "",
+      "access": ""
+    },
+    "clips": []
+  },
   "film": [
     {"title": "SIAA State Championship Semifinal, last season", "result": "", "line": "Kayden scored 31 points.", "trend": "", "url": "https://youtu.be/RPVhdQdtr04?si=3QKzwvZ-YFgcOLfl", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-siaa-semifinal.jpg", "points": 31, "caption": "SIAA semifinal · Kayden Merricks Website Spec, p. 3", "jersey": "", "access": ""},
     {"title": "vs Columbia Tigers, Sat Nov 28, 2026, tournament, neutral site", "result": "PKY won 62-52 (4-0).", "line": "Kayden had 14 points, 5 assists and 3 steals (MaxPreps).", "trend": "", "url": "https://youtu.be/rcKLuWCB5bg", "posterAlt": "Kayden Merricks in his Blue Wave jersey holding a basketball", "poster": "cover-vs-columbia-tigers.jpg", "points": 14, "caption": "vs Columbia · MaxPreps", "jersey": "", "access": ""},

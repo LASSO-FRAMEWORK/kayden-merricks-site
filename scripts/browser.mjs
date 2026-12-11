@@ -6,11 +6,12 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 
 const url = process.env.PREVIEW_URL || 'http://localhost:4321';
-const out = process.env.PROOF_DIR || 'proof/r3';
+const out = process.env.PROOF_DIR || 'proof/r3-highlight';
 // QUIC is off for the test browser only. It shortened some of YouTube's headless stream stalls in testing; it does not remove them.
 const launch = { ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), args: ['--disable-quic'] };
 const sizes = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
 const ids = ['RPVhdQdtr04', 'rcKLuWCB5bg', 'ky1AOuuzQ_c'];
+const reelId = '216YJzzQnjE';
 const results = { url, widths: {} };
 
 await mkdir(out, { recursive: true });
@@ -65,14 +66,17 @@ try {
 
     // Opening view: what a coach sees before touching anything.
     Object.assign(evidence, await page.evaluate(() => {
-      const bottom = selector => Math.round(document.querySelector(selector).getBoundingClientRect().bottom * 10) / 10;
+      const edge = (selector, side) => Math.round(document.querySelector(selector).getBoundingClientRect()[side] * 10) / 10;
+      const bottom = selector => edge(selector, 'bottom');
       const gpa = [...document.querySelectorAll('.vitals > div')].find(row => row.querySelector('dt').textContent === 'GPA');
       return {
         headerHeight: document.querySelector('header').offsetHeight,
         nameBottom: bottom('h1'), profileBottom: bottom('.profile'), achievementBottom: bottom('.achievement'),
         gpaBottom: Math.round(gpa.getBoundingClientRect().bottom * 10) / 10, gpaText: gpa.querySelector('dd').textContent,
         watchFilmBottom: bottom('.hero-actions a'),
-        firstFilmTop: Math.round(document.querySelector('#film article').getBoundingClientRect().top * 10) / 10,
+        reelHeaderBottom: bottom('#highlights .film-header'),
+        reelPlayerTop: edge('#highlights .film-screen', 'top'),
+        firstFilmTop: edge('#film article', 'top'),
         firstPlayerBottom: bottom('#film .film-screen'), firstLineBottom: bottom('#film .film-line'),
         vitalRows: new Set([...document.querySelectorAll('.vitals > div')].map(row => row.offsetTop)).size,
         overflow: document.documentElement.scrollWidth - innerWidth,
@@ -92,14 +96,47 @@ try {
     assert.equal(evidence.videoElements, 0);
     assert.equal(evidence.heroImage.loading, 'eager');
     assert.equal(evidence.heroImage.fetchPriority, 'high');
-    if (width === 390) assert.ok(evidence.firstLineBottom <= height && evidence.firstPlayerBottom <= height, 'first film and its line stay in the 390 opening view');
+    if (width === 390) {
+      assert.ok(evidence.reelHeaderBottom <= height && evidence.reelPlayerTop < height, 'reel header and start of player are in the 390 opening view');
+      await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }));
+      const firstGame = page.locator('#film article').first();
+      const firstGameBox = await firstGame.boundingBox();
+      const firstLine = firstGame.getByText('Kayden scored 31 points.', { exact: true });
+      const lineBox = await firstLine.boundingBox();
+      evidence.firstGameOneScroll = { cardTop: firstGameBox.y, lineBottom: lineBox.y + lineBox.height };
+      assert.ok(firstGameBox.y >= evidence.headerHeight && lineBox.y + lineBox.height <= height,
+        'first game card and 31-point line are reachable one viewport below the opening view');
+      await top(page);
+    }
     assert.equal(await page.locator('.hero-actions').getByRole('link', { name: 'Email Kayden' }).getAttribute('href'), 'mailto:Kayden03lee@icloud.com');
-    assert.equal(await page.locator('.hero-actions').getByRole('link', { name: 'Watch Film' }).getAttribute('href'), '#film');
+    const watchFilm = page.locator('.hero-actions').getByRole('link', { name: 'Watch Film' });
+    assert.equal(await watchFilm.getAttribute('href'), '#highlights');
     assert.equal(await page.locator('.nav-contact').getAttribute('href'), '#contact');
     assert.ok(await page.locator('.nav-contact').isVisible());
     assert.equal(await page.getByRole('heading', { name: 'Full Game Film', level: 2 }).count(), 1);
     assert.equal(await page.locator('#film article h3').count(), 3);
     await shot(page, `${width}-top`);
+    await watchFilm.click();
+    await page.waitForTimeout(850);
+    assert.equal(new URL(page.url()).hash, '#highlights');
+    const navFilm = page.getByRole('navigation').getByRole('link', { name: 'Film', exact: true });
+    assert.equal(await navFilm.getAttribute('aria-current'), 'location');
+    const reel = page.locator('#highlights .film-card--portrait');
+    evidence.reelCover = await reel.locator('.facade img').evaluate(image => ({
+      origin: new URL(image.currentSrc).origin,
+      attributes: [image.getAttribute('width'), image.getAttribute('height')],
+      fit: getComputedStyle(image).objectFit,
+      ratio: getComputedStyle(image.closest('.film-screen')).aspectRatio,
+    }));
+    assert.deepEqual(evidence.reelCover, { origin: own, attributes: ['1080', '1350'], fit: 'cover', ratio: '4 / 5' });
+    assert.equal(await reel.getByRole('link', { name: 'Email Kayden' }).getAttribute('href'), 'mailto:Kayden03lee@icloud.com');
+    assert.equal(await reel.locator('.source-link').getAttribute('href'), `https://youtu.be/${reelId}`);
+    await shot(page, `${width}-highlights`);
+    await navFilm.click();
+    await page.waitForTimeout(850);
+    assert.equal(new URL(page.url()).hash, '#film');
+    assert.equal(await navFilm.getAttribute('aria-current'), 'location');
+    await top(page);
 
     // Film covers are in full colour and never cropped through the frame.
     evidence.covers = await page.locator('#film .facade img').evaluateAll(images => images.map(image => ({
@@ -190,56 +227,92 @@ try {
     // spinner for 15 to 30 s before the first frame, so the clock is watched for 45 s (the round 2 window), and a
     // clock that never moves gets up to two more fresh attempts. Every attempt and the wait are in the receipt.
     evidence.players = [];
-    for (const [index, id] of ids.entries()) {
+    for (const [index, id] of [reelId, ...ids].entries()) {
+      const isReel = id === reelId;
       let row;
       for (let attempt = 1; attempt <= 3 && !(row?.playedSeconds >= 1); attempt++) {
         const player = await browser.newPage({ viewport: { width, height } });
         const playerErrors = watch(player);
         await player.goto(url, { waitUntil: 'load' });
         await player.waitForTimeout(700);
-        const article = player.locator('#film article').nth(index);
+        assert.equal(await player.locator('iframe').count(), 0);
+        const article = isReel ? player.locator('#highlights article').first() : player.locator('#film article').nth(index - 1);
+        const screen = article.locator('.film-screen');
         const facade = article.locator('.facade');
         await facade.scrollIntoViewIfNeeded();
         await player.waitForTimeout(500);
+        const closed = await screen.boundingBox();
         const started = Date.now();
-        await facade.click();
+        await (isReel ? facade.locator('.play-button') : facade).click();
         const iframe = article.locator('iframe');
         await iframe.waitFor();
         const mountMs = Date.now() - started;
         // Headless Chrome will not autoplay, so start the video the way a tap would and watch the clock move.
         const video = iframe.contentFrame().locator('video').first();
         let playedSeconds = 0;
+        let videoSize;
+        let reelVideo;
         const watching = Date.now();
         try {
           await video.waitFor({ state: 'attached', timeout: 25000 });
           await video.evaluate(element => { element.muted = true; element.play().catch(() => {}); });
           for (let tick = 0; tick < 60 && playedSeconds < 1; tick++) {
             await player.waitForTimeout(750);
-            playedSeconds = await video.evaluate(element => element.currentTime);
+            ({ playedSeconds, videoSize } = await video.evaluate(element => ({
+              playedSeconds: element.currentTime, videoSize: [element.videoWidth, element.videoHeight],
+            })));
+          }
+          if (isReel && playedSeconds >= 1) {
+            reelVideo = await video.evaluate(element => {
+              const { x, y, width, height } = element.getBoundingClientRect();
+              return { x, y, width, height, innerWidth, innerHeight, fit: getComputedStyle(element).objectFit };
+            });
           }
         } catch (error) { console.warn(width, id, 'playback check:', error.name); }
         await player.waitForTimeout(900);
         const source = new URL(await iframe.getAttribute('src'));
         const frame = await iframe.boundingBox();
         const cardBox = await article.boundingBox();
+        const screenBox = await screen.boundingBox();
+        const headerBottom = (await player.locator('.site-header').boundingBox()).height;
         row = {
           id, host: source.hostname, path: source.pathname, mountMs, attempts: attempt,
-          playedSeconds: Number(playedSeconds.toFixed(2)), waitedSeconds: Math.round((Date.now() - watching) / 100) / 10,
+          playedSeconds, waitedSeconds: Math.round((Date.now() - watching) / 100) / 10,
           ratio: Math.round(frame.width / frame.height * 100) / 100,
           playerSize: `${Math.round(frame.width)}x${Math.round(frame.height)}`,
+          videoSize,
+          reelVideo,
+          playerTop: Math.round(frame.y * 10) / 10,
+          playerBottom: Math.round((frame.y + frame.height) * 10) / 10,
           inView: frame.y >= 0 && frame.y + frame.height <= height + 1,
           titleAndLineInView: cardBox.y >= 0 && cardBox.y + cardBox.height <= height + 1,
           iframes: await player.locator('iframe').count(),
-          line: (await article.locator('.film-line').textContent()).trim(),
+          line: isReel ? (await article.locator('.film-meta').textContent()).trim() : (await article.locator('.film-line').textContent()).trim(),
           consoleErrors: playerErrors,
         };
         assert.equal(row.host, 'www.youtube-nocookie.com');
         assert.equal(row.path, `/embed/${id}`);
         assert.equal(row.iframes, 1);
-        assert.ok(Math.abs(row.ratio - 1.78) < .02);
+        assert.equal(await player.locator('iframe').count(), 1);
+        assert.equal(await facade.count(), 0);
+        assert.ok(Math.abs(row.ratio - (isReel ? .8 : 1.78)) < .02);
         assert.ok(row.inView, 'the open player must be fully on screen');
+        if (isReel) {
+          assert.equal(source.search, '?autoplay=1&playsinline=1&rel=0');
+          assert.equal(await screen.evaluate(node => getComputedStyle(node).aspectRatio), '4 / 5');
+          assert.deepEqual(frame, screenBox, 'portrait iframe fills the reserved box');
+          assert.deepEqual([frame.width, frame.height], [closed.width, closed.height], 'opening preserves the portrait dimensions');
+          assert.ok(frame.x >= 0 && frame.x + frame.width <= width && frame.y >= headerBottom, 'the reel is clear of the sticky header and viewport edges');
+          assert.equal(await player.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+          if (playedSeconds >= 1) {
+            assert.ok(Math.abs(videoSize[0] / videoSize[1] - .8) < .01, 'the decoded reel is portrait');
+            assert.ok(reelVideo && Math.abs(reelVideo.x) <= 1 && Math.abs(reelVideo.y) <= 1
+              && Math.abs(reelVideo.width - reelVideo.innerWidth) <= 1
+              && Math.abs(reelVideo.height - reelVideo.innerHeight) <= 1, 'the YouTube video fills the reel iframe');
+          }
+        }
         assert.deepEqual(playerErrors, []);
-        await shot(player, `${width}-player-${index + 1}`);
+        await shot(player, isReel ? `${width}-highlight-playing` : `${width}-player-${index}`);
         await player.close();
       }
       evidence.players.push(row);
@@ -273,6 +346,7 @@ try {
       h1: await plain.locator('h1').isVisible(),
       filmLinks: await plain.locator('#film .facade').evaluateAll(links => links.map(link => link.href)),
       youtubeFallbacks: await plain.locator('#film .source-link').count(),
+      reelLinks: await plain.locator('#highlights :is(.facade, .source-link)').evaluateAll(links => links.map(link => link.href)),
       numerals: await plain.locator('[data-count]').allTextContents(),
       hidden: await plain.locator('main *').evaluateAll(nodes => nodes.filter(node => node.getClientRects().length && !node.closest('[aria-hidden="true"]') && Number(getComputedStyle(node).opacity) < 1).length),
       iframes: await plain.locator('iframe').count(),
@@ -281,6 +355,7 @@ try {
     assert.ok(evidence.noJs.h1);
     assert.deepEqual(evidence.noJs.filmLinks.map(link => new URL(link).pathname.slice(1)), ids);
     assert.equal(evidence.noJs.youtubeFallbacks, 3);
+    assert.deepEqual(evidence.noJs.reelLinks, Array(2).fill(`https://youtu.be/${reelId}`));
     assert.deepEqual(evidence.noJs.numerals, ['31', '14', '18', '4.2']);
     assert.equal(evidence.noJs.hidden, 0);
     assert.equal(evidence.noJs.iframes, 0);

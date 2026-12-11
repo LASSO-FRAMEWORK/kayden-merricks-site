@@ -21,9 +21,17 @@ document.addEventListener('click', event => {
   const card = link.closest('.film-card');
   link.replaceWith(player);
   player.focus({ preventScroll: true });
+  const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+  if (card?.matches('.film-card--portrait')) {
+    const { top, bottom } = player.getBoundingClientRect();
+    if (top < header || bottom > innerHeight) {
+      const freeSpace = innerHeight - header - (bottom - top);
+      window.scrollBy({ top: top - header - freeSpace / 2, behavior: 'instant' });
+    }
+    return;
+  }
   // The playing card widens to the full row, so bring it back into view if any of it is off screen.
   const box = card?.getBoundingClientRect();
-  const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
   if (box && (box.top < header || box.bottom > innerHeight)) {
     card?.scrollIntoView({ block: 'nearest', behavior: allowMotion.matches ? 'smooth' : 'auto' });
   }
@@ -40,9 +48,14 @@ if (navigation && 'IntersectionObserver' in window) {
   let sectionObserver: IntersectionObserver | undefined;
   let anchor: { section: string; destination: number } | undefined;
 
+  function linkForSection(id: string) {
+    if (id === 'film' || id === 'highlights') return links.get(id) ?? links.get(id === 'film' ? 'highlights' : 'film');
+    return links.get(id);
+  }
+
   function updateCurrent() {
     const section = anchor?.section ?? (footerVisible ? 'contact' : current);
-    const active = links.get(section) ?? (section === 'film' ? links.get('highlights') : undefined);
+    const active = linkForSection(section);
     if (active && navigation) {
       const box = active.getBoundingClientRect();
       navigation.style.setProperty('--indicator-x', (box.left - navigation.getBoundingClientRect().left) + 'px');
@@ -56,7 +69,7 @@ if (navigation && 'IntersectionObserver' in window) {
 
   function selectAnchor(id: string) {
     const target = document.getElementById(id);
-    if (!target || !links.has(id)) {
+    if (!target || !linkForSection(id)) {
       clearAnchor();
       return;
     }
@@ -278,7 +291,7 @@ function pressFeedback() {
     return () => { run(element, { scale: 1 }, { type: spring, stiffness: 420, damping: 13 }); };
   }));
   // Tapping a film lights the card from the touch point. The player still mounts on the same click.
-  cleanups.push(press('.film-card .facade', (facade, event) => {
+  cleanups.push(press('[data-film] .facade', (facade, event) => {
     const card = facade.closest<HTMLElement>('.film-card')!;
     const glow = card.querySelector<HTMLElement>('.film-glow span');
     if (!glow) return;

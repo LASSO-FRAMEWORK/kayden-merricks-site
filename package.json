@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test scripts/content.test.mjs",
-    "verify:browser": "node scripts/browser.mjs && node scripts/cls.mjs http://localhost:4321 5 proof/r3/cls.json"
+    "verify:browser": "node scripts/browser.mjs && node scripts/cls.mjs http://localhost:4321 5 proof/r3-highlight/cls.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

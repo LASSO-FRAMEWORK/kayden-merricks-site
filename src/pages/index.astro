@@ -106,7 +106,7 @@ const schema = JSON.stringify({
       <nav class="shell nav" aria-label={t.navigation} data-section-nav>
         <a class="wordmark" href="#top" aria-label={`${site.name.split(" ").map(word => word[0]).join("")} — ${site.name}`}><span>{site.name}</span><b aria-hidden="true">{site.name.split(" ").map(word => word[0]).join("")}</b></a>
         <div class="nav-scroll">
-          {nav.map(([key, label]) => <a href={`#${key === 'film' ? filmAnchor : key}`}>{label}</a>)}
+          {nav.map(([key, label]) => <a href={`#${key === 'film' && !has(film) ? filmAnchor : key}`}>{label}</a>)}
         </div>
         {hasContact && <a class="button nav-contact" href="#contact">{t.nav.contact}<Icon name="arrow" /></a>}
       </nav>
@@ -145,7 +145,7 @@ const schema = JSON.stringify({
         </div>
       </section>
 
-      {has(highlights) && <section id="highlights" class="section dark">
+      {has(highlights) && <section id="highlights" class="section highlights-section dark">
         <div class="shell">
           <h2 class="section-title">{t.highlights}</h2>
           <p class="section-intro">{t.highlightsIntro}</p>

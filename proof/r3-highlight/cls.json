@@ -1,0 +1,186 @@
+{
+  "url": "http://localhost:4321",
+  "measured": "2026-12-11T18:19:56.426Z",
+  "results": [
+    {
+      "pass": "normal",
+      "width": 320,
+      "height": 568,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "normal",
+      "width": 390,
+      "height": 844,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "normal",
+      "width": 768,
+      "height": 1024,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "normal",
+      "width": 1440,
+      "height": 900,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "scrolled",
+      "width": 320,
+      "height": 568,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "scrolled",
+      "width": 390,
+      "height": 844,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "scrolled",
+      "width": 768,
+      "height": 1024,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "scrolled",
+      "width": 1440,
+      "height": 900,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "fonts 900ms late",
+      "width": 320,
+      "height": 568,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "fonts 900ms late",
+      "width": 390,
+      "height": 844,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "fonts 900ms late",
+      "width": 768,
+      "height": 1024,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    },
+    {
+      "pass": "fonts 900ms late",
+      "width": 1440,
+      "height": 900,
+      "runs": 5,
+      "samples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "sources": []
+    }
+  ]
+}

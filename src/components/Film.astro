@@ -4,6 +4,8 @@ import Icon from './Icon.astro';
 import { has } from '../content/present.mjs';
 
 const { video, labels, email, eager = false } = Astro.props;
+const portrait = video.aspect === '4:5';
+const metadata = [video.duration, video.credit].filter(has);
 const url = new URL(video.url);
 const youtubeId = url.hostname === 'youtu.be'
   ? url.pathname.split('/')[1]
@@ -25,8 +27,8 @@ const posterWidths = localPoster && [400, 640, 960, localPoster.width].filter((w
 const sourceLabel = youtube ? labels.watchYouTube : labels.watchSource;
 const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
 ---
-<article class="film-card" data-film>
-  <span class="film-glow" aria-hidden="true"><span></span></span>
+<article class:list={['film-card', { 'film-card--portrait': portrait }]} data-film={portrait ? undefined : ''}>
+  {!portrait && <span class="film-glow" aria-hidden="true"><span></span></span>}
   <div class="film-header">
     <h3>{video.title}</h3>
     {has(video.result) && <div class="film-context">{video.result}</div>}
@@ -37,18 +39,20 @@ const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
       {localPoster ? (
         <Image src={localPoster} width={localPoster.width} height={localPoster.height} alt={video.posterAlt || ''}
           format="webp" quality={80} widths={posterWidths}
-          sizes="(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw"
+          sizes={portrait ? '(min-width: 900px) 440px, (min-width: 460px) 420px, 92vw' : '(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw'}
           loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
       ) : has(poster) && (
         <img src={poster} width="480" height="360" alt={video.posterAlt || ''} decoding="async" loading={eager ? 'eager' : 'lazy'} />
       )}
-      <span class="play-button"><span class="play-ring" aria-hidden="true"></span><Icon name={embed ? 'play' : 'out'} /></span>
+      <span class="play-button">{!portrait && <span class="play-ring" aria-hidden="true"></span>}<Icon name={embed ? 'play' : 'out'} /></span>
     </a>
   </div>
   <div class="film-details">
+    {has(metadata) && <div class="film-meta">{metadata.join(' · ')}</div>}
     {has(video.line) && <div class="film-line">{video.line}</div>}
     {has(video.jersey) && <div class="source">{labels.vitals.jersey} {video.jersey}</div>}
     {has(video.access) && <div class="source">{labels.coachAccess} {has(email) && <a href={`mailto:${email}`}>{labels.requestAccess}</a>}</div>}
+    {portrait && has(email) && <a class="button secondary" href={`mailto:${email}`}><Icon name="email" />{labels.emailButton}</a>}
     <a class="source-link" href={url.href} target="_blank" rel="noopener" aria-label={`${sourceLabel}: ${video.title}`}>
       <span>{sourceLabel}</span><Icon name="out" />
     </a>
