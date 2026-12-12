@@ -95,6 +95,11 @@
       "phone": "+1 (352) 214-7822",
       "email": "williep2250@gmail.com"
     },
+    "formerCoach": {
+      "name": "Brian Findley",
+      "phone": "+1 (352) 514-8544",
+      "email": "bfindley42@gmail.com"
+    },
     "aauCoach": {
       "name": "",
       "team": "",
@@ -162,7 +167,7 @@
     "emailButton": "Email Kayden",
     "contactPlatforms": {"hudl": {"label": "Hudl", "link": "Hudl profile"}, "instagram": {"label": "Instagram", "link": "Instagram @kaydendasniper"}, "x": {"label": "X / Twitter", "link": "X @kaydendasniper"}},
     "email": "Email",
-    "roles": {"parent": "Parent", "hsCoach": "PKY Head Coach", "aauCoach": "AAU or Travel Coach"},
+    "roles": {"parent": "Parent", "hsCoach": "Current Head Coach (P.K. Yonge, 2026–27)", "formerCoach": "Former Head Coach (The Rock School, 2023–26)", "aauCoach": "AAU or Travel Coach"},
     "parentContact": "Phone and email",
     "coachAccess": "This game is on a coach only link.",
     "requestAccess": "Email Kayden to request access."

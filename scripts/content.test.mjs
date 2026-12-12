@@ -54,7 +54,7 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   ]) assert.ok(highlights.includes(copy), copy);
   assert.doesNotMatch(html, /<video\b|i\.ytimg\.com|class="[^"]*\bfeatured\b/);
   assert.doesNotMatch(html, /<dt>(?:Weight|Wingspan|Vertical|Parent|AAU or Travel Coach)<\/dt>|<iframe\b|googletagmanager\.com|Sherman Merricks|Eugene Hall|Levi Hyatt|Measurables|McCumber|RPVhdQdtr04|24719925|5(?:&#39;|')11|\b980\b|Averaging 14\.0 PPG|last season|—/i);
-  assert.deepEqual([...html.matchAll(/href="(tel:[^"]+)"/g)].map(match => match[1]), ['tel:+13523399442', 'tel:+13522147822']);
+  assert.deepEqual([...html.matchAll(/href="(tel:[^"]+)"/g)].map(match => match[1]), ['tel:+13523399442', 'tel:+13522147822', 'tel:+13525148544']);
   for (const copy of [
     '<dt>Position</dt><dd>PG/SG (point guard / shooting guard)</dd>', '<dt>Jersey #</dt><dd>3</dd>',
     '2026 SIAA Sunshine Division State Champ &amp; Tournament MVP • 4.2 GPA',
