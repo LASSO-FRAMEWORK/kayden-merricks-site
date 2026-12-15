@@ -58,6 +58,8 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   for (const copy of [
     '<dt>Position</dt><dd>PG/SG (point guard / shooting guard)</dd>', '<dt>Jersey #</dt><dd>3</dd>',
     '2026 SIAA Sunshine Division State Champ &amp; Tournament MVP • 4.2 GPA',
+    'TRS vs Williston', 'Kayden scored 31 points.', 'Tournament Championship',
+    'Kayden scored 22 points with 5 assists.',
     'SIAA State Championship Semifinal (junior year, The Rock School)', 'Kayden scored 31 points with 4 assists.',
     'vs Columbia, Sat Nov 28, 2026 (Mighty Ike Shootout, Williston HS)', 'PKY won 62-52.',
     'Kayden had 14 points, 5 assists and 3 steals.', 'at Buchholz, Sat Dec 5, 2026',
@@ -79,10 +81,10 @@ test('preview exposes only confirmed content and keeps all three indexing contro
     assert.match(recruitingForm, new RegExp(`<(?:input|textarea)\\b[^>]*name="${name}"[^>]*required`));
   }
   assert.match(html, /<noscript>\s*<p>Opens your email app<\/p>\s*<a\b[^>]*href="mailto:Kayden03lee@icloud.com"[^>]*>Email Kayden<\/a>\s*<\/noscript>/);
-  assert.equal((html.match(/>What to watch:<\/strong>/g) ?? []).length, 3);
+  assert.equal((html.match(/>What to watch:<\/strong>/g) ?? []).length, 5);
   assert.match(html, /<p class="hero-intro">Kayden Merricks plays varsity basketball at P\.K\. Yonge Developmental Research School\.<\/p>/);
   const embeds = [...html.matchAll(/data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]+)/g)];
-  assert.deepEqual(embeds.map(match => match[1]), ['216YJzzQnjE', '4cC_-BUEBFI', 'rcKLuWCB5bg', 'ky1AOuuzQ_c']);
+  assert.deepEqual(embeds.map(match => match[1]), ['216YJzzQnjE', 's3Nn4_1BDZ0', '5MpxpRbfCyg', '4cC_-BUEBFI', 'rcKLuWCB5bg', 'ky1AOuuzQ_c']);
   for (const key of ['ppg', 'apg', 'rpg', 'spg', 'bpg', 'pointsPer32']) {
     assert.ok(html.includes(`data-current-stat="${key}">${snapshot.stats[key]}</td>`));
   }
