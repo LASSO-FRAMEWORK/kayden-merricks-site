@@ -6,5 +6,10 @@
       "path": "/api/maxpreps",
       "schedule": "0 10 * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
 }
