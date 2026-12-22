@@ -1,5 +1,5 @@
 export const currentStatLabels = {
-  ppg: 'PPG', apg: 'APG', rpg: 'RPG', spg: 'SPG', bpg: 'BPG', pointsPer32: 'Points per 32',
+  ppg: 'PPG', apg: 'APG', rpg: 'RPG', spg: 'SPG', bpg: 'BPG', threesMade: '3PM', pointsPer32: 'Points per 32',
 };
 
 export const rankingContexts = {

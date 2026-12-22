@@ -25,7 +25,7 @@ function assertAnchors(html) {
   }
 }
 
-test('preview exposes only confirmed content and keeps all three indexing controls', async () => {
+test('public site exposes only confirmed content and ships no indexing controls', async () => {
   const html = await build(root);
   assert.doesNotMatch(html, /TO SUPPLY|lorem|placeholder|\bTBD\b|coming soon|\[TO/i);
   assert.doesNotMatch(html, /\(\s*(?:show only\b|builder note\b|TO SUPPLY\b|spec wording\b|jumps to\b|hide (?:each|unless)\b|if applicable\b)/i);
@@ -36,10 +36,10 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   assert.equal(description?.replaceAll('&quot;', '"').replaceAll('&#39;', "'"),
     'Kayden Merricks, 5\'10" PG/SG, Class of 2027, P.K. Yonge, Gainesville, FL. 2026 SIAA Sunshine Division Tournament MVP. 4.2 GPA.');
-  assert.match(html, /name="robots" content="noindex, nofollow"/);
-  const { previewUrl } = site;
-  assert.ok(html.includes(`property="og:image" content="${previewUrl}/share.png"`));
-  assert.ok(html.includes(`name="twitter:image" content="${previewUrl}/share.png"`));
+  assert.doesNotMatch(html, /name="robots"/);
+  const { siteUrl } = site;
+  assert.ok(html.includes(`property="og:image" content="${siteUrl}/share.png"`));
+  assert.ok(html.includes(`name="twitter:image" content="${siteUrl}/share.png"`));
   assert.match(html, /href="mailto:Kayden03lee@icloud.com"/);
   for (const id of ['highlights', 'film', 'stats', 'schedule', 'about', 'academics', 'photos', 'contact']) {
     assert.equal([...html.matchAll(new RegExp(`<section id="${id}"`, 'g'))].length, 1, id);
@@ -84,7 +84,7 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   assert.equal((html.match(/>What to watch:<\/strong>/g) ?? []).length, 5);
   assert.match(html, /<p class="hero-intro">Kayden Merricks plays varsity basketball at P\.K\. Yonge Developmental Research School\.<\/p>/);
   const embeds = [...html.matchAll(/data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]+)/g)];
-  assert.deepEqual(embeds.map(match => match[1]), ['216YJzzQnjE', 's3Nn4_1BDZ0', '5MpxpRbfCyg', '4cC_-BUEBFI', 'rcKLuWCB5bg', 'ky1AOuuzQ_c']);
+  assert.deepEqual(embeds.map(match => match[1]), ['216YJzzQnjE', 's3Nn4_1BDZ0', '5MpxpRbfCyg', '4cC_-BUEBFI', 'rcKLuWCB5bg', 'ky1AOuuzQ_c', '3Y74H8nVz5A']);
   for (const key of ['ppg', 'apg', 'rpg', 'spg', 'bpg', 'pointsPer32']) {
     assert.ok(html.includes(`data-current-stat="${key}">${snapshot.stats[key]}</td>`));
   }
@@ -115,9 +115,9 @@ test('preview exposes only confirmed content and keeps all three indexing contro
   assert.equal(schema.memberOf.name, 'P.K. Yonge (PKY) Varsity Basketball');
   assert.equal(schema.sameAs.length, 3);
   assert.deepEqual(schema.award, site.stats.honors.map(honor => honor.text));
-  assert.equal(await readFile('dist/robots.txt', 'utf8'), 'User-agent: *\nDisallow: /\n');
+  assert.equal(await readFile('dist/robots.txt', 'utf8'), 'User-agent: *\nDisallow: \n');
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));
-  assert.deepEqual(config.headers[0].headers, [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]);
+  assert.ok(!config.headers);
   assert.deepEqual(config.crons, [{ path: '/api/maxpreps', schedule: '0 10 * * *' }]);
   const image = await readFile('dist/share.png');
   assert.equal(image.readUInt32BE(16), 1200);

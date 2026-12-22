@@ -1,7 +1,7 @@
 {
-  "preview": true,
+  "preview": false,
   "previewUrl": "https://kayden-merricks-r3.vercel.app",
-  "siteUrl": "",
+  "siteUrl": "https://kaydenmerricks.com",
   "name": "Kayden Merricks",
   "title": "Kayden Merricks | 5'10\" PG/SG, Class of 2027 | PKY Basketball, Gainesville FL",
   "description": "Kayden Merricks, 5'10\" PG/SG, Class of 2027, P.K. Yonge, Gainesville, FL. 2026 SIAA Sunshine Division Tournament MVP. 4.2 GPA.",
@@ -153,7 +153,7 @@
     "whatToWatch": "What to watch",
     "phone": "Phone",
     "copyright": "© 2026 Kayden Merricks",
-    "metrics": {"ppg": "PPG", "rpg": "RPG", "apg": "APG", "spg": "SPG", "bpg": "BPG", "fgPct": "FG%", "threePct": "3PT%", "ftPct": "FT%"},
+    "metrics": {"ppg": "PPG", "rpg": "RPG", "apg": "APG", "spg": "SPG", "bpg": "BPG", "fgPct": "FG%", "threePct": "3PT%", "threesMade": "3PM", "ftPct": "FT%"},
     "measurables": "Measurables",
     "schedule": "Schedule",
     "scheduleFeatured": "Featured game",

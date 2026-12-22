@@ -593,6 +593,12 @@ export function buildSnapshot(parsed, lastGood, { now = new Date() } = {}) {
     wins,
     losses,
   };
+  // Threes made is a hand-supplied season count the provider quick stats
+  // do not carry: a scrape that supplies one wins; when it supplies none,
+  // the last-good value is preserved instead of silently dropping the field.
+  if (Number.isFinite(athlete.stats.threesMade)) stats.threesMade = athlete.stats.threesMade;
+  else if (Number.isFinite(lg?.stats?.threesMade)) stats.threesMade = lg.stats.threesMade;
+
   // Rankings are only the actual current provider ranks for the fresh date;
   // stale baseline ranks are never carried forward.
   if (Object.keys(athlete.rankings).length > 0) stats.rankings = athlete.rankings;
@@ -636,6 +642,12 @@ export function validateSnapshot(snapshot) {
     Number.isFinite(s.pointsPer32) && s.pointsPer32 >= 0 && s.pointsPer32 <= 120,
     `stats.pointsPer32 out of range: ${s.pointsPer32}`,
   );
+  if ('threesMade' in s) {
+    need(
+      Number.isInteger(s.threesMade) && s.threesMade >= 0 && s.threesMade <= 400,
+      `stats.threesMade not a realistic nonnegative integer: ${s.threesMade}`,
+    );
+  }
   if ('rankings' in s) {
     for (const key of ['district', 'division', 'state', 'national']) {
       if (key in s.rankings) {

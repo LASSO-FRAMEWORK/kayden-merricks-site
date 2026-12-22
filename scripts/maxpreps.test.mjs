@@ -415,6 +415,16 @@ test('rankings come only from the current provider, never carried forward', asyn
   assert.equal('rankings' in snapshot.stats, false, 'stale baseline ranks must not leak into a fresh date');
 });
 
+test('threesMade is preserved from last-good when a successful scrape supplies none', async () => {
+  const lastGood = await readJsonFixture('lastgood.synthetic.json');
+  lastGood.stats.threesMade = 23;
+  const fetchImpl = await appRouterFetch();
+  const { snapshot, fresh } = await fetchSnapshot(lastGood, { fetchImpl, now: NOW });
+  assert.equal(fresh, true);
+  assert.equal(snapshot.stats.threesMade, 23, 'hand-supplied count survives a successful refresh');
+  assert.doesNotThrow(() => validateSnapshot(snapshot));
+});
+
 test('provider home/away overrides baseline label prefix, dropping contradictory (home)', async () => {
   const lastGood = await readJsonFixture('lastgood.synthetic.json');
   let scheduleHtml = await readFixture('schedule.synthetic.html');
