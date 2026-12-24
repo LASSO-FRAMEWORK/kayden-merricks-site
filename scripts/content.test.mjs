@@ -40,7 +40,7 @@ test('public site exposes only confirmed content and ships no indexing controls'
   const { siteUrl } = site;
   assert.ok(html.includes(`property="og:image" content="${siteUrl}/share.png"`));
   assert.ok(html.includes(`name="twitter:image" content="${siteUrl}/share.png"`));
-  assert.match(html, /href="mailto:Kayden03lee@icloud.com"/);
+  assert.match(html, /href="mailto:kayden03lee@gmail.com"/);
   for (const id of ['highlights', 'film', 'stats', 'schedule', 'about', 'academics', 'photos', 'contact']) {
     assert.equal([...html.matchAll(new RegExp(`<section id="${id}"`, 'g'))].length, 1, id);
     assert.equal(html.split(` id="${id}"`).length - 1, 1, id);
@@ -80,7 +80,7 @@ test('public site exposes only confirmed content and ships no indexing controls'
   for (const name of ['name', 'school', 'email', 'message']) {
     assert.match(recruitingForm, new RegExp(`<(?:input|textarea)\\b[^>]*name="${name}"[^>]*required`));
   }
-  assert.match(html, /<noscript>\s*<p>Opens your email app<\/p>\s*<a\b[^>]*href="mailto:Kayden03lee@icloud.com"[^>]*>Email Kayden<\/a>\s*<\/noscript>/);
+  assert.match(html, /<noscript>\s*<p>Opens your email app<\/p>\s*<a\b[^>]*href="mailto:kayden03lee@gmail.com"[^>]*>Email Kayden<\/a>\s*<\/noscript>/);
   assert.equal((html.match(/>What to watch:<\/strong>/g) ?? []).length, 5);
   assert.match(html, /<p class="hero-intro">Kayden Merricks plays varsity basketball at P\.K\. Yonge Developmental Research School\.<\/p>/);
   const embeds = [...html.matchAll(/data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]+)/g)];
@@ -188,10 +188,10 @@ test('filled fixture enables optional rows and sections in an isolated build', a
 });
 
 test('recruiting draft encodes contact fields into a mailto without adding recipients', () => {
-  const draft = new URL(recruitingMailto('mailto:Kayden03lee@icloud.com', {
+  const draft = new URL(recruitingMailto('mailto:kayden03lee@gmail.com', {
     name: 'A & B', school: 'School? North', email: 'coach+recruiting@example.test', message: 'First line\nSecond line',
   }));
-  assert.equal(draft.pathname, 'Kayden03lee@icloud.com');
+  assert.equal(draft.pathname, 'kayden03lee@gmail.com');
   assert.deepEqual([...draft.searchParams.keys()], ['subject', 'body']);
   assert.equal(draft.searchParams.get('subject'), 'Recruiting inquiry from A & B, School? North');
   assert.equal(draft.searchParams.get('body'), 'First line\nSecond line\r\n\r\nReply email: coach+recruiting@example.test');
