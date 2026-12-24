@@ -1,16 +1,16 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-22",
   "source": "https://www.maxpreps.com/fl/gainesville/pk-yonge-blue-wave/athletes/kayden-merricks/?careerid=t5p0jto41g133",
   "stats": {
-    "ppg": 13.8,
-    "apg": 2.0,
-    "rpg": 1.3,
+    "ppg": 14.4,
+    "apg": 1.8,
+    "rpg": 1.4,
     "spg": 2.3,
     "bpg": 0.1,
     "threesMade": 23,
     "pointsPer32": 17.6,
-    "gamesPlayed": 10,
-    "wins": 9,
+    "gamesPlayed": 11,
+    "wins": 10,
     "losses": 1,
     "rankings": {
       "national": 219,
@@ -80,15 +80,15 @@
         "opponent": "@ Columbia",
         "result": "W 75-53",
         "providerOpponent": "Columbia"
-      }
-    ],
-    "upcoming": [
+      },
       {
         "date": "2026-12-22",
         "opponent": "@ Wildwood",
-        "when": "7:30pm",
+      "result": "W 63-29",
         "providerOpponent": "Wildwood"
-      },
+      }
+    ],
+    "upcoming": [
       {
         "date": "2026-12-28",
         "opponent": "vs Archbishop Moeller (Battle at The Villages)",
