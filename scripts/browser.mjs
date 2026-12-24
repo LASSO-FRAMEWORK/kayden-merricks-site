@@ -123,7 +123,7 @@ try {
         'first game card and 31-point line are reachable one viewport below the opening view');
       await top(page);
     }
-    assert.equal(await page.locator('.hero-actions').getByRole('link', { name: 'Email Kayden' }).getAttribute('href'), 'mailto:Kayden03lee@icloud.com');
+    assert.equal(await page.locator('.hero-actions').getByRole('link', { name: 'Email Kayden' }).getAttribute('href'), 'mailto:kayden03lee@gmail.com');
     const watchFilm = page.locator('.hero-actions').getByRole('link', { name: 'Watch Film' });
     assert.equal(await watchFilm.getAttribute('href'), '#highlights');
     assert.equal(await page.locator('.nav-contact').getAttribute('href'), '#contact');
@@ -145,7 +145,7 @@ try {
       ratio: getComputedStyle(image.closest('.film-screen')).aspectRatio,
     }));
     assert.deepEqual(evidence.reelCover, { origin: own, attributes: ['1080', '1350'], fit: 'cover', ratio: '4 / 5' });
-    assert.equal(await reel.getByRole('link', { name: 'Email Kayden' }).getAttribute('href'), 'mailto:Kayden03lee@icloud.com');
+    assert.equal(await reel.getByRole('link', { name: 'Email Kayden' }).getAttribute('href'), 'mailto:kayden03lee@gmail.com');
     assert.equal(await reel.locator('.source-link').getAttribute('href'), `https://youtu.be/${reelId}`);
     await shot(page, `${width}-highlights`);
     await navFilm.click();
@@ -242,7 +242,7 @@ try {
     await page.locator('.copy-email').scrollIntoViewIfNeeded();
     await page.locator('.copy-email').click();
     await page.getByRole('status').getByText('Email copied').waitFor();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'Kayden03lee@icloud.com');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'kayden03lee@gmail.com');
     const form = page.getByRole('form', { name: 'Recruiting inquiry' });
     for (const attribute of ['action', 'method', 'enctype']) {
       assert.equal(await form.getAttribute(attribute), null);
@@ -267,7 +267,7 @@ try {
     await form.getByRole('button', { name: 'Open email draft' }).click();
     const draft = new URL(await page.evaluate(() => window.recruitingDraft));
     assert.equal(draft.protocol, 'mailto:');
-    assert.equal(draft.pathname, 'Kayden03lee@icloud.com');
+    assert.equal(draft.pathname, 'kayden03lee@gmail.com');
     assert.deepEqual([...draft.searchParams.keys()], ['subject', 'body']);
     assert.equal(draft.searchParams.get('subject'), 'Recruiting inquiry from A & B, School? North');
     assert.equal(draft.searchParams.get('body'), 'First line\nSecond line\r\n\r\nReply email: coach+recruiting@example.test');
@@ -445,7 +445,7 @@ try {
     assert.deepEqual(evidence.noJs.filmLinks.map(link => new URL(link).pathname.slice(1)), ids);
     assert.equal(evidence.noJs.youtubeFallbacks, 3);
     assert.deepEqual(evidence.noJs.reelLinks, Array(2).fill(`https://youtu.be/${reelId}`));
-    assert.equal(evidence.noJs.recruitingFallback, 'mailto:Kayden03lee@icloud.com');
+    assert.equal(evidence.noJs.recruitingFallback, 'mailto:kayden03lee@gmail.com');
     assert.deepEqual(evidence.noJs.numerals, ['31', '14', '18', '4.2']);
     assert.equal(evidence.noJs.hidden, 0);
     assert.equal(evidence.noJs.iframes, 0);
