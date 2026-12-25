@@ -37,7 +37,7 @@ const action = `${embed ? labels.play : labels.watchSource} ${video.title}`;
     <a class="facade" href={url.href} target="_blank" rel="noopener" aria-label={action}
       data-embed={embed || undefined} data-video-title={video.title}>
       {localPoster ? (
-        <Image src={localPoster} width={localPoster.width} height={localPoster.height} alt={video.posterAlt || ''}
+        <Image src={localPoster} width={localPoster.width} height={localPoster.height} style={localPoster.height > localPoster.width ? 'object-position: center top' : undefined} alt={video.posterAlt || ''}
           format="webp" quality={80} widths={posterWidths}
           sizes={portrait ? '(min-width: 900px) 440px, (min-width: 460px) 420px, 92vw' : '(min-width: 800px) 30vw, (min-width: 560px) 46vw, 92vw'}
           loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
